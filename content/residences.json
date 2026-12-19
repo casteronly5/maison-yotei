@@ -1,0 +1,200 @@
+[
+  {
+    "id": "one-bedroom",
+    "bedrooms": 1,
+    "layouts": 1,
+    "codes": "D",
+    "cover": "assets/img/atelier-02.jpg",
+    "images": [
+      "assets/img/atelier-02.jpg",
+      "assets/img/atelier-01.jpg",
+      "assets/img/atelier-03.jpg",
+      "assets/img/atelier-04.jpg",
+      "assets/img/atelier-06.jpg"
+    ],
+    "i18n": {
+      "en": {
+        "name": "One-Bedroom Residence",
+        "summary": "A quiet home for two, with a lounge, dining table and kitchen of its own.",
+        "description": "The smallest of the residences keeps everything the larger ones have: a lounge to read in after the slopes, a dining table by the window and a full kitchen for nights in. One calm bedroom, one bathroom in warm stone.",
+        "features": [
+          "Lounge",
+          "Dining room",
+          "Kitchen",
+          "One bedroom with bathroom"
+        ]
+      },
+      "ja": {
+        "name": "1ベッドルーム レジデンス",
+        "summary": "リビング、ダイニング、キッチンを備えた、ふたりのための静かな住まい。",
+        "description": "いちばんコンパクトなレジデンスにも、大きな間取りと同じものがそろいます。滑走のあとに本を読むリビング、窓辺のダイニングテーブル、夜を過ごすためのキッチン。静かな寝室と、温かな石のバスルームをひとつずつ。",
+        "features": [
+          "リビング",
+          "ダイニング",
+          "キッチン",
+          "寝室 1室・バスルーム"
+        ]
+      },
+      "zh-Hans": {
+        "name": "一卧私邸",
+        "summary": "为两个人准备的安静居所，客厅、餐桌与厨房一应俱全。",
+        "description": "最小的户型，也拥有大户型的一切：滑雪归来读书的客厅、靠窗的餐桌、可以在家过夜晚的完整厨房。一间安静的卧室，一间温暖石材的浴室。",
+        "features": [
+          "客厅",
+          "餐厅",
+          "厨房",
+          "一间卧室与浴室"
+        ]
+      },
+      "zh-Hant": {
+        "name": "一臥私邸",
+        "summary": "為兩個人準備的安靜居所，客廳、餐桌與廚房一應俱全。",
+        "description": "最小的戶型，也擁有大戶型的一切：滑雪歸來讀書的客廳、靠窗的餐桌、可以在家過夜晚的完整廚房。一間安靜的臥室，一間溫暖石材的浴室。",
+        "features": [
+          "客廳",
+          "餐廳",
+          "廚房",
+          "一間臥室與浴室"
+        ]
+      }
+    },
+    "hero": "assets/img/atelier-03.jpg"
+  },
+  {
+    "id": "two-bedroom",
+    "bedrooms": 2,
+    "layouts": 3,
+    "codes": "A · E · H",
+    "cover": "assets/img/garden-02.jpg",
+    "images": [
+      "assets/img/garden-02.jpg",
+      "assets/img/garden-01.jpg",
+      "assets/img/garden-04.jpg",
+      "assets/img/garden-05.jpg",
+      "assets/img/garden-07.jpg",
+      "assets/img/garden-10.jpg",
+      "assets/img/garden-08.jpg",
+      "assets/img/garden-09.jpg"
+    ],
+    "i18n": {
+      "en": {
+        "name": "Two-Bedroom Residence",
+        "summary": "For couples travelling with friends: a shared table, and a door each.",
+        "description": "Two bedrooms on either side of a generous lounge and dining room, so evenings can be spent together and mornings apart. In selected dual-entrance layouts, the main bedroom can also be booked on its own.",
+        "features": [
+          "Lounge",
+          "Dining room",
+          "Kitchen",
+          "Two bedrooms",
+          "Main bedroom bookable separately in selected layouts"
+        ]
+      },
+      "ja": {
+        "name": "2ベッドルーム レジデンス",
+        "summary": "仲間との旅に。テーブルはひとつ、扉はそれぞれに。",
+        "description": "広いリビング・ダイニングをはさんで、二つの寝室。夜はともに、朝はそれぞれに過ごせます。一部の二つの入口をもつ間取りでは、主寝室のみのご予約も可能です。",
+        "features": [
+          "リビング",
+          "ダイニング",
+          "キッチン",
+          "寝室 2室",
+          "一部の間取りで主寝室のみ予約可"
+        ]
+      },
+      "zh-Hans": {
+        "name": "两卧私邸",
+        "summary": "适合与朋友同行：同一张餐桌，各自一扇门。",
+        "description": "两间卧室分列宽敞的客餐厅两侧，晚上相聚，早上各自出发。部分双入口户型的主卧也可单独预订。",
+        "features": [
+          "客厅",
+          "餐厅",
+          "厨房",
+          "两间卧室",
+          "部分户型主卧可单独预订"
+        ]
+      },
+      "zh-Hant": {
+        "name": "兩臥私邸",
+        "summary": "適合與朋友同行：同一張餐桌，各自一扇門。",
+        "description": "兩間臥室分列寬敞的客餐廳兩側，晚上相聚，早上各自出發。部分雙入口戶型的主臥也可單獨預訂。",
+        "features": [
+          "客廳",
+          "餐廳",
+          "廚房",
+          "兩間臥室",
+          "部分戶型主臥可單獨預訂"
+        ]
+      }
+    },
+    "hero": "assets/img/garden-01.jpg"
+  },
+  {
+    "id": "three-bedroom",
+    "bedrooms": 3,
+    "layouts": 5,
+    "codes": "B · C · F · G · I",
+    "cover": "assets/img/hearth-01.jpg",
+    "images": [
+      "assets/img/hearth-01.jpg",
+      "assets/img/hearth-02.jpg",
+      "assets/img/penthouse-01.jpg",
+      "assets/img/penthouse-03.jpg",
+      "assets/img/hearth-04.jpg",
+      "assets/img/hearth-06.jpg",
+      "assets/img/penthouse-06.jpg",
+      "assets/img/hearth-08.jpg",
+      "assets/img/penthouse-09.jpg"
+    ],
+    "i18n": {
+      "en": {
+        "name": "Three-Bedroom Residence",
+        "summary": "For families and groups: a long table, and room to be alone.",
+        "description": "The largest residences gather everyone around a long dining table and a lounge wrapped in glass, with three bedrooms set apart for quiet. Five layouts, each with its own lounge, dining room and kitchen.",
+        "features": [
+          "Lounge",
+          "Dining room",
+          "Kitchen",
+          "Three bedrooms",
+          "Five layouts"
+        ]
+      },
+      "ja": {
+        "name": "3ベッドルーム レジデンス",
+        "summary": "ご家族やグループに。長いテーブルと、ひとりになれる場所を。",
+        "description": "いちばん広いレジデンスは、長いダイニングテーブルとガラスに包まれたリビングにみんなを集め、三つの寝室を静かな場所に配しました。五つの間取りすべてに、リビング、ダイニング、キッチンを備えています。",
+        "features": [
+          "リビング",
+          "ダイニング",
+          "キッチン",
+          "寝室 3室",
+          "五つの間取り"
+        ]
+      },
+      "zh-Hans": {
+        "name": "三卧私邸",
+        "summary": "适合家庭与团体：一张长桌，也留出独处的地方。",
+        "description": "最大的户型，用长餐桌与玻璃环绕的客厅把所有人聚在一起，三间卧室则安排在安静的一侧。五种户型，每一种都设有客厅、餐厅与厨房。",
+        "features": [
+          "客厅",
+          "餐厅",
+          "厨房",
+          "三间卧室",
+          "五种户型"
+        ]
+      },
+      "zh-Hant": {
+        "name": "三臥私邸",
+        "summary": "適合家庭與團體：一張長桌，也留出獨處的地方。",
+        "description": "最大的戶型，用長餐桌與玻璃環繞的客廳把所有人聚在一起，三間臥室則安排在安靜的一側。五種戶型，每一種都設有客廳、餐廳與廚房。",
+        "features": [
+          "客廳",
+          "餐廳",
+          "廚房",
+          "三間臥室",
+          "五種戶型"
+        ]
+      }
+    },
+    "hero": "assets/img/hearth-01.jpg"
+  }
+]

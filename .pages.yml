@@ -1,0 +1,203 @@
+# Pages CMS configuration — https://pagescms.org
+# Log in at https://app.pagescms.org with a GitHub account that has access to this repo.
+# 文字都按语言分组：en / ja / zh-Hans（简体）/ zh-Hant（繁體）
+
+media:
+  input: assets/img
+  output: assets/img
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: residences
+    label: Residences（户型）
+    type: file
+    path: content/residences.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: ID, type: string, required: true, description: "Lowercase, no spaces. Used in the page URL — keep it stable." }
+      - { name: bedrooms, label: Bedrooms（卧室数）, type: number }
+      - { name: layouts, label: Number of layouts（户型数）, type: number }
+      - { name: codes, label: Layout codes（户型编号）, type: string, description: "e.g. B · C · F · G · I" }
+      - { name: cover, label: Cover image（封面图）, type: image }
+      - { name: images, label: Gallery（图集）, type: image, list: true }
+      - name: i18n
+        label: Texts（文案）
+        type: object
+        fields:
+          - &restext
+            name: en
+            label: English
+            type: object
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: summary, label: One-line summary, type: string }
+              - { name: description, label: Description, type: text }
+              - { name: features, label: Features, type: string, list: true }
+          - { <<: *restext, name: ja, label: 日本語 }
+          - { <<: *restext, name: zh-Hans, label: 简体中文 }
+          - { <<: *restext, name: zh-Hant, label: 繁體中文 }
+
+  - name: site
+    label: Page content（页面内容）
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: settings
+        label: Settings（设置）
+        type: object
+        fields:
+          - { name: default_lang, label: Default language, type: select, options: { values: ["", en, ja, zh-Hans, zh-Hant] }, description: "Empty = follow the visitor's browser language." }
+          - { name: formspree_id, label: Formspree form ID, type: string, description: "Empty = the form opens the visitor's email app." }
+          - { name: email, label: Contact email, type: string }
+          - { name: operator_url, label: Operator website, type: string }
+          - name: hero
+            label: Hero slideshow（首屏轮播）
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Image, type: image }
+              - { name: caption_key, label: Caption text key, type: string, description: "Key of the caption in the texts below, e.g. hero_cap_1" }
+          - name: seasons
+            label: Seasons（四季）
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Image, type: image }
+              - { name: key, label: Text key, type: string, description: "spring / summer / autumn / winter" }
+          - { name: intro_image, label: intro_image, type: image }
+          - { name: yotei_image, label: yotei_image, type: image }
+          - { name: together_image, label: together_image, type: image }
+          - { name: arch_image, label: arch_image, type: image }
+          - { name: arch_image_2, label: arch_image_2, type: image }
+          - { name: table_image, label: table_image, type: image }
+          - { name: materials_image, label: materials_image, type: image }
+          - { name: materials_strip, label: materials_strip, type: image, list: true }
+          - { name: bath_image, label: bath_image, type: image }
+          - { name: bath_image_2, label: bath_image_2, type: image }
+          - { name: hospitality_image, label: hospitality_image, type: image }
+          - { name: location_image, label: location_image, type: image }
+          - { name: owners_image, label: owners_image, type: image }
+          - { name: enquire_image, label: enquire_image, type: image }
+      - name: i18n
+        label: Texts（文案）
+        type: object
+        fields:
+          - &sitetext
+            name: en
+            label: English
+            type: object
+            fields:
+              - { name: lang_label, label: lang_label, type: string }
+              - { name: meta_title, label: meta_title, type: string }
+              - { name: meta_description, label: meta_description, type: text }
+              - { name: menu, label: menu, type: string }
+              - { name: close, label: close, type: string }
+              - { name: scroll, label: scroll, type: string }
+              - { name: loading, label: loading, type: string }
+              - { name: nav_story, label: nav_story, type: string }
+              - { name: nav_seasons, label: nav_seasons, type: string }
+              - { name: nav_architecture, label: nav_architecture, type: string }
+              - { name: nav_residences, label: nav_residences, type: string }
+              - { name: nav_living, label: nav_living, type: string }
+              - { name: nav_hospitality, label: nav_hospitality, type: string }
+              - { name: nav_location, label: nav_location, type: string }
+              - { name: nav_owners, label: nav_owners, type: string }
+              - { name: nav_enquire, label: nav_enquire, type: string }
+              - { name: side_label, label: side_label, type: string }
+              - { name: hero_tagline, label: hero_tagline, type: string }
+              - { name: hero_cap_1, label: hero_cap_1, type: string }
+              - { name: hero_cap_2, label: hero_cap_2, type: string }
+              - { name: hero_cap_3, label: hero_cap_3, type: string }
+              - { name: intro_eyebrow, label: intro_eyebrow, type: string }
+              - { name: intro_title, label: intro_title, type: string }
+              - { name: intro_body, label: intro_body, type: text }
+              - { name: yotei_caption, label: yotei_caption, type: string }
+              - { name: together_eyebrow, label: together_eyebrow, type: string }
+              - { name: together_title, label: together_title, type: string }
+              - { name: together_body, label: together_body, type: text }
+              - { name: guests_title, label: guests_title, type: string }
+              - { name: guest_1_title, label: guest_1_title, type: string }
+              - { name: guest_1_body, label: guest_1_body, type: string }
+              - { name: guest_2_title, label: guest_2_title, type: string }
+              - { name: guest_2_body, label: guest_2_body, type: string }
+              - { name: guest_3_title, label: guest_3_title, type: string }
+              - { name: guest_3_body, label: guest_3_body, type: string }
+              - { name: seasons_eyebrow, label: seasons_eyebrow, type: string }
+              - { name: seasons_title, label: seasons_title, type: string }
+              - { name: seasons_body, label: seasons_body, type: text }
+              - { name: spring, label: spring, type: string }
+              - { name: spring_body, label: spring_body, type: string }
+              - { name: summer, label: summer, type: string }
+              - { name: summer_body, label: summer_body, type: string }
+              - { name: autumn, label: autumn, type: string }
+              - { name: autumn_body, label: autumn_body, type: string }
+              - { name: winter, label: winter, type: string }
+              - { name: winter_body, label: winter_body, type: string }
+              - { name: arch_eyebrow, label: arch_eyebrow, type: string }
+              - { name: arch_title, label: arch_title, type: string }
+              - { name: arch_body, label: arch_body, type: text }
+              - { name: res_eyebrow, label: res_eyebrow, type: string }
+              - { name: res_title, label: res_title, type: string }
+              - { name: res_body, label: res_body, type: string }
+              - { name: layouts, label: layouts, type: string }
+              - { name: bedrooms, label: bedrooms, type: string }
+              - { name: layout_codes, label: layout_codes, type: string }
+              - { name: discover, label: discover, type: string }
+              - { name: res_booking_title, label: res_booking_title, type: string }
+              - { name: res_booking_body, label: res_booking_body, type: text }
+              - { name: table_eyebrow, label: table_eyebrow, type: string }
+              - { name: table_title, label: table_title, type: string }
+              - { name: table_body, label: table_body, type: text }
+              - { name: materials_eyebrow, label: materials_eyebrow, type: string }
+              - { name: materials_title, label: materials_title, type: string }
+              - { name: materials_body, label: materials_body, type: text }
+              - { name: bath_eyebrow, label: bath_eyebrow, type: string }
+              - { name: bath_title, label: bath_title, type: string }
+              - { name: bath_body, label: bath_body, type: text }
+              - { name: hosp_eyebrow, label: hosp_eyebrow, type: string }
+              - { name: hosp_title, label: hosp_title, type: string }
+              - { name: hosp_body, label: hosp_body, type: text }
+              - { name: location_eyebrow, label: location_eyebrow, type: string }
+              - { name: location_title, label: location_title, type: string }
+              - { name: location_body, label: location_body, type: text }
+              - { name: access_1_place, label: access_1_place, type: string }
+              - { name: access_1_time, label: access_1_time, type: string }
+              - { name: access_2_place, label: access_2_place, type: string }
+              - { name: access_2_time, label: access_2_time, type: string }
+              - { name: owners_eyebrow, label: owners_eyebrow, type: string }
+              - { name: owners_title, label: owners_title, type: string }
+              - { name: owners_body, label: owners_body, type: text }
+              - { name: owners_link, label: owners_link, type: string }
+              - { name: enquire_eyebrow, label: enquire_eyebrow, type: string }
+              - { name: enquire_title, label: enquire_title, type: string }
+              - { name: enquire_body, label: enquire_body, type: string }
+              - { name: f_name, label: f_name, type: string }
+              - { name: f_email, label: f_email, type: string }
+              - { name: f_arrival, label: f_arrival, type: string }
+              - { name: f_departure, label: f_departure, type: string }
+              - { name: f_guests, label: f_guests, type: string }
+              - { name: f_residence, label: f_residence, type: string }
+              - { name: f_any, label: f_any, type: string }
+              - { name: f_message, label: f_message, type: string }
+              - { name: f_submit, label: f_submit, type: string }
+              - { name: f_sending, label: f_sending, type: string }
+              - { name: f_success, label: f_success, type: string }
+              - { name: f_error, label: f_error, type: string }
+              - { name: footer_operator, label: footer_operator, type: string }
+              - { name: footer_note, label: footer_note, type: text }
+              - { name: rights, label: rights, type: string }
+              - { name: back, label: back, type: string }
+              - { name: features, label: features, type: string }
+              - { name: gallery, label: gallery, type: string }
+              - { name: gallery_note, label: gallery_note, type: string }
+              - { name: enquire_this, label: enquire_this, type: string }
+              - { name: other_residences, label: other_residences, type: string }
+              - { name: view, label: view, type: string }
+              - { name: compass_yotei, label: compass_yotei, type: string }
+              - { name: compass_forest, label: compass_forest, type: string }
+              - { name: compass_slopes, label: compass_slopes, type: string }
+          - { <<: *sitetext, name: ja, label: 日本語 }
+          - { <<: *sitetext, name: zh-Hans, label: 简体中文 }
+          - { <<: *sitetext, name: zh-Hant, label: 繁體中文 }

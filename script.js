@@ -1,0 +1,560 @@
+/* MAISON YOTEI — site script
+   Content: content/site.json (texts in 4 languages + settings), content/residences.json.
+   Motion: intro loader, falling snow, smooth scroll (Lenis), split-text and image reveals,
+   parallax, pinned horizontal seasons, custom cursor, page wipe. All motion is off under
+   prefers-reduced-motion. */
+{
+const LANGS = ['zh-Hans', 'zh-Hant', 'ja', 'en'];
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const store = {
+  get(k, s = localStorage) { try { return s.getItem(k); } catch (e) { return null; } },
+  set(k, v, s = localStorage) { try { s.setItem(k, v); } catch (e) {} }
+};
+const ss = (() => { try { return sessionStorage; } catch (e) { return null; } })();
+
+function detectLang(defaultLang) {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q && LANGS.includes(q)) return q;
+  const saved = store.get('my-lang');
+  if (saved && LANGS.includes(saved)) return saved;
+  if (defaultLang && LANGS.includes(defaultLang)) return defaultLang;
+  for (const l of (navigator.languages || [navigator.language || 'en']).map(x => x.toLowerCase())) {
+    if (/^zh-(tw|hk|mo|hant)/.test(l)) return 'zh-Hant';
+    if (l.startsWith('zh')) return 'zh-Hans';
+    if (l.startsWith('ja')) return 'ja';
+    if (l.startsWith('en')) return 'en';
+  }
+  return 'en';
+}
+
+const pick = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+
+let SITE = null, RES = [], LANG = 'en', lenis = null, SIZES = {}, LEGAL = null;
+const t = key => (SITE.i18n[LANG] && SITE.i18n[LANG][key]) ?? SITE.i18n.en[key] ?? '';
+const rt = (r, key) => (r.i18n[LANG] && r.i18n[LANG][key]) ?? r.i18n.en[key];
+const resUrl = id => `residence.html#${encodeURIComponent(id)}`;
+const isHome = () => document.body.classList.contains('page-home');
+const isLegal = () => document.body.classList.contains('page-legal');
+/* every image is shown at its own proportions: the frame takes the photo's ratio, never the other way round */
+function fitFrame(img) {
+  const fig = img.closest('.media');
+  const key = (img.getAttribute('src') || '').replace(/^\.\//, '');
+  const sz = SIZES[key];
+  if (fig && sz && !fig.hasAttribute('data-fixed')) fig.style.aspectRatio = `${sz[0]} / ${sz[1]}`;
+}
+const fitAll = root => (root || document).querySelectorAll('.media img').forEach(fitFrame);
+
+/* ---------- inline SVG logos (take currentColor) ---------- */
+async function inlineSvgs() {
+  const cache = {};
+  await Promise.all([...document.querySelectorAll('[data-svg]')].map(async n => {
+    const url = n.getAttribute('data-svg');
+    cache[url] = cache[url] || fetch(url).then(r => r.text()).catch(() => '');
+    n.innerHTML = await cache[url];
+  }));
+}
+
+/* ---------- split text into animated tokens ---------- */
+function splitText(el) {
+  const text = el.textContent;
+  const cjk = /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(text);
+  let tokens = cjk ? [...text] : text.split(/(\s+)/);
+  if (cjk) { // keep CJK punctuation attached (no line may start with 、。 or end with 「)
+    const out = [];
+    for (const ch of tokens) {
+      if (out.length && /^[、。，．,.！？!?」』）)：:；;・ー〜]$/.test(ch)) out[out.length - 1] += ch;
+      else if (out.length && /[「『（(]$/.test(out[out.length - 1])) out[out.length - 1] += ch;
+      else out.push(ch);
+    }
+    tokens = out;
+  }
+  let i = 0;
+  el.innerHTML = tokens.map(tok => {
+    if (/^\s+$/.test(tok)) return tok;
+    return `<span class="tk"><span style="--i:${i++}">${esc(tok)}</span></span>`;
+  }).join('');
+  el.classList.remove('in');
+  observe(el);
+}
+
+/* ---------- language ---------- */
+function renderLangSwitch() {
+  document.querySelectorAll('.lang').forEach(box => {
+    box.innerHTML = LANGS.map(l => `<button type="button" data-lang="${l}" aria-pressed="${l === LANG}">${esc(SITE.i18n[l].lang_label)}</button>`).join('');
+    box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  });
+}
+function setLang(l) {
+  LANG = l;
+  store.set('my-lang', l);
+  try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.set('lang', l); history.replaceState(null, '', u); } } catch (e) {}
+  applyTexts();
+}
+function applyTexts() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+    if (el.classList.contains('split')) splitText(el);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  renderFooter();
+  renderLangSwitch();
+  if (isHome()) {
+    document.title = t('meta_title');
+    setMeta('description', t('meta_description'));
+    renderSeasons();
+    renderResidences();
+    renderResidenceSelect();
+    updateHeroCaption();
+  } else if (isLegal()) {
+    renderLegal();
+  } else {
+    renderResidencePage();
+  }
+  fitAll();
+  bindCursorTargets();
+}
+function setMeta(name, content) {
+  let m = document.querySelector(`meta[name="${name}"]`);
+  if (!m) { m = document.createElement('meta'); m.name = name; document.head.appendChild(m); }
+  m.content = content;
+}
+
+/* ---------- hero: slides, caption, progress, snow ---------- */
+let heroIndex = 0;
+function renderHero() {
+  const box = document.querySelector('[data-hero]');
+  if (!box) return;
+  const slides = SITE.settings.hero || [];
+  box.innerHTML = slides.map((s, i) => `<div class="hero-slide${i === 0 ? ' is-on' : ''}" style="background-image:url('${esc(s.image)}')"></div>`).join('');
+  const els = box.querySelectorAll('.hero-slide');
+  const bar = document.querySelector('.hero-progress i');
+  if (els.length < 2 || REDUCED) return;
+  const DUR = 7000;
+  const go = () => {
+    els[heroIndex].classList.remove('is-on');
+    heroIndex = (heroIndex + 1) % els.length;
+    els[heroIndex].classList.add('is-on');
+    updateHeroCaption();
+    if (bar) { bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth; bar.style.transition = `transform ${DUR}ms linear`; bar.style.transform = 'scaleX(1)'; }
+  };
+  if (bar) { bar.style.transition = `transform ${DUR}ms linear`; requestAnimationFrame(() => { bar.style.transform = 'scaleX(1)'; }); }
+  setInterval(go, DUR);
+}
+function updateHeroCaption() {
+  const slides = SITE.settings.hero || [];
+  const cap = document.querySelector('.hero-cap-text');
+  const cnt = document.querySelector('.hero-count');
+  if (!cap || !slides.length) return;
+  cap.classList.remove('in'); void cap.offsetWidth;
+  cap.textContent = t(slides[heroIndex].caption_key);
+  cap.classList.add('in');
+  if (cnt) cnt.textContent = `${pad(heroIndex + 1)} / ${pad(slides.length)}`;
+}
+function initSnow() {
+  const c = document.querySelector('.snow');
+  if (!c || REDUCED) return;
+  const ctx = c.getContext('2d');
+  let W, H, flakes = [], on = true, dpr = Math.min(devicePixelRatio || 1, 2);
+  const size = () => { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const n = Math.round(Math.min(90, W / 16));
+  for (let i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + 0.4, s: Math.random() * 0.5 + 0.25, d: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.25 });
+  new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) requestAnimationFrame(draw); }).observe(c);
+  function draw(ts) {
+    if (!on) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.s; f.x += Math.sin(ts / 2400 + f.d) * 0.25;
+      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+      ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+
+/* ---------- images from settings ---------- */
+function fillImages() {
+  document.querySelectorAll('[data-src-key]').forEach(img => {
+    const src = pick(SITE.settings, img.dataset.srcKey);
+    if (src) { img.decoding = 'async'; img.src = src; fitFrame(img); }
+  });
+}
+
+/* ---------- seasons (pinned horizontal on desktop) ---------- */
+function renderSeasons() {
+  const track = document.querySelector('[data-seasons]');
+  if (!track) return;
+  track.innerHTML = (SITE.settings.seasons || []).map((s, i) => `
+    <article class="season">
+      <figure class="media"><img src="${esc(s.image)}" alt="${esc(t(s.key))}" decoding="async"></figure>
+      <div class="season-meta"><i>${pad(i + 1)}</i><h3>${esc(t(s.key))}</h3><p>${esc(t(s.key + '_body'))}</p></div>
+    </article>`).join('');
+  track.querySelectorAll('.media').forEach(observe);
+}
+function initSeasonsPin() {
+  const sec = document.querySelector('.seasons');
+  if (!sec) return;
+  const pin = sec.querySelector('.seasons-pin');
+  const track = sec.querySelector('.seasons-track');
+  const meter = sec.querySelector('.seasons-meter i');
+  const desktop = () => innerWidth > 900 && !REDUCED;
+  const layout = () => {
+    if (!desktop()) { sec.style.height = ''; track.style.transform = ''; return; }
+    const dist = Math.max(0, track.scrollWidth - innerWidth + parseFloat(getComputedStyle(pin).paddingLeft || 0));
+    sec.style.height = `${innerHeight + dist}px`;
+    sec.dataset.dist = dist;
+  };
+  layout(); addEventListener('resize', layout); setTimeout(layout, 600);
+  onScroll(() => {
+    if (!desktop()) return;
+    const r = sec.getBoundingClientRect();
+    const dist = +sec.dataset.dist || 0;
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, dist)));
+    track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+    if (meter) meter.style.transform = `scaleX(${p})`;
+  });
+}
+
+/* ---------- residences ---------- */
+function renderResidences() {
+  const box = document.querySelector('[data-residences]');
+  if (!box) return;
+  box.innerHTML = RES.map((r, i) => `
+    <a class="res" href="${resUrl(r.id)}" data-cursor="discover">
+      <figure class="res-image media"><img src="${esc(r.cover)}" alt="${esc(rt(r, 'name'))}" decoding="async"></figure>
+      <div class="res-meta">
+        <span class="res-num" data-count="${r.bedrooms}">${r.bedrooms}</span>
+        <div>
+          <h3 class="res-name">${esc(rt(r, 'name'))}</h3>
+          <p class="res-sum">${esc(rt(r, 'summary'))}</p>
+          <p class="res-codes"><span>${esc(t('layouts'))} ${r.layouts}</span><span>${esc(r.codes)}</span></p>
+          <span class="link-arrow">${esc(t('discover'))}</span>
+        </div>
+      </div>
+    </a>`).join('');
+  box.querySelectorAll('.media, .res').forEach(observe);
+}
+function renderResidenceSelect() {
+  const sel = document.querySelector('[data-res-select]');
+  if (!sel) return;
+  const current = sel.value || store.get('my-res') || '';
+  sel.innerHTML = `<option value="">${esc(t('f_any'))}</option>` + RES.map(r => `<option value="${esc(r.id)}">${esc(rt(r, 'name'))}</option>`).join('');
+  sel.value = current;
+}
+
+/* ---------- residence page ---------- */
+function renderResidencePage() {
+  const page = document.querySelector('[data-residence-page]');
+  if (!page) return;
+  const id = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('r') || RES[0].id;
+  const r = RES.find(x => x.id === id) || RES[0];
+  document.title = `${rt(r, 'name')} | MAISON YOTEI`;
+  setMeta('description', rt(r, 'summary'));
+  const set = (k, v) => page.querySelectorAll(`[data-r="${k}"]`).forEach(el => { el.textContent = v; if (el.classList.contains('split')) splitText(el); });
+  const heroSrc = r.hero || r.cover;
+  page.querySelector('[data-r="cover"]').src = heroSrc;
+  const hs = SIZES[heroSrc]; const rh = page.querySelector('.r-hero');
+  if (hs && rh) rh.style.aspectRatio = `${hs[0]} / ${hs[1]}`;
+  set('name', rt(r, 'name'));
+  set('codes-line', `${t('layouts')} ${r.layouts} · ${r.codes}`);
+  set('summary', rt(r, 'summary'));
+  set('description', rt(r, 'description'));
+  set('bedrooms', r.bedrooms);
+  set('layouts', r.layouts);
+  set('codes', r.codes);
+  page.querySelector('[data-r="features"]').innerHTML = rt(r, 'features').map(f => `<li>${esc(f)}</li>`).join('');
+  const g = page.querySelector('[data-r="gallery"]');
+  g.innerHTML = r.images.map((src, i) => `<button type="button" class="g-item media" data-i="${i}" data-cursor="view"><img src="${esc(src)}" alt="${esc(rt(r, 'name'))} ${i + 1}" decoding="async"></button>`).join('');
+  g.querySelectorAll('.g-item').forEach(b => { b.addEventListener('click', () => openLightbox(r.images, +b.dataset.i)); observe(b); });
+  page.querySelector('[data-r="enquire-link"]').setAttribute('href', 'index.html#enquire');
+  store.set('my-res', r.id);
+  page.querySelector('[data-r="others"]').innerHTML = RES.filter(x => x.id !== r.id).map(x => `
+    <a class="other" href="${resUrl(x.id)}" data-cursor="discover">
+      <figure class="media"><img src="${esc(x.cover)}" alt="" decoding="async"></figure>
+      <span class="eyebrow">${esc(t('bedrooms'))} ${x.bedrooms} · ${esc(t('layouts'))} ${x.layouts}</span>
+      <span class="other-name">${esc(rt(x, 'name'))}</span>
+    </a>`).join('');
+  page.querySelectorAll('.media, .reveal').forEach(observe);
+}
+
+/* ---------- footer (shared by every page) ---------- */
+function renderFooter() {
+  const f = document.querySelector('[data-footer]');
+  if (!f) return;
+  const home = isHome() ? '' : 'index.html';
+  const explore = [['story', 'nav_story'], ['yotei', 'nav_yotei'], ['seasons', 'nav_seasons'], ['architecture', 'nav_architecture'], ['residences', 'nav_residences'], ['location', 'nav_location']];
+  const legal = [['privacy', 'privacy'], ['terms', 'terms'], ['cookies', 'cookies'], ['company', 'company']];
+  const st = SITE.settings;
+  f.innerHTML = `
+    <div class="footer-top">
+      <a class="footer-logo" href="${home || '#'}" aria-label="MAISON YOTEI">${document.querySelector('[data-lockup-cache]')?.innerHTML || ''}</a>
+      <p class="footer-tag">${esc(t('hero_tagline'))}</p>
+    </div>
+    <div class="footer-cols">
+      <nav aria-label="${esc(t('footer_explore'))}"><h4>${esc(t('footer_explore'))}</h4>
+        ${explore.map(([id, k]) => `<a href="${home}#${id}">${esc(t(k))}</a>`).join('')}</nav>
+      <div><h4>${esc(t('footer_info'))}</h4>
+        <a href="${home}#enquire">${esc(t('nav_enquire'))}</a>
+        <a href="mailto:${esc(st.email)}">${esc(st.email)}</a>
+        <a href="${esc(st.operator_url)}" target="_blank" rel="noopener">${esc(t('partnership'))} ↗</a></div>
+      <nav aria-label="${esc(t('footer_legal'))}"><h4>${esc(t('footer_legal'))}</h4>
+        ${legal.map(([id, k]) => `<a href="legal.html#${id}">${esc(t(k))}</a>`).join('')}</nav>
+      <div><h4>Language</h4><div class="lang footer-lang" role="group" aria-label="Language"></div></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-note">${esc(t('footer_note'))}</p>
+      <p class="footer-copy">© ${new Date().getFullYear()} MAISON YOTEI · <a href="${esc(st.operator_url)}" target="_blank" rel="noopener">${esc(t('footer_operator'))}</a></p>
+    </div>`;
+}
+
+/* ---------- legal page ---------- */
+function renderLegal() {
+  const box = document.querySelector('[data-legal]');
+  if (!box || !LEGAL) return;
+  const L = LEGAL.i18n[LANG] || LEGAL.i18n.en;
+  document.title = `${L.title} | MAISON YOTEI`;
+  box.querySelector('[data-legal-title]').textContent = L.title;
+  box.querySelector('[data-legal-updated]').textContent = `${t('legal_updated')} ${LEGAL.updated}`;
+  box.querySelector('[data-legal-toc]').innerHTML = L.sections.map((s, i) => `<a href="#${s.id}"><i>${pad(i + 1)}</i>${esc(s.title)}</a>`).join('');
+  box.querySelector('[data-legal-body]').innerHTML = L.sections.map((s, i) => `
+    <section class="legal-section" id="${s.id}">
+      <p class="eyebrow">${pad(i + 1)}</p>
+      <h2 class="title">${esc(s.title)}</h2>
+      ${s.paras ? s.paras.map(p => `<p>${esc(p)}</p>`).join('') : ''}
+      ${s.rows ? `<dl class="legal-rows">${s.rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${/@/.test(b) ? `<a href="mailto:${esc(b)}">${esc(b)}</a>` : esc(b)}</dd></div>`).join('')}</dl>` : ''}
+    </section>`).join('');
+}
+
+/* ---------- lightbox ---------- */
+let LB = { list: [], i: 0 };
+function openLightbox(list, i) {
+  const lb = document.querySelector('.lightbox'); if (!lb) return;
+  LB = { list, i }; lb.hidden = false; document.body.classList.add('lb-open'); lenis?.stop(); showLb();
+}
+function showLb() {
+  const lb = document.querySelector('.lightbox');
+  lb.querySelector('img').src = LB.list[LB.i];
+  lb.querySelector('.lb-count').textContent = `${pad(LB.i + 1)} / ${pad(LB.list.length)}`;
+}
+function closeLb() { const lb = document.querySelector('.lightbox'); lb.hidden = true; document.body.classList.remove('lb-open'); lenis?.start(); }
+function initLightbox() {
+  const lb = document.querySelector('.lightbox'); if (!lb) return;
+  lb.querySelector('.lb-close').onclick = closeLb;
+  lb.querySelector('.lb-prev').onclick = () => { LB.i = (LB.i - 1 + LB.list.length) % LB.list.length; showLb(); };
+  lb.querySelector('.lb-next').onclick = () => { LB.i = (LB.i + 1) % LB.list.length; showLb(); };
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') lb.querySelector('.lb-prev').click();
+    if (e.key === 'ArrowRight') lb.querySelector('.lb-next').click();
+  });
+}
+
+/* ---------- scroll: Lenis + shared listeners ---------- */
+const scrollFns = [];
+const onScroll = fn => scrollFns.push(fn);
+function initScroll() {
+  if (!REDUCED && window.Lenis) {
+    lenis = new window.Lenis({ duration: 1.25, easing: x => 1 - Math.pow(1 - x, 4), smoothWheel: true });
+    const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    lenis.on('scroll', () => scrollFns.forEach(f => f()));
+  }
+  addEventListener('scroll', () => { if (!lenis) scrollFns.forEach(f => f()); }, { passive: true });
+  addEventListener('resize', () => scrollFns.forEach(f => f()));
+  // anchors through Lenis
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    closeMenu();
+    if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.6 }); else target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+  });
+}
+
+/* ---------- parallax ---------- */
+function initParallax() {
+  if (REDUCED) return;
+  const items = [...document.querySelectorAll('[data-parallax]')];
+  const run = () => {
+    const vh = innerHeight;
+    for (const el of items) {
+      const box = el.parentElement.getBoundingClientRect();
+      if (box.bottom < -100 || box.top > vh + 100) continue;
+      const f = parseFloat(el.dataset.parallax) || 0.1;
+      const off = (box.top + box.height / 2 - vh / 2) * f;
+      el.style.transform = `translate3d(0,${(-off).toFixed(1)}px,0) scale(${1 + f * 1.4})`;
+    }
+  };
+  onScroll(run); run();
+}
+
+/* ---------- header: solid after hero, hides on scroll down ---------- */
+function initHeader() {
+  const header = document.querySelector('.site-header');
+  let last = 0;
+  const run = () => {
+    const y = lenis ? lenis.scroll : scrollY;
+    const heroH = (document.querySelector('.hero, .r-hero')?.offsetHeight || 0) - 80;
+    header.classList.toggle('is-solid', y > Math.max(40, heroH * 0.6));
+    const down = lenis ? lenis.direction === 1 : y > last;
+    if (Math.abs(y - last) > 0.5) header.classList.toggle('is-hidden', y > 400 && down && !document.body.classList.contains('menu-open'));
+    last = y;
+  };
+  onScroll(run); run();
+  const btn = document.querySelector('.menu-btn');
+  btn.addEventListener('click', () => (btn.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu()));
+}
+function openMenu() {
+  const btn = document.querySelector('.menu-btn'), panel = document.querySelector('.nav-panel');
+  btn.setAttribute('aria-expanded', 'true'); panel.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('menu-open'); btn.querySelector('.menu-text').textContent = t('close'); lenis?.stop();
+}
+function closeMenu() {
+  const btn = document.querySelector('.menu-btn'), panel = document.querySelector('.nav-panel');
+  if (!btn || btn.getAttribute('aria-expanded') !== 'true') return;
+  btn.setAttribute('aria-expanded', 'false'); panel.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('menu-open'); btn.querySelector('.menu-text').textContent = t('menu'); lenis?.start();
+}
+
+/* ---------- reveal observer ---------- */
+let io = null;
+function observe(el) {
+  if (REDUCED || !('IntersectionObserver' in window)) { el.classList.add('in'); return; }
+  io = io || new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); countUp(en.target); }
+  }), { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+  io.observe(el);
+}
+function countUp(el) {
+  el.querySelectorAll?.('[data-count]').forEach(n => {
+    const to = +n.dataset.count; let s = null;
+    const step = ts => { s = s || ts; const p = Math.min(1, (ts - s) / 1200); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    n.textContent = 0; requestAnimationFrame(step);
+  });
+}
+
+/* ---------- custom cursor ---------- */
+function initCursor() {
+  const c = document.querySelector('.cursor');
+  if (!c || !FINE || REDUCED) { c?.remove(); return; }
+  document.body.classList.add('has-cursor');
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; c.classList.add('on'); });
+  document.addEventListener('pointerleave', () => c.classList.remove('on'));
+  const loop = () => { cx += (x - cx) * 0.18; cy += (y - cy) * 0.18; c.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); };
+  loop();
+  document.addEventListener('pointerover', e => {
+    const tgt = e.target.closest('[data-cursor], a, button, input, select, textarea');
+    c.classList.toggle('is-link', !!tgt && !tgt.dataset?.cursor);
+    c.classList.toggle('is-label', !!tgt?.dataset?.cursor);
+    c.querySelector('.cursor-label').textContent = tgt?.dataset?.cursor === 'discover' ? t('discover') : tgt?.dataset?.cursor === 'view' ? t('view') : '';
+  });
+}
+function bindCursorTargets() { /* labels are read on hover; nothing to bind */ }
+
+/* ---------- page wipe between pages ---------- */
+function initWipe() {
+  const w = document.querySelector('.wipe');
+  if (!w) return;
+  requestAnimationFrame(() => setTimeout(() => w.classList.remove('is-on'), 60));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || a.target || e.metaKey || e.ctrlKey || REDUCED) return;
+    const href = a.getAttribute('href');
+    if (!/^(index|residence)\.html/.test(href)) return;
+    const here = location.pathname.split('/').pop() || 'index.html';
+    if (href.split('#')[0] === here && href.includes('#')) return; // same page anchor
+    e.preventDefault();
+    w.classList.add('is-on');
+    setTimeout(() => { location.href = href; }, 650);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) w.classList.remove('is-on'); });
+}
+
+/* ---------- loader ---------- */
+function runLoader() {
+  const body = document.body;
+  if (!body.classList.contains('is-loading')) return Promise.resolve();
+  const seen = ss && store.get('my-intro', ss);
+  if (REDUCED || seen) { body.classList.remove('is-loading'); body.classList.add('is-ready'); return Promise.resolve(); }
+  store.set('my-intro', '1', ss);
+  return new Promise(res => {
+    requestAnimationFrame(() => body.classList.add('loader-play'));
+    setTimeout(() => { body.classList.add('loader-out'); }, 2300);
+    setTimeout(() => { body.classList.remove('is-loading', 'loader-play'); body.classList.add('is-ready'); res(); }, 3300);
+  });
+}
+
+/* ---------- enquiry form ---------- */
+function initForm() {
+  const form = document.querySelector('[data-enquire]');
+  if (!form) return;
+  const status = form.querySelector('.form-status');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const id = SITE.settings.formspree_id;
+    const data = new FormData(form);
+    if (!id) {
+      const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
+      status.textContent = SITE.settings.email;
+      location.href = `mailto:${SITE.settings.email}?subject=${encodeURIComponent('MAISON YOTEI enquiry')}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = t('f_sending');
+    try {
+      const res = await fetch(`https://formspree.io/f/${id}`, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.reset(); status.textContent = t('f_success');
+    } catch (err) { status.textContent = t('f_error'); }
+    finally { btn.disabled = false; btn.textContent = t('f_submit'); }
+  });
+}
+
+/* ---------- boot ---------- */
+(async function boot() {
+  const [site, res] = await Promise.all([
+    fetch('content/site.json', { cache: 'no-cache' }).then(r => r.json()),
+    fetch('content/residences.json', { cache: 'no-cache' }).then(r => r.json())
+  ]);
+  SITE = site; RES = res;
+  SIZES = await fetch('assets/img/sizes.json').then(r => r.json()).catch(() => ({}));
+  if (document.body.classList.contains('page-legal')) LEGAL = await fetch('content/legal.json', { cache: 'no-cache' }).then(r => r.json());
+  const lc = document.createElement('div'); lc.hidden = true; lc.setAttribute('data-lockup-cache', ''); lc.setAttribute('data-svg', 'assets/brand/lockup.svg'); document.body.appendChild(lc);
+  LANG = detectLang(SITE.settings.default_lang);
+  await inlineSvgs();
+  document.querySelectorAll('[data-year]').forEach(e => { e.textContent = new Date().getFullYear(); });
+  document.querySelectorAll('[data-email]').forEach(a => { a.textContent = SITE.settings.email; a.href = `mailto:${SITE.settings.email}`; });
+  document.querySelectorAll('[data-operator]').forEach(a => { a.href = SITE.settings.operator_url; });
+  fillImages();
+  applyTexts();
+  document.querySelectorAll('.reveal, .media').forEach(observe);
+  initScroll();
+  initHeader();
+  initParallax();
+  initSeasonsPin();
+  initLightbox();
+  initForm();
+  initCursor();
+  initWipe();
+  await runLoader();
+  renderHero();
+  initSnow();
+  updateHeroCaption();
+  if ((isHome() || isLegal()) && location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) setTimeout(() => (lenis ? lenis.scrollTo(target, { immediate: true }) : target.scrollIntoView()), 80);
+  }
+  addEventListener('hashchange', () => { if (!isHome() && !isLegal()) { renderResidencePage(); scrollTo(0, 0); lenis?.scrollTo(0, { immediate: true }); } });
+})();
+}

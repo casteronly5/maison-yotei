@@ -1,0 +1,305 @@
+{
+  "updated": "2026-12-19",
+  "i18n": {
+    "zh-Hans": {
+      "title": "法律信息",
+      "sections": [
+        {
+          "id": "privacy",
+          "title": "隐私政策",
+          "paras": [
+            "合同会社スノー・エステート（以下简称“本公司”）运营 MAISON YOTEI 网站（以下简称“本网站”），依照日本《个人信息保护法》及相关法规，妥善处理您的个人信息。",
+            "【收集的信息】通过咨询表单提交的姓名、电子邮箱、入住与退房日期、人数、户型偏好及留言；以及网站服务器自动记录的访问信息（IP 地址、浏览器类型、访问时间等）。",
+            "【使用目的】回复您的咨询，提供房态、价格与预订相关信息；入住前后的联络与服务；在征得您同意后记录住宿偏好，以便下次入住；改进本网站。",
+            "【委托与第三方提供】除法律规定的情形外，未经本人同意，本公司不会向第三方提供个人信息。为处理表单与托管网站，本公司可能委托外部服务商处理数据，其中部分服务商位于日本境外；本公司将对其进行必要且适当的监督。",
+            "【保存期限】个人信息仅在实现上述目的所需的期间内保存，之后予以删除。",
+            "【安全管理】本公司采取必要且合理的措施，防止个人信息的泄露、遗失或损毁。",
+            "【查询、更正与删除】如需查询、更正、停止使用或删除您的个人信息，请联系：stay@maisonyotei.com。",
+            "【政策变更】本政策如有变更，将在本页面公布。"
+          ]
+        },
+        {
+          "id": "terms",
+          "title": "网站使用条款",
+          "paras": [
+            "本网站的文字、图片、标志及设计等内容的著作权及其他权利，归本公司或正当权利人所有。未经许可，禁止复制、转载或修改。",
+            "本网站中的建筑与室内图片为效果图，部分风景照片为意象图片，并非于项目现场拍摄。户型、设施、景观、服务与价格可能变更，以正式预订时确认的内容为准。",
+            "本公司努力确保网站信息准确，但不保证其完整性与时效性。除法律另有规定外，本公司对因使用本网站而产生的损失不承担责任。",
+            "本网站可能包含外部网站链接，本公司不对链接网站的内容负责。",
+            "禁止违反法律、侵害他人权利或妨碍本网站运营的行为。",
+            "本条款以日本法律为准据法。因本网站产生的争议，以本公司所在地管辖的法院为第一审专属管辖法院。"
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "Cookie 政策",
+          "paras": [
+            "本网站不使用广告或访问分析用的 Cookie。",
+            "为改善浏览体验，本网站仅在您浏览器的本地存储中保存语言选择及开场动画是否已播放。这些信息不会发送到服务器，也不会用于识别个人，您可以随时在浏览器设置中清除。",
+            "页面字体与部分程序由 Google Fonts 与 jsDelivr 提供，加载时您的 IP 地址等信息会传送至这些服务商。",
+            "如今后引入分析工具，本公司将更新本页面，并提供必要的选择方式。"
+          ]
+        },
+        {
+          "id": "company",
+          "title": "运营公司",
+          "rows": [
+            [
+              "品牌",
+              "MAISON YOTEI"
+            ],
+            [
+              "项目所在地",
+              "北海道 二世古 樺山"
+            ],
+            [
+              "运营公司",
+              "合同会社スノー・エステート"
+            ],
+            [
+              "公司网站",
+              "snow-estate.com"
+            ],
+            [
+              "公司所在地",
+              "待公布"
+            ],
+            [
+              "旅馆业营业许可",
+              "取得后公布"
+            ],
+            [
+              "联系方式",
+              "stay@maisonyotei.com"
+            ]
+          ]
+        }
+      ]
+    },
+    "zh-Hant": {
+      "title": "法律資訊",
+      "sections": [
+        {
+          "id": "privacy",
+          "title": "隱私政策",
+          "paras": [
+            "合同会社スノー・エステート（以下簡稱「本公司」）營運 MAISON YOTEI 網站（以下簡稱「本網站」），依照日本《個人資訊保護法》及相關法規，妥善處理您的個人資訊。",
+            "【蒐集的資訊】透過諮詢表單提交的姓名、電子郵件、入住與退房日期、人數、房型偏好及留言；以及網站伺服器自動記錄的存取資訊（IP 位址、瀏覽器類型、存取時間等）。",
+            "【使用目的】回覆您的諮詢，提供房況、價格與預訂相關資訊；入住前後的聯繫與服務；在徵得您同意後記錄住宿偏好，以便下次入住；改善本網站。",
+            "【委託與第三方提供】除法律規定的情形外，未經本人同意，本公司不會向第三方提供個人資訊。為處理表單與託管網站，本公司可能委託外部服務商處理資料，其中部分服務商位於日本境外；本公司將對其進行必要且適當的監督。",
+            "【保存期限】個人資訊僅在實現上述目的所需的期間內保存，之後予以刪除。",
+            "【安全管理】本公司採取必要且合理的措施，防止個人資訊外洩、遺失或毀損。",
+            "【查詢、更正與刪除】如需查詢、更正、停止使用或刪除您的個人資訊，請聯繫：stay@maisonyotei.com。",
+            "【政策變更】本政策如有變更，將於本頁面公布。"
+          ]
+        },
+        {
+          "id": "terms",
+          "title": "網站使用條款",
+          "paras": [
+            "本網站的文字、圖片、標誌及設計等內容之著作權及其他權利，歸本公司或正當權利人所有。未經許可，禁止重製、轉載或修改。",
+            "本網站中的建築與室內圖片為效果圖，部分風景照片為意象圖片，並非於項目現場拍攝。房型、設施、景觀、服務與價格可能變更，以正式預訂時確認的內容為準。",
+            "本公司致力確保網站資訊正確，但不保證其完整性與時效性。除法律另有規定外，本公司對因使用本網站而產生的損失不負責任。",
+            "本網站可能包含外部網站連結，本公司不對連結網站的內容負責。",
+            "禁止違反法律、侵害他人權利或妨礙本網站營運的行為。",
+            "本條款以日本法律為準據法。因本網站產生的爭議，以本公司所在地管轄之法院為第一審專屬管轄法院。"
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "Cookie 政策",
+          "paras": [
+            "本網站不使用廣告或流量分析用的 Cookie。",
+            "為改善瀏覽體驗，本網站僅在您瀏覽器的本機儲存中保存語言選擇及開場動畫是否已播放。這些資訊不會傳送至伺服器，也不會用於識別個人，您可以隨時在瀏覽器設定中清除。",
+            "頁面字體與部分程式由 Google Fonts 與 jsDelivr 提供，載入時您的 IP 位址等資訊會傳送至這些服務商。",
+            "如日後導入分析工具，本公司將更新本頁面，並提供必要的選擇方式。"
+          ]
+        },
+        {
+          "id": "company",
+          "title": "營運公司",
+          "rows": [
+            [
+              "品牌",
+              "MAISON YOTEI"
+            ],
+            [
+              "項目所在地",
+              "北海道 二世古 樺山"
+            ],
+            [
+              "營運公司",
+              "合同会社スノー・エステート"
+            ],
+            [
+              "公司網站",
+              "snow-estate.com"
+            ],
+            [
+              "公司所在地",
+              "待公布"
+            ],
+            [
+              "旅館業營業許可",
+              "取得後公布"
+            ],
+            [
+              "聯絡方式",
+              "stay@maisonyotei.com"
+            ]
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "title": "規約・ポリシー",
+      "sections": [
+        {
+          "id": "privacy",
+          "title": "プライバシーポリシー",
+          "paras": [
+            "合同会社スノー・エステート（以下「当社」）は、MAISON YOTEI ウェブサイト（以下「本サイト」）の運営にあたり、個人情報の保護に関する法律その他の関係法令を遵守し、お客さまの個人情報を適切に取り扱います。",
+            "【取得する情報】お問い合わせフォームでご入力いただくお名前、メールアドレス、チェックイン・チェックアウト日、人数、ご希望のレジデンス、メッセージ。および、サーバーが自動的に記録するアクセス情報（IPアドレス、ブラウザの種類、アクセス日時など）。",
+            "【利用目的】お問い合わせへの回答、空室・料金・ご予約に関するご案内。ご滞在前後のご連絡とサービスのご提供。ご了承をいただいたうえでの、次回ご滞在のためのお好みの記録。本サイトの改善。",
+            "【委託および第三者提供】法令に定める場合を除き、ご本人の同意なく個人情報を第三者に提供することはありません。フォームの処理やサイトのホスティングのため、外部の事業者（日本国外の事業者を含みます）に取り扱いを委託する場合があります。その際は、必要かつ適切な監督を行います。",
+            "【保存期間】利用目的の達成に必要な期間保存し、その後は削除します。",
+            "【安全管理】個人情報の漏えい、滅失またはき損を防止するため、必要かつ適切な措置を講じます。",
+            "【開示・訂正・削除のご請求】ご自身の個人情報の開示、訂正、利用停止、削除をご希望の場合は、stay@maisonyotei.com までご連絡ください。",
+            "【改定】本ポリシーを改定した場合は、本ページにてお知らせします。"
+          ]
+        },
+        {
+          "id": "terms",
+          "title": "サイト利用規約",
+          "paras": [
+            "本サイトに掲載する文章、画像、ロゴ、デザイン等の著作権その他の権利は、当社または正当な権利者に帰属します。無断での複製、転載、改変を禁じます。",
+            "本サイトの建物・室内の画像はCGパースです。一部の風景写真はイメージであり、現地で撮影したものではありません。間取り、設備、眺望、サービス、料金は変更となる場合があり、ご予約時にご確認いただく内容が優先します。",
+            "当社は掲載情報の正確性に努めますが、その完全性・最新性を保証するものではありません。法令に別段の定めがある場合を除き、本サイトのご利用により生じた損害について責任を負いません。",
+            "本サイトには外部サイトへのリンクが含まれる場合があります。リンク先の内容について当社は責任を負いません。",
+            "法令に違反する行為、第三者の権利を侵害する行為、本サイトの運営を妨げる行為を禁止します。",
+            "本規約は日本法に準拠し、本サイトに関する紛争については、当社所在地を管轄する裁判所を第一審の専属的合意管轄裁判所とします。"
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "Cookieポリシー",
+          "paras": [
+            "本サイトでは、広告やアクセス解析を目的とするCookieは使用していません。",
+            "閲覧を快適にするため、言語の選択とオープニング演出の再生有無のみを、お使いのブラウザ内（ローカルストレージ）に保存します。これらはサーバーに送信されず、個人の識別には使用しません。ブラウザの設定からいつでも削除できます。",
+            "フォントおよび一部のプログラムは Google Fonts と jsDelivr から読み込まれるため、その際にIPアドレス等の情報がこれらの事業者に送信されます。",
+            "今後アクセス解析ツールを導入する場合は、本ページを更新し、必要な選択方法をご案内します。"
+          ]
+        },
+        {
+          "id": "company",
+          "title": "運営会社",
+          "rows": [
+            [
+              "ブランド",
+              "MAISON YOTEI"
+            ],
+            [
+              "所在地（施設）",
+              "北海道ニセコ 樺山"
+            ],
+            [
+              "運営会社",
+              "合同会社スノー・エステート"
+            ],
+            [
+              "ウェブサイト",
+              "snow-estate.com"
+            ],
+            [
+              "所在地（会社）",
+              "後日公開"
+            ],
+            [
+              "旅館業許可",
+              "取得後に掲載"
+            ],
+            [
+              "お問い合わせ",
+              "stay@maisonyotei.com"
+            ]
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Legal",
+      "sections": [
+        {
+          "id": "privacy",
+          "title": "Privacy policy",
+          "paras": [
+            "Snow Estate LLC (合同会社スノー・エステート, \"we\") operates the MAISON YOTEI website (the \"Site\") and handles personal information in accordance with Japan's Act on the Protection of Personal Information and related laws.",
+            "What we collect. The name, email address, arrival and departure dates, number of guests, preferred residence and message you submit through the enquiry form; and access information recorded automatically by the web server (IP address, browser type, time of access).",
+            "How we use it. To answer your enquiry and send availability, rates and booking information; to contact you and provide services before and during your stay; with your permission, to record your preferences for future stays; and to improve the Site.",
+            "Sharing. Except where required by law, we do not provide personal information to third parties without your consent. We may entrust form processing and website hosting to service providers, some of them outside Japan, and supervise them appropriately.",
+            "Retention. We keep personal information only as long as needed for these purposes, then delete it.",
+            "Security. We take necessary and appropriate measures to prevent leakage, loss or damage of personal information.",
+            "Your requests. To request disclosure, correction, suspension of use or deletion of your personal information, write to stay@maisonyotei.com.",
+            "Changes. Any change to this policy will be published on this page."
+          ]
+        },
+        {
+          "id": "terms",
+          "title": "Terms of use",
+          "paras": [
+            "Copyright and other rights in the text, images, logos and design of the Site belong to us or their rightful owners. Copying, reproduction or alteration without permission is prohibited.",
+            "Images of the architecture and interiors are renderings, and some landscape photographs are mood images not taken on site. Layouts, facilities, views, services and rates may change; the details confirmed at the time of booking prevail.",
+            "We strive for accuracy but do not guarantee that information on the Site is complete or current. Except as required by law, we accept no liability for loss arising from use of the Site.",
+            "The Site may link to external websites, for whose content we are not responsible.",
+            "Unlawful acts, acts that infringe the rights of others and acts that interfere with the operation of the Site are prohibited.",
+            "These terms are governed by the laws of Japan. The court with jurisdiction over our registered office shall have exclusive jurisdiction in the first instance."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "Cookie policy",
+          "paras": [
+            "The Site uses no advertising or analytics cookies.",
+            "To make browsing easier, the Site stores only your language choice and whether the opening animation has played, in your browser's local storage. This information is not sent to our server or used to identify you, and you can clear it at any time in your browser settings.",
+            "Fonts and some scripts are loaded from Google Fonts and jsDelivr, which receive information such as your IP address when they load.",
+            "If we introduce analytics in future, we will update this page and provide the necessary choices."
+          ]
+        },
+        {
+          "id": "company",
+          "title": "Operator",
+          "rows": [
+            [
+              "Brand",
+              "MAISON YOTEI"
+            ],
+            [
+              "Location",
+              "Kabayama, Niseko, Hokkaido"
+            ],
+            [
+              "Operator",
+              "Snow Estate LLC (合同会社スノー・エステート)"
+            ],
+            [
+              "Website",
+              "snow-estate.com"
+            ],
+            [
+              "Registered office",
+              "To be announced"
+            ],
+            [
+              "Hotel licence",
+              "To be published once issued"
+            ],
+            [
+              "Contact",
+              "stay@maisonyotei.com"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
