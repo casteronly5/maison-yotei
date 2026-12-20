@@ -215,9 +215,10 @@ function initSeasonsPin() {
   const pin = sec.querySelector('.seasons-pin');
   const track = sec.querySelector('.seasons-track');
   const meter = sec.querySelector('.seasons-meter i');
+  const head = sec.querySelector('.seasons-head');
   const desktop = () => innerWidth > 900 && !REDUCED;
   const layout = () => {
-    if (!desktop()) { sec.style.height = ''; track.style.transform = ''; return; }
+    if (!desktop()) { sec.style.height = ''; track.style.transform = ''; if (head) head.style.transform = ''; return; }
     const dist = Math.max(0, Math.ceil(track.offsetLeft + track.scrollWidth - innerWidth));
     sec.style.height = `${innerHeight + dist}px`;
     sec.dataset.dist = dist;
@@ -230,6 +231,7 @@ function initSeasonsPin() {
     document.body.classList.toggle('in-seasons', r.top < innerHeight * .5 && r.bottom > innerHeight * .5);
     const p = Math.min(1, Math.max(0, -r.top / Math.max(1, dist)));
     track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+    if (head) head.style.transform = track.style.transform;
     if (meter) meter.style.transform = `scaleX(${p})`;
   });
 }

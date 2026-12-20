@@ -813,3 +813,4 @@ p, li, dd { text-wrap: pretty; line-break: strict; }
 :lang(ja) p, :lang(ja) li, :lang(ja) dd { word-break: auto-phrase; }
 .in-seasons .side-label { opacity: 0 !important; }
 .seasons-head { flex: 0 0 min(460px, 32vw); }
+.season .media { aspect-ratio: 3 / 2 !important; }
