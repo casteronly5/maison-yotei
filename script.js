@@ -566,7 +566,7 @@ function initForm() {
     fetch('content/residences.json', { cache: 'no-cache' }).then(r => r.json())
   ]);
   SITE = site; RES = res;
-  SIZES = await fetch('assets/img/sizes.json').then(r => r.json()).catch(() => ({}));
+  SIZES = await fetch('assets/img/sizes.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
   if (document.body.classList.contains('page-legal')) LEGAL = await fetch('content/legal.json', { cache: 'no-cache' }).then(r => r.json());
   const lc = document.createElement('div'); lc.hidden = true; lc.setAttribute('data-lockup-cache', ''); lc.setAttribute('data-svg', 'assets/brand/lockup.svg'); document.body.appendChild(lc);
   LANG = detectLang(SITE.settings.default_lang);
