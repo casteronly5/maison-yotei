@@ -222,31 +222,44 @@ function initSeasonsPin() {
 
 /* ---------- residences ---------- */
 const spec = r => `${r.area} m² · ${r.layout} · ${r.capacity} ${t('guests_unit')}`;
+let STAGE_ID = 'penthouse';
 function renderResidences() {
   const box = document.querySelector('[data-building]');
-  if (!box) return;
-  const floors = [4, 3, 2, 1];
-  box.innerHTML = floors.map(f => {
-    const units = RES.filter(r => r.floor === f);
-    const lobby = f === 1 ? `<span class="b-lobby" style="flex-grow:110">${esc(t('lobby'))}</span>` : '';
-    return `<div class="b-floor"><span class="b-level">${f}F</span><div class="b-units">${units.map(r => `
-      <a class="b-unit" href="${resUrl(r.id)}" data-unit="${esc(r.id)}" style="flex-grow:${r.area}" data-cursor="discover">
-        <b>${esc(r.id === 'penthouse' ? rt(r, 'name') : r.id.toUpperCase())}</b><span>${r.area} m²</span>
-      </a>`).join('')}${lobby}</div></div>`;
-  }).join('');
-  const card = document.querySelector('[data-building-card]');
-  const show = id => {
-    const r = RES.find(x => x.id === id) || RES[RES.length - 1];
-    box.querySelectorAll('.b-unit').forEach(u => u.classList.toggle('is-on', u.dataset.unit === r.id));
-    card.innerHTML = `<figure class="bc-image"><img src="${esc(r.cover)}" alt=""></figure>
-      <p class="eyebrow">${r.floor}F · TYPE ${esc(r.type)}</p>
-      <h3 class="bc-name">${esc(rt(r, 'name'))}</h3>
-      <p class="bc-spec">${esc(spec(r))}</p>
-      <p class="bc-sum">${esc(rt(r, 'summary'))}</p>
-      <a class="link-arrow" href="${resUrl(r.id)}">${esc(t('discover'))}</a>`;
-  };
-  box.querySelectorAll('.b-unit').forEach(u => { u.addEventListener('pointerenter', () => show(u.dataset.unit)); u.addEventListener('focus', () => show(u.dataset.unit)); });
-  show(card.dataset.current || 'penthouse');
+  const stage = document.querySelector('[data-stage]');
+  if (box && stage) {
+    box.innerHTML = [4, 3, 2, 1].map(f => {
+      const units = RES.filter(r => r.floor === f);
+      const cells = units.map(r => `<button type="button" class="fl-cell${f === 4 ? ' is-span' : ''}" data-unit="${esc(r.id)}">
+          <b>${esc(r.id === 'penthouse' ? rt(r, 'name') : r.name.replace('Maison ', ''))}</b><span>${r.area} m² · ${r.layout}</span></button>`).join('')
+        + (f === 1 ? `<span class="fl-cell is-lobby">${esc(t('lobby'))}</span>` : '');
+      return `<div class="fl-row" role="listitem"><span class="fl-level">${f}F</span><div class="fl-cells">${cells}</div></div>`;
+    }).join('');
+    stage.innerHTML = `<div class="stage-imgs"><img alt=""><img alt=""></div><div class="stage-shade"></div><div class="stage-cap"></div>`;
+    const imgs = stage.querySelectorAll('.stage-imgs img'); let front = 0;
+    const show = (id, first) => {
+      const r = RES.find(x => x.id === id) || RES[RES.length - 1];
+      STAGE_ID = r.id;
+      box.querySelectorAll('.fl-cell[data-unit]').forEach(c => c.classList.toggle('is-on', c.dataset.unit === r.id));
+      const src = r.stage || r.cover;
+      const next = first ? imgs[0] : imgs[1 - front];
+      if (!first && next.getAttribute('src') === src && next.classList.contains('on')) return;
+      next.src = src;
+      const swap = () => { imgs.forEach(i => i.classList.toggle('on', i === next)); front = [...imgs].indexOf(next); };
+      next.complete ? swap() : next.addEventListener('load', swap, { once: true });
+      stage.querySelector('.stage-cap').innerHTML = `
+        <p class="eyebrow light">${r.floor}F · TYPE ${esc(r.type)}</p>
+        <h3 class="stage-name">${esc(rt(r, 'name'))}</h3>
+        <p class="stage-spec">${esc(spec(r))}</p>
+        <p class="stage-sum">${esc(rt(r, 'summary'))}</p>
+        <a class="link-arrow" href="${resUrl(r.id)}">${esc(t('discover'))}</a>`;
+    };
+    box.querySelectorAll('.fl-cell[data-unit]').forEach(c => {
+      c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(c.dataset.unit); });
+      c.addEventListener('focus', () => show(c.dataset.unit));
+      c.addEventListener('click', () => show(c.dataset.unit));
+    });
+    show(STAGE_ID, true);
+  }
   const tbl = document.querySelector('[data-res-table]');
   if (tbl) tbl.innerHTML = `<thead><tr><th>${esc(t('floor'))}</th><th>${esc(t('nav_residences'))}</th><th>${esc(t('capacity'))}</th><th>${esc(t('layout'))}</th><th>${esc(t('area'))}</th><th>${esc(t('price'))}</th></tr></thead><tbody>${
     RES.map(r => `<tr><td>${r.floor}F</td><td><a href="${resUrl(r.id)}">${esc(rt(r, 'name'))}</a></td><td>${esc(r.capacity)} ${esc(t('guests_unit'))}</td><td>${r.layout}</td><td>${r.area} m²</td><td>${esc(t('price_on_request'))}</td></tr>`).join('')}</tbody>`;
@@ -302,7 +315,7 @@ function renderFooter() {
   const f = document.querySelector('[data-footer]');
   if (!f) return;
   const home = isHome() ? '' : 'index.html';
-  const explore = [['story', 'nav_story'], ['access', 'nav_access'], ['residences', 'nav_residences'], ['penthouse', 'nav_penthouse'], ['ownership', 'nav_ownership'], ['sales', 'nav_sales'], ['area', 'nav_area']];
+  const explore = [['statement', 'nav_scarcity'], ['location', 'nav_location'], ['residences', 'nav_residences'], ['penthouse', 'nav_penthouse'], ['ownership', 'nav_ownership'], ['sales', 'nav_sales'], ['area', 'nav_area']];
   const legal = [['property', 'property'], ['privacy', 'privacy'], ['terms', 'terms'], ['cookies', 'cookies'], ['company', 'company']];
   const st = SITE.settings;
   f.innerHTML = `

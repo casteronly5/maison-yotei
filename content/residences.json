@@ -60,7 +60,8 @@
           "Concierge and day-to-day management (planned)"
         ]
       }
-    }
+    },
+    "stage": "assets/img/hearth-04.jpg"
   },
   {
     "id": "1b",
@@ -123,7 +124,8 @@
           "Concierge and day-to-day management (planned)"
         ]
       }
-    }
+    },
+    "stage": "assets/img/hearth-05.jpg"
   },
   {
     "id": "2a",
@@ -186,7 +188,8 @@
           "Concierge and day-to-day management (planned)"
         ]
       }
-    }
+    },
+    "stage": "assets/img/atelier-05.jpg"
   },
   {
     "id": "2c",
@@ -249,7 +252,8 @@
           "Concierge and day-to-day management (planned)"
         ]
       }
-    }
+    },
+    "stage": "assets/img/collection-living.jpg"
   },
   {
     "id": "2d",
@@ -312,7 +316,8 @@
           "Concierge and day-to-day management (planned)"
         ]
       }
-    }
+    },
+    "stage": "assets/img/hearth-01.jpg"
   },
   {
     "id": "3a",
@@ -375,7 +380,8 @@
           "Concierge and day-to-day management (planned)"
         ]
       }
-    }
+    },
+    "stage": "assets/img/hearth-07.jpg"
   },
   {
     "id": "3c",
@@ -438,7 +444,8 @@
           "Concierge and day-to-day management (planned)"
         ]
       }
-    }
+    },
+    "stage": "assets/img/atelier-03.jpg"
   },
   {
     "id": "3d",
@@ -501,7 +508,8 @@
           "Concierge and day-to-day management (planned)"
         ]
       }
-    }
+    },
+    "stage": "assets/img/atelier-04.jpg"
   },
   {
     "id": "penthouse",
@@ -568,6 +576,7 @@
           "Concierge and day-to-day management (planned)"
         ]
       }
-    }
+    },
+    "stage": "assets/img/penthouse-living.jpg"
   }
 ]

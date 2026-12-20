@@ -25,6 +25,7 @@ content:
       - { name: capacity, label: Planned capacity（规划定员）, type: string }
       - { name: cover, label: Cover image（封面图）, type: image }
       - { name: hero, label: Page hero image（详情页首图）, type: image }
+      - { name: stage, label: Home stage image（首页切换大图）, type: image }
       - { name: images, label: Gallery（图集）, type: image, list: true }
       - name: i18n
         label: Texts（文案）
@@ -71,22 +72,17 @@ content:
             fields:
               - { name: image, label: Image, type: image }
               - { name: key, label: Text key, type: string, description: "spring / summer / autumn / winter" }
-          - { name: intro_image, label: intro_image, type: image }
-          - { name: birch_image, label: birch_image, type: image }
           - { name: nav_image, label: nav_image, type: image }
           - { name: sales_email, label: Sales email（销售邮箱）, type: string }
-          - { name: setting_image, label: setting_image, type: image }
-          - { name: setting_image_2, label: setting_image_2, type: image }
-          - { name: access_image, label: access_image, type: image }
-          - { name: res_image, label: res_image, type: image }
-          - { name: res_image_2, label: res_image_2, type: image }
           - { name: ph_image, label: ph_image, type: image }
           - { name: ph_image_2, label: ph_image_2, type: image }
           - { name: ph_image_3, label: ph_image_3, type: image }
-          - { name: day_image, label: day_image, type: image }
-          - { name: day_image_2, label: day_image_2, type: image }
           - { name: hosp_image, label: hosp_image, type: image }
           - { name: own_image, label: own_image, type: image }
+          - { name: statement_image, label: statement_image, type: image }
+          - { name: loc_image, label: loc_image, type: image }
+          - { name: map_image, label: map_image, type: image }
+          - { name: arch_image, label: arch_image, type: image }
       - name: i18n
         label: Texts（文案）
         type: object
@@ -103,7 +99,6 @@ content:
               - { name: close, label: close, type: string }
               - { name: scroll, label: scroll, type: string }
               - { name: loading, label: loading, type: string }
-              - { name: nav_story, label: nav_story, type: string }
               - { name: nav_seasons, label: nav_seasons, type: string }
               - { name: nav_residences, label: nav_residences, type: string }
               - { name: nav_hospitality, label: nav_hospitality, type: string }
@@ -113,9 +108,6 @@ content:
               - { name: hero_cap_1, label: hero_cap_1, type: string }
               - { name: hero_cap_2, label: hero_cap_2, type: string }
               - { name: hero_cap_3, label: hero_cap_3, type: string }
-              - { name: intro_eyebrow, label: intro_eyebrow, type: string }
-              - { name: intro_title, label: intro_title, type: string }
-              - { name: intro_body, label: intro_body, type: text }
               - { name: seasons_eyebrow, label: seasons_eyebrow, type: string }
               - { name: seasons_title, label: seasons_title, type: string }
               - { name: seasons_body, label: seasons_body, type: string }
@@ -129,7 +121,7 @@ content:
               - { name: winter_body, label: winter_body, type: text }
               - { name: res_eyebrow, label: res_eyebrow, type: string }
               - { name: res_title, label: res_title, type: string }
-              - { name: res_body, label: res_body, type: text }
+              - { name: res_body, label: res_body, type: string }
               - { name: discover, label: discover, type: string }
               - { name: table_title, label: table_title, type: string }
               - { name: hosp_eyebrow, label: hosp_eyebrow, type: string }
@@ -158,7 +150,6 @@ content:
               - { name: enquire_this, label: enquire_this, type: string }
               - { name: other_residences, label: other_residences, type: string }
               - { name: view, label: view, type: string }
-              - { name: birch_caption, label: birch_caption, type: string }
               - { name: footer_explore, label: footer_explore, type: string }
               - { name: footer_info, label: footer_info, type: string }
               - { name: footer_legal, label: footer_legal, type: string }
@@ -169,19 +160,10 @@ content:
               - { name: legal_updated, label: legal_updated, type: string }
               - { name: back_home, label: back_home, type: string }
               - { name: f_consent, label: f_consent, type: text }
-              - { name: nav_setting, label: nav_setting, type: string }
-              - { name: nav_access, label: nav_access, type: string }
               - { name: nav_penthouse, label: nav_penthouse, type: string }
               - { name: nav_ownership, label: nav_ownership, type: string }
               - { name: nav_sales, label: nav_sales, type: string }
               - { name: nav_area, label: nav_area, type: string }
-              - { name: setting_eyebrow, label: setting_eyebrow, type: string }
-              - { name: setting_title, label: setting_title, type: string }
-              - { name: setting_body, label: setting_body, type: text }
-              - { name: setting_fact, label: setting_fact, type: string }
-              - { name: access_eyebrow, label: access_eyebrow, type: string }
-              - { name: access_title, label: access_title, type: string }
-              - { name: access_body, label: access_body, type: text }
               - { name: access_note, label: access_note, type: string }
               - { name: min, label: min, type: string }
               - { name: place_hirafu, label: place_hirafu, type: string }
@@ -205,9 +187,6 @@ content:
               - { name: ph_title, label: ph_title, type: string }
               - { name: ph_body, label: ph_body, type: text }
               - { name: ph_link, label: ph_link, type: string }
-              - { name: day_eyebrow, label: day_eyebrow, type: string }
-              - { name: day_title, label: day_title, type: string }
-              - { name: day_body, label: day_body, type: text }
               - { name: own_eyebrow, label: own_eyebrow, type: string }
               - { name: own_title, label: own_title, type: string }
               - { name: own_body, label: own_body, type: text }
@@ -243,6 +222,32 @@ content:
               - { name: f_arrival, label: f_arrival, type: string }
               - { name: f_departure, label: f_departure, type: string }
               - { name: partnership, label: partnership, type: string }
+              - { name: statement_eyebrow, label: statement_eyebrow, type: string }
+              - { name: statement_title, label: statement_title, type: string }
+              - { name: statement_body, label: statement_body, type: text }
+              - { name: scarcity_eyebrow, label: scarcity_eyebrow, type: string }
+              - { name: scarcity_title, label: scarcity_title, type: string }
+              - { name: n_res, label: n_res, type: string }
+              - { name: n_floors, label: n_floors, type: string }
+              - { name: n_per_floor, label: n_per_floor, type: string }
+              - { name: n_from, label: n_from, type: string }
+              - { name: n_ph, label: n_ph, type: string }
+              - { name: n_hirafu, label: n_hirafu, type: string }
+              - { name: sc_1, label: sc_1, type: string }
+              - { name: sc_2, label: sc_2, type: string }
+              - { name: sc_3, label: sc_3, type: string }
+              - { name: sc_4, label: sc_4, type: string }
+              - { name: loc_eyebrow, label: loc_eyebrow, type: string }
+              - { name: loc_title, label: loc_title, type: string }
+              - { name: loc_body, label: loc_body, type: text }
+              - { name: map_site, label: map_site, type: string }
+              - { name: map_legend, label: map_legend, type: string }
+              - { name: arch_eyebrow, label: arch_eyebrow, type: string }
+              - { name: arch_title, label: arch_title, type: string }
+              - { name: arch_body, label: arch_body, type: text }
+              - { name: nav_location, label: nav_location, type: string }
+              - { name: nav_scarcity, label: nav_scarcity, type: string }
+              - { name: nav_architecture, label: nav_architecture, type: string }
           - { <<: *sitetext, name: ja, label: 日本語 }
           - { <<: *sitetext, name: zh-Hans, label: 简体中文 }
           - { <<: *sitetext, name: zh-Hant, label: 繁體中文 }

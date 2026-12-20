@@ -46,15 +46,15 @@
   <div class="nav-image"><img data-src-key="nav_image" alt=""></div>
   <div class="nav-list">
     <ol>
-      <li><a href="#story"><i>00</i><span data-i18n="nav_story"></span></a></li>
-      <li><a href="#setting"><i>01</i><span data-i18n="nav_setting"></span></a></li>
-      <li><a href="#access"><i>02</i><span data-i18n="nav_access"></span></a></li>
-      <li><a href="#seasons"><i>03</i><span data-i18n="nav_seasons"></span></a></li>
+      <li><a href="#statement"><i>00</i><span data-i18n="nav_scarcity"></span></a></li>
+      <li><a href="#location"><i>01</i><span data-i18n="nav_location"></span></a></li>
+      <li><a href="#seasons"><i>02</i><span data-i18n="nav_seasons"></span></a></li>
+      <li><a href="#architecture"><i>03</i><span data-i18n="nav_architecture"></span></a></li>
       <li><a href="#residences"><i>04</i><span data-i18n="nav_residences"></span></a></li>
       <li><a href="#penthouse"><i>05</i><span data-i18n="nav_penthouse"></span></a></li>
-      <li><a href="#hospitality"><i>07</i><span data-i18n="nav_hospitality"></span></a></li>
-      <li><a href="#ownership"><i>08</i><span data-i18n="nav_ownership"></span></a></li>
-      <li><a href="#sales"><i>09</i><span data-i18n="nav_sales"></span></a></li>
+      <li><a href="#hospitality"><i>06</i><span data-i18n="nav_hospitality"></span></a></li>
+      <li><a href="#ownership"><i>07</i><span data-i18n="nav_ownership"></span></a></li>
+      <li><a href="#sales"><i>08</i><span data-i18n="nav_sales"></span></a></li>
       <li><a href="#area"><i>—</i><span data-i18n="nav_area"></span></a></li>
       <li><a href="#enquire"><i>—</i><span data-i18n="nav_enquire"></span></a></li>
     </ol>
@@ -73,71 +73,74 @@
     </div>
     <div class="hero-foot">
       <p class="hero-caption"><span class="hero-count">01 / 03</span><span class="hero-cap-text"></span></p>
-      <a class="scroll-cue" href="#story"><span data-i18n="scroll">Scroll</span><i></i></a>
+      <a class="scroll-cue" href="#statement"><span data-i18n="scroll">Scroll</span><i></i></a>
       <div class="hero-progress"><i></i></div>
     </div>
   </section>
 
   <p class="side-label" data-i18n="side_label" aria-hidden="true"></p>
 
-  <!-- Prologue -->
-  <section class="story tone-paper" id="story">
-    <figure class="story-image media" data-cursor="view"><img data-src-key="intro_image" alt=""></figure>
-    <div class="story-text">
-      <p class="eyebrow reveal" data-i18n="intro_eyebrow"></p>
-      <h1 class="display split" data-i18n="intro_title"></h1>
-      <p class="lede reveal" data-i18n="intro_body"></p>
+  <!-- Statement: full-bleed rendering -->
+  <section class="statement" id="statement">
+    <figure class="statement-media media" data-fixed><img data-src-key="statement_image" alt="" data-parallax="0.06"></figure>
+    <div class="statement-shade"></div>
+    <div class="statement-text">
+      <p class="eyebrow light reveal" data-i18n="statement_eyebrow"></p>
+      <h1 class="display light split" data-i18n="statement_title"></h1>
+      <p class="statement-body reveal" data-i18n="statement_body"></p>
     </div>
   </section>
 
-  <section class="band tone-paper" aria-label="Birch forest">
-    <figure class="band-media media"><img data-src-key="birch_image" alt="" data-parallax="0.05"></figure>
-    <p class="band-caption reveal" data-i18n="birch_caption"></p>
+  <!-- Scarcity -->
+  <section class="scarcity tone-paper" aria-labelledby="sc-title">
+    <p class="eyebrow center reveal" data-i18n="scarcity_eyebrow"></p>
+    <h2 class="display center split" id="sc-title" data-i18n="scarcity_title"></h2>
+    <ul class="numbers">
+      <li class="reveal"><b data-count="9">9</b><span data-i18n="n_res"></span></li>
+      <li class="reveal"><b data-count="4">4</b><span data-i18n="n_floors"></span></li>
+      <li class="reveal"><b data-count="3">3</b><span data-i18n="n_per_floor"></span></li>
+      <li class="reveal"><b data-count="114">114</b><span data-i18n="n_from"></span></li>
+      <li class="reveal"><b data-count="374">374</b><span data-i18n="n_ph"></span></li>
+      <li class="reveal"><b>3–5</b><span data-i18n="n_hirafu"></span></li>
+    </ul>
+    <ul class="sc-notes reveal">
+      <li data-i18n="sc_1"></li><li data-i18n="sc_2"></li><li data-i18n="sc_3"></li><li data-i18n="sc_4"></li>
+    </ul>
   </section>
 
-  <!-- I Two mountains -->
-  <section class="yotei tone-dark" id="setting">
-    <div class="yotei-text">
-      <p class="eyebrow reveal" data-i18n="setting_eyebrow"></p>
-      <h2 class="display split" data-i18n="setting_title"></h2>
-      <p class="body reveal" data-i18n="setting_body"></p>
-      <p class="yotei-fact reveal" data-i18n="setting_fact"></p>
-    </div>
-    <figure class="yotei-main media" data-cursor="view"><img data-src-key="setting_image" alt=""></figure>
-    <figure class="yotei-side media" data-cursor="view"><img data-src-key="setting_image_2" alt=""></figure>
-  </section>
-
-  <!-- II Kabayama / access -->
-  <section class="kabayama tone-paper" id="access">
-    <div class="access-text">
-      <p class="eyebrow reveal" data-i18n="access_eyebrow"></p>
-      <h2 class="display split" data-i18n="access_title"></h2>
-      <p class="body reveal" data-i18n="access_body"></p>
-      <p class="access-address reveal" data-i18n="address"></p>
-    </div>
-    <figure class="access-map reveal" aria-label="Access">
-      <svg viewBox="0 0 640 460" role="img">
-        <g class="routes">
-          <path d="M330 270 L120 215" pathLength="1"/>
-          <path d="M330 270 L150 80" pathLength="1"/>
-          <path d="M330 270 L470 95" pathLength="1"/>
-          <path d="M330 270 L540 400" pathLength="1"/>
-        </g>
-        <g class="yotei-mark" transform="translate(560 250)"><path d="M-46 22 L-10 -26 Q0 -34 10 -26 L46 22 Z"/></g>
-        <circle class="me-ring" cx="330" cy="270" r="22"/><circle class="me" cx="330" cy="270" r="6"/>
-        <circle class="pt" cx="120" cy="215" r="4"/><circle class="pt" cx="150" cy="80" r="4"/><circle class="pt" cx="470" cy="95" r="4"/><circle class="pt" cx="540" cy="400" r="4"/>
+  <!-- I Location -->
+  <section class="chapter tone-dark" id="location">
+    <header class="chapter-head">
+      <p class="eyebrow center reveal" data-i18n="loc_eyebrow"></p>
+      <h2 class="display center split" data-i18n="loc_title"></h2>
+      <p class="body center reveal" data-i18n="loc_body"></p>
+    </header>
+    <figure class="wide media" data-cursor="view"><img data-src-key="loc_image" alt=""></figure>
+    <figure class="site-map reveal" aria-label="Site map">
+      <img data-src-key="map_image" alt="">
+      <svg class="site-svg" viewBox="0 0 1280 815" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <polygon class="plot" points="673,330 822,367 830,420 770,428 750,505 697,500 683,470" pathLength="1"/>
+        <circle class="pulse" cx="752" cy="415" r="34"/><circle class="pin" cx="752" cy="415" r="5"/>
+        <path class="lead" d="M757 410 L900 300 L1040 300"/>
       </svg>
-      <span class="m-label m-me">MAISON YOTEI<small>KABAYAMA</small></span>
-      <span class="m-label m-hirafu"><b data-i18n="place_hirafu"></b><em>3–5 <span data-i18n="min"></span></em></span>
-      <span class="m-label m-hanazono"><b data-i18n="place_hanazono"></b><em>15 <span data-i18n="min"></span></em></span>
-      <span class="m-label m-kutchan"><b data-i18n="place_kutchan"></b><em>10 <span data-i18n="min"></span></em></span>
-      <span class="m-label m-rusutsu"><b data-i18n="place_rusutsu"></b><em>30 <span data-i18n="min"></span></em></span>
-      <span class="m-label m-yotei"><b data-i18n="place_yotei"></b></span>
+      <span class="map-tag map-site"><b>MAISON YOTEI</b><small data-i18n="map_site"></small></span>
+      <span class="map-tag map-hirafu">↖ <b data-i18n="place_hirafu"></b><em>3–5 <span data-i18n="min"></span></em></span>
+      <span class="map-tag map-yotei"><b data-i18n="place_yotei"></b> →</span>
+      <div class="map-panel">
+        <p class="map-panel-title" data-i18n="map_legend"></p>
+        <dl>
+          <div><dt data-i18n="place_hirafu"></dt><dd>3–5 <span data-i18n="min"></span></dd></div>
+          <div><dt data-i18n="place_kutchan"></dt><dd>10 <span data-i18n="min"></span></dd></div>
+          <div><dt data-i18n="place_hanazono"></dt><dd>15 <span data-i18n="min"></span></dd></div>
+          <div><dt data-i18n="place_rusutsu"></dt><dd>30 <span data-i18n="min"></span></dd></div>
+        </dl>
+        <p class="map-address" data-i18n="address"></p>
+      </div>
       <figcaption data-i18n="access_note"></figcaption>
     </figure>
   </section>
 
-  <!-- III Seasons -->
+  <!-- II Seasons -->
   <section class="seasons tone-paper" id="seasons">
     <div class="seasons-pin">
       <div class="seasons-head">
@@ -150,89 +153,86 @@
     </div>
   </section>
 
+  <!-- III Architecture -->
+  <section class="split-sec tone-paper" id="architecture">
+    <figure class="split-media media" data-cursor="view"><img data-src-key="arch_image" alt=""></figure>
+    <div class="split-text">
+      <p class="eyebrow reveal" data-i18n="arch_eyebrow"></p>
+      <h2 class="display split" data-i18n="arch_title"></h2>
+      <p class="body reveal" data-i18n="arch_body"></p>
+    </div>
+  </section>
+
   <!-- IV The nine residences -->
-  <section class="residences tone-dark" id="residences">
-    <header class="res-head">
-      <p class="eyebrow reveal" data-i18n="res_eyebrow"></p>
-      <h2 class="display split" data-i18n="res_title"></h2>
-      <p class="body reveal" data-i18n="res_body"></p>
+  <section class="chapter residences tone-dark" id="residences">
+    <header class="chapter-head">
+      <p class="eyebrow center reveal" data-i18n="res_eyebrow"></p>
+      <h2 class="display center split" data-i18n="res_title"></h2>
+      <p class="body center reveal" data-i18n="res_body"></p>
     </header>
-    <div class="building-wrap">
-      <div class="building reveal" data-building></div>
-      <aside class="building-card" data-building-card aria-live="polite"></aside>
-    </div>
+    <div class="stage reveal" data-stage></div>
+    <div class="floors" data-building role="list"></div>
     <p class="building-hint" data-i18n="building_hint"></p>
-    <div class="res-table-wrap reveal">
-      <h3 class="res-table-title" data-i18n="table_title"></h3>
-      <table class="res-table" data-res-table></table>
-      <p class="res-note" data-i18n="res_note"></p>
-    </div>
   </section>
 
   <!-- V Penthouse -->
   <section class="penthouse tone-dark" id="penthouse">
     <figure class="ph-main media" data-cursor="view"><img data-src-key="ph_image" alt=""></figure>
-    <div class="ph-body">
-      <div class="ph-text">
-        <p class="eyebrow reveal" data-i18n="ph_eyebrow"></p>
-        <h2 class="display split" data-i18n="ph_title"></h2>
-        <p class="body reveal" data-i18n="ph_body"></p>
-        <dl class="ph-facts reveal">
-          <div><dt data-i18n="area"></dt><dd>374 m²</dd></div>
-          <div><dt data-i18n="floor"></dt><dd>4F</dd></div>
-          <div><dt data-i18n="layout"></dt><dd>6LDK</dd></div>
-          <div><dt data-i18n="capacity"></dt><dd>12–13</dd></div>
-        </dl>
-        <a class="link-arrow reveal" href="residence.html#penthouse" data-i18n="ph_link"></a>
-      </div>
-      <figure class="ph-side media" data-cursor="view"><img data-src-key="ph_image_2" alt=""></figure>
-      <figure class="ph-side2 media" data-cursor="view"><img data-src-key="ph_image_3" alt=""></figure>
+    <header class="chapter-head">
+      <p class="eyebrow center reveal" data-i18n="ph_eyebrow"></p>
+      <h2 class="display center split" data-i18n="ph_title"></h2>
+      <p class="body center reveal" data-i18n="ph_body"></p>
+    </header>
+    <dl class="ph-facts reveal">
+      <div><dt data-i18n="area"></dt><dd>374 m²</dd></div>
+      <div><dt data-i18n="floor"></dt><dd>4F</dd></div>
+      <div><dt data-i18n="layout"></dt><dd>6LDK</dd></div>
+      <div><dt data-i18n="capacity"></dt><dd>12–13</dd></div>
+    </dl>
+    <div class="pair">
+      <figure class="media" data-cursor="view"><img data-src-key="ph_image_2" alt=""></figure>
+      <figure class="media" data-cursor="view"><img data-src-key="ph_image_3" alt=""></figure>
     </div>
+    <p class="center"><a class="link-arrow reveal" href="residence.html#penthouse" data-i18n="ph_link"></a></p>
   </section>
 
-  <!-- VI A day -->
-  <section class="table tone-paper" id="living">
-    <figure class="table-image media" data-cursor="view"><img data-src-key="day_image" alt=""></figure>
-    <div class="table-text">
-      <p class="eyebrow reveal" data-i18n="day_eyebrow"></p>
-      <h2 class="display split" data-i18n="day_title"></h2>
-      <p class="body reveal" data-i18n="day_body"></p>
-      <figure class="table-small media" data-cursor="view"><img data-src-key="day_image_2" alt=""></figure>
-    </div>
-  </section>
-
-  <!-- VII Hospitality -->
-  <section class="hospitality tone-stone" id="hospitality">
-    <div class="hosp-text">
+  <!-- VI Hospitality -->
+  <section class="split-sec tone-stone" id="hospitality">
+    <div class="split-text">
       <p class="eyebrow reveal" data-i18n="hosp_eyebrow"></p>
       <h2 class="quote split" data-i18n="hosp_title"></h2>
       <p class="body reveal" data-i18n="hosp_body"></p>
     </div>
-    <figure class="hosp-image media" data-cursor="view"><img data-src-key="hosp_image" alt=""></figure>
+    <figure class="split-media media" data-cursor="view"><img data-src-key="hosp_image" alt=""></figure>
   </section>
 
-  <!-- VIII Ownership -->
-  <section class="ownership tone-dark" id="ownership">
-    <figure class="own-image media"><img data-src-key="own_image" alt=""></figure>
-    <div class="own-text">
+  <!-- VII Ownership -->
+  <section class="split-sec tone-dark" id="ownership">
+    <figure class="split-media media" data-cursor="view"><img data-src-key="own_image" alt=""></figure>
+    <div class="split-text">
       <p class="eyebrow reveal" data-i18n="own_eyebrow"></p>
       <h2 class="display split" data-i18n="own_title"></h2>
       <p class="body reveal" data-i18n="own_body"></p>
     </div>
   </section>
 
-  <!-- IX Private sales -->
-  <section class="sales tone-paper" id="sales">
-    <div class="sales-head">
-      <p class="eyebrow reveal" data-i18n="sales_eyebrow"></p>
-      <h2 class="display split" data-i18n="sales_title"></h2>
-      <p class="sales-opening reveal" data-i18n="opening"></p>
-    </div>
+  <!-- VIII Private sales -->
+  <section class="chapter sales tone-paper" id="sales">
+    <header class="chapter-head">
+      <p class="eyebrow center reveal" data-i18n="sales_eyebrow"></p>
+      <h2 class="display center split" data-i18n="sales_title"></h2>
+      <p class="sales-opening center reveal" data-i18n="opening"></p>
+    </header>
     <ol class="sales-steps">
       <li class="reveal"><i>01</i><span data-i18n="sales_step_1"></span></li>
       <li class="reveal"><i>02</i><span data-i18n="sales_step_2"></span></li>
       <li class="reveal"><i>03</i><span data-i18n="sales_step_3"></span></li>
     </ol>
+    <div class="res-table-wrap reveal">
+      <h3 class="res-table-title" data-i18n="table_title"></h3>
+      <table class="res-table" data-res-table></table>
+      <p class="res-note" data-i18n="res_note"></p>
+    </div>
     <div class="sales-foot reveal">
       <a class="btn" href="#enquire" data-purpose="buy" data-i18n="sales_cta"></a>
       <p class="sales-series" data-i18n="series"></p>
@@ -240,11 +240,11 @@
   </section>
 
   <!-- Area guide -->
-  <section class="area tone-dark" id="area">
-    <div class="area-head">
-      <p class="eyebrow reveal" data-i18n="area_eyebrow"></p>
-      <h2 class="display split" data-i18n="area_title"></h2>
-    </div>
+  <section class="chapter area tone-dark" id="area">
+    <header class="chapter-head">
+      <p class="eyebrow center reveal" data-i18n="area_eyebrow"></p>
+      <h2 class="display center split" data-i18n="area_title"></h2>
+    </header>
     <ol class="area-list">
         <li class="reveal"><i>01</i><b data-i18n="act_1"></b><span data-i18n="act_1_where"></span></li>
         <li class="reveal"><i>02</i><b data-i18n="act_2"></b><span data-i18n="act_2_where"></span></li>
@@ -253,7 +253,7 @@
         <li class="reveal"><i>05</i><b data-i18n="act_5"></b><span data-i18n="act_5_where"></span></li>
         <li class="reveal"><i>06</i><b data-i18n="act_6"></b><span data-i18n="act_6_where"></span></li>
     </ol>
-    <p class="area-note" data-i18n="area_note"></p>
+    <p class="area-note center" data-i18n="area_note"></p>
   </section>
 
   <!-- Enquire -->
