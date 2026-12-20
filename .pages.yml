@@ -16,10 +16,15 @@ content:
     list: true
     fields:
       - { name: id, label: ID, type: string, required: true, description: "Lowercase, no spaces. Used in the page URL — keep it stable." }
+      - { name: name, label: Name, type: string }
+      - { name: floor, label: Floor（楼层）, type: number }
+      - { name: type, label: Type（户型 A–E）, type: string }
+      - { name: layout, label: Layout（格局，如 3LDK）, type: string }
       - { name: bedrooms, label: Bedrooms（卧室数）, type: number }
-      - { name: layouts, label: Number of layouts（户型数）, type: number }
-      - { name: codes, label: Layout codes（户型编号）, type: string, description: "e.g. B · C · F · G · I" }
+      - { name: area, label: Area m²（面积）, type: number }
+      - { name: capacity, label: Planned capacity（规划定员）, type: string }
       - { name: cover, label: Cover image（封面图）, type: image }
+      - { name: hero, label: Page hero image（详情页首图）, type: image }
       - { name: images, label: Gallery（图集）, type: image, list: true }
       - name: i18n
         label: Texts（文案）
@@ -67,19 +72,21 @@ content:
               - { name: image, label: Image, type: image }
               - { name: key, label: Text key, type: string, description: "spring / summer / autumn / winter" }
           - { name: intro_image, label: intro_image, type: image }
-          - { name: yotei_image, label: yotei_image, type: image }
-          - { name: together_image, label: together_image, type: image }
-          - { name: arch_image, label: arch_image, type: image }
-          - { name: arch_image_2, label: arch_image_2, type: image }
-          - { name: table_image, label: table_image, type: image }
-          - { name: materials_image, label: materials_image, type: image }
-          - { name: materials_strip, label: materials_strip, type: image, list: true }
-          - { name: bath_image, label: bath_image, type: image }
-          - { name: bath_image_2, label: bath_image_2, type: image }
-          - { name: hospitality_image, label: hospitality_image, type: image }
-          - { name: location_image, label: location_image, type: image }
-          - { name: owners_image, label: owners_image, type: image }
-          - { name: enquire_image, label: enquire_image, type: image }
+          - { name: birch_image, label: birch_image, type: image }
+          - { name: nav_image, label: nav_image, type: image }
+          - { name: sales_email, label: Sales email（销售邮箱）, type: string }
+          - { name: setting_image, label: setting_image, type: image }
+          - { name: setting_image_2, label: setting_image_2, type: image }
+          - { name: access_image, label: access_image, type: image }
+          - { name: res_image, label: res_image, type: image }
+          - { name: res_image_2, label: res_image_2, type: image }
+          - { name: ph_image, label: ph_image, type: image }
+          - { name: ph_image_2, label: ph_image_2, type: image }
+          - { name: ph_image_3, label: ph_image_3, type: image }
+          - { name: day_image, label: day_image, type: image }
+          - { name: day_image_2, label: day_image_2, type: image }
+          - { name: hosp_image, label: hosp_image, type: image }
+          - { name: own_image, label: own_image, type: image }
       - name: i18n
         label: Texts（文案）
         type: object
@@ -98,12 +105,8 @@ content:
               - { name: loading, label: loading, type: string }
               - { name: nav_story, label: nav_story, type: string }
               - { name: nav_seasons, label: nav_seasons, type: string }
-              - { name: nav_architecture, label: nav_architecture, type: string }
               - { name: nav_residences, label: nav_residences, type: string }
-              - { name: nav_living, label: nav_living, type: string }
               - { name: nav_hospitality, label: nav_hospitality, type: string }
-              - { name: nav_location, label: nav_location, type: string }
-              - { name: nav_owners, label: nav_owners, type: string }
               - { name: nav_enquire, label: nav_enquire, type: string }
               - { name: side_label, label: side_label, type: string }
               - { name: hero_tagline, label: hero_tagline, type: string }
@@ -113,70 +116,30 @@ content:
               - { name: intro_eyebrow, label: intro_eyebrow, type: string }
               - { name: intro_title, label: intro_title, type: string }
               - { name: intro_body, label: intro_body, type: text }
-              - { name: yotei_caption, label: yotei_caption, type: string }
-              - { name: together_eyebrow, label: together_eyebrow, type: string }
-              - { name: together_title, label: together_title, type: string }
-              - { name: together_body, label: together_body, type: text }
-              - { name: guests_title, label: guests_title, type: string }
-              - { name: guest_1_title, label: guest_1_title, type: string }
-              - { name: guest_1_body, label: guest_1_body, type: string }
-              - { name: guest_2_title, label: guest_2_title, type: string }
-              - { name: guest_2_body, label: guest_2_body, type: string }
-              - { name: guest_3_title, label: guest_3_title, type: string }
-              - { name: guest_3_body, label: guest_3_body, type: string }
               - { name: seasons_eyebrow, label: seasons_eyebrow, type: string }
               - { name: seasons_title, label: seasons_title, type: string }
-              - { name: seasons_body, label: seasons_body, type: text }
+              - { name: seasons_body, label: seasons_body, type: string }
               - { name: spring, label: spring, type: string }
-              - { name: spring_body, label: spring_body, type: string }
+              - { name: spring_body, label: spring_body, type: text }
               - { name: summer, label: summer, type: string }
-              - { name: summer_body, label: summer_body, type: string }
+              - { name: summer_body, label: summer_body, type: text }
               - { name: autumn, label: autumn, type: string }
-              - { name: autumn_body, label: autumn_body, type: string }
+              - { name: autumn_body, label: autumn_body, type: text }
               - { name: winter, label: winter, type: string }
-              - { name: winter_body, label: winter_body, type: string }
-              - { name: arch_eyebrow, label: arch_eyebrow, type: string }
-              - { name: arch_title, label: arch_title, type: string }
-              - { name: arch_body, label: arch_body, type: text }
+              - { name: winter_body, label: winter_body, type: text }
               - { name: res_eyebrow, label: res_eyebrow, type: string }
               - { name: res_title, label: res_title, type: string }
-              - { name: res_body, label: res_body, type: string }
-              - { name: layouts, label: layouts, type: string }
-              - { name: bedrooms, label: bedrooms, type: string }
-              - { name: layout_codes, label: layout_codes, type: string }
+              - { name: res_body, label: res_body, type: text }
               - { name: discover, label: discover, type: string }
-              - { name: res_booking_title, label: res_booking_title, type: string }
-              - { name: res_booking_body, label: res_booking_body, type: text }
-              - { name: table_eyebrow, label: table_eyebrow, type: string }
               - { name: table_title, label: table_title, type: string }
-              - { name: table_body, label: table_body, type: text }
-              - { name: materials_eyebrow, label: materials_eyebrow, type: string }
-              - { name: materials_title, label: materials_title, type: string }
-              - { name: materials_body, label: materials_body, type: text }
-              - { name: bath_eyebrow, label: bath_eyebrow, type: string }
-              - { name: bath_title, label: bath_title, type: string }
-              - { name: bath_body, label: bath_body, type: text }
               - { name: hosp_eyebrow, label: hosp_eyebrow, type: string }
               - { name: hosp_title, label: hosp_title, type: string }
               - { name: hosp_body, label: hosp_body, type: text }
-              - { name: location_eyebrow, label: location_eyebrow, type: string }
-              - { name: location_title, label: location_title, type: string }
-              - { name: location_body, label: location_body, type: text }
-              - { name: access_1_place, label: access_1_place, type: string }
-              - { name: access_1_time, label: access_1_time, type: string }
-              - { name: access_2_place, label: access_2_place, type: string }
-              - { name: access_2_time, label: access_2_time, type: string }
-              - { name: owners_eyebrow, label: owners_eyebrow, type: string }
-              - { name: owners_title, label: owners_title, type: string }
-              - { name: owners_body, label: owners_body, type: text }
-              - { name: owners_link, label: owners_link, type: string }
               - { name: enquire_eyebrow, label: enquire_eyebrow, type: string }
               - { name: enquire_title, label: enquire_title, type: string }
               - { name: enquire_body, label: enquire_body, type: string }
               - { name: f_name, label: f_name, type: string }
               - { name: f_email, label: f_email, type: string }
-              - { name: f_arrival, label: f_arrival, type: string }
-              - { name: f_departure, label: f_departure, type: string }
               - { name: f_guests, label: f_guests, type: string }
               - { name: f_residence, label: f_residence, type: string }
               - { name: f_any, label: f_any, type: string }
@@ -191,13 +154,95 @@ content:
               - { name: back, label: back, type: string }
               - { name: features, label: features, type: string }
               - { name: gallery, label: gallery, type: string }
-              - { name: gallery_note, label: gallery_note, type: string }
+              - { name: gallery_note, label: gallery_note, type: text }
               - { name: enquire_this, label: enquire_this, type: string }
               - { name: other_residences, label: other_residences, type: string }
               - { name: view, label: view, type: string }
-              - { name: compass_yotei, label: compass_yotei, type: string }
-              - { name: compass_forest, label: compass_forest, type: string }
-              - { name: compass_slopes, label: compass_slopes, type: string }
+              - { name: birch_caption, label: birch_caption, type: string }
+              - { name: footer_explore, label: footer_explore, type: string }
+              - { name: footer_info, label: footer_info, type: string }
+              - { name: footer_legal, label: footer_legal, type: string }
+              - { name: privacy, label: privacy, type: string }
+              - { name: terms, label: terms, type: string }
+              - { name: cookies, label: cookies, type: string }
+              - { name: company, label: company, type: string }
+              - { name: legal_updated, label: legal_updated, type: string }
+              - { name: back_home, label: back_home, type: string }
+              - { name: f_consent, label: f_consent, type: text }
+              - { name: nav_setting, label: nav_setting, type: string }
+              - { name: nav_access, label: nav_access, type: string }
+              - { name: nav_penthouse, label: nav_penthouse, type: string }
+              - { name: nav_ownership, label: nav_ownership, type: string }
+              - { name: nav_sales, label: nav_sales, type: string }
+              - { name: nav_area, label: nav_area, type: string }
+              - { name: setting_eyebrow, label: setting_eyebrow, type: string }
+              - { name: setting_title, label: setting_title, type: string }
+              - { name: setting_body, label: setting_body, type: text }
+              - { name: setting_fact, label: setting_fact, type: string }
+              - { name: access_eyebrow, label: access_eyebrow, type: string }
+              - { name: access_title, label: access_title, type: string }
+              - { name: access_body, label: access_body, type: text }
+              - { name: access_note, label: access_note, type: string }
+              - { name: min, label: min, type: string }
+              - { name: place_hirafu, label: place_hirafu, type: string }
+              - { name: place_hanazono, label: place_hanazono, type: string }
+              - { name: place_kutchan, label: place_kutchan, type: string }
+              - { name: place_rusutsu, label: place_rusutsu, type: string }
+              - { name: place_yotei, label: place_yotei, type: string }
+              - { name: address, label: address, type: string }
+              - { name: building_hint, label: building_hint, type: string }
+              - { name: lobby, label: lobby, type: string }
+              - { name: floor, label: floor, type: string }
+              - { name: area, label: area, type: string }
+              - { name: layout, label: layout, type: string }
+              - { name: capacity, label: capacity, type: string }
+              - { name: guests_unit, label: guests_unit, type: string }
+              - { name: type, label: type, type: string }
+              - { name: price, label: price, type: string }
+              - { name: price_on_request, label: price_on_request, type: string }
+              - { name: res_note, label: res_note, type: text }
+              - { name: ph_eyebrow, label: ph_eyebrow, type: string }
+              - { name: ph_title, label: ph_title, type: string }
+              - { name: ph_body, label: ph_body, type: text }
+              - { name: ph_link, label: ph_link, type: string }
+              - { name: day_eyebrow, label: day_eyebrow, type: string }
+              - { name: day_title, label: day_title, type: string }
+              - { name: day_body, label: day_body, type: text }
+              - { name: own_eyebrow, label: own_eyebrow, type: string }
+              - { name: own_title, label: own_title, type: string }
+              - { name: own_body, label: own_body, type: text }
+              - { name: sales_eyebrow, label: sales_eyebrow, type: string }
+              - { name: sales_title, label: sales_title, type: string }
+              - { name: sales_step_1, label: sales_step_1, type: string }
+              - { name: sales_step_2, label: sales_step_2, type: string }
+              - { name: sales_step_3, label: sales_step_3, type: string }
+              - { name: sales_cta, label: sales_cta, type: string }
+              - { name: opening, label: opening, type: string }
+              - { name: series, label: series, type: text }
+              - { name: area_eyebrow, label: area_eyebrow, type: string }
+              - { name: area_title, label: area_title, type: string }
+              - { name: area_note, label: area_note, type: text }
+              - { name: act_1, label: act_1, type: string }
+              - { name: act_1_where, label: act_1_where, type: string }
+              - { name: act_2, label: act_2, type: string }
+              - { name: act_2_where, label: act_2_where, type: string }
+              - { name: act_3, label: act_3, type: string }
+              - { name: act_3_where, label: act_3_where, type: string }
+              - { name: act_4, label: act_4, type: string }
+              - { name: act_4_where, label: act_4_where, type: string }
+              - { name: act_5, label: act_5, type: string }
+              - { name: act_5_where, label: act_5_where, type: string }
+              - { name: act_6, label: act_6, type: string }
+              - { name: act_6_where, label: act_6_where, type: string }
+              - { name: f_purpose, label: f_purpose, type: string }
+              - { name: f_purpose_buy, label: f_purpose_buy, type: string }
+              - { name: f_purpose_stay, label: f_purpose_stay, type: string }
+              - { name: f_purpose_other, label: f_purpose_other, type: string }
+              - { name: f_dates_note, label: f_dates_note, type: string }
+              - { name: property, label: property, type: string }
+              - { name: f_arrival, label: f_arrival, type: string }
+              - { name: f_departure, label: f_departure, type: string }
+              - { name: partnership, label: partnership, type: string }
           - { <<: *sitetext, name: ja, label: 日本語 }
           - { <<: *sitetext, name: zh-Hans, label: 简体中文 }
           - { <<: *sitetext, name: zh-Hant, label: 繁體中文 }

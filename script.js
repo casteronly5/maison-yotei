@@ -221,29 +221,41 @@ function initSeasonsPin() {
 }
 
 /* ---------- residences ---------- */
+const spec = r => `${r.area} m² · ${r.layout} · ${r.capacity} ${t('guests_unit')}`;
 function renderResidences() {
-  const box = document.querySelector('[data-residences]');
+  const box = document.querySelector('[data-building]');
   if (!box) return;
-  box.innerHTML = RES.map((r, i) => `
-    <a class="res" href="${resUrl(r.id)}" data-cursor="discover">
-      <figure class="res-image media"><img src="${esc(r.cover)}" alt="${esc(rt(r, 'name'))}" decoding="async"></figure>
-      <div class="res-meta">
-        <span class="res-num" data-count="${r.bedrooms}">${r.bedrooms}</span>
-        <div>
-          <h3 class="res-name">${esc(rt(r, 'name'))}</h3>
-          <p class="res-sum">${esc(rt(r, 'summary'))}</p>
-          <p class="res-codes"><span>${esc(t('layouts'))} ${r.layouts}</span><span>${esc(r.codes)}</span></p>
-          <span class="link-arrow">${esc(t('discover'))}</span>
-        </div>
-      </div>
-    </a>`).join('');
-  box.querySelectorAll('.media, .res').forEach(observe);
+  const floors = [4, 3, 2, 1];
+  box.innerHTML = floors.map(f => {
+    const units = RES.filter(r => r.floor === f);
+    const lobby = f === 1 ? `<span class="b-lobby" style="flex-grow:110">${esc(t('lobby'))}</span>` : '';
+    return `<div class="b-floor"><span class="b-level">${f}F</span><div class="b-units">${units.map(r => `
+      <a class="b-unit" href="${resUrl(r.id)}" data-unit="${esc(r.id)}" style="flex-grow:${r.area}" data-cursor="discover">
+        <b>${esc(r.id === 'penthouse' ? rt(r, 'name') : r.id.toUpperCase())}</b><span>${r.area} m²</span>
+      </a>`).join('')}${lobby}</div></div>`;
+  }).join('');
+  const card = document.querySelector('[data-building-card]');
+  const show = id => {
+    const r = RES.find(x => x.id === id) || RES[RES.length - 1];
+    box.querySelectorAll('.b-unit').forEach(u => u.classList.toggle('is-on', u.dataset.unit === r.id));
+    card.innerHTML = `<figure class="bc-image"><img src="${esc(r.cover)}" alt=""></figure>
+      <p class="eyebrow">${r.floor}F · TYPE ${esc(r.type)}</p>
+      <h3 class="bc-name">${esc(rt(r, 'name'))}</h3>
+      <p class="bc-spec">${esc(spec(r))}</p>
+      <p class="bc-sum">${esc(rt(r, 'summary'))}</p>
+      <a class="link-arrow" href="${resUrl(r.id)}">${esc(t('discover'))}</a>`;
+  };
+  box.querySelectorAll('.b-unit').forEach(u => { u.addEventListener('pointerenter', () => show(u.dataset.unit)); u.addEventListener('focus', () => show(u.dataset.unit)); });
+  show(card.dataset.current || 'penthouse');
+  const tbl = document.querySelector('[data-res-table]');
+  if (tbl) tbl.innerHTML = `<thead><tr><th>${esc(t('floor'))}</th><th>${esc(t('nav_residences'))}</th><th>${esc(t('capacity'))}</th><th>${esc(t('layout'))}</th><th>${esc(t('area'))}</th><th>${esc(t('price'))}</th></tr></thead><tbody>${
+    RES.map(r => `<tr><td>${r.floor}F</td><td><a href="${resUrl(r.id)}">${esc(rt(r, 'name'))}</a></td><td>${esc(r.capacity)} ${esc(t('guests_unit'))}</td><td>${r.layout}</td><td>${r.area} m²</td><td>${esc(t('price_on_request'))}</td></tr>`).join('')}</tbody>`;
 }
 function renderResidenceSelect() {
   const sel = document.querySelector('[data-res-select]');
   if (!sel) return;
   const current = sel.value || store.get('my-res') || '';
-  sel.innerHTML = `<option value="">${esc(t('f_any'))}</option>` + RES.map(r => `<option value="${esc(r.id)}">${esc(rt(r, 'name'))}</option>`).join('');
+  sel.innerHTML = `<option value="">${esc(t('f_any'))}</option>` + RES.map(r => `<option value="${esc(r.id)}">${esc(rt(r, 'name'))} — ${r.area} m² · ${r.layout}</option>`).join('');
   sel.value = current;
 }
 
@@ -259,24 +271,27 @@ function renderResidencePage() {
   const heroSrc = r.hero || r.cover;
   page.querySelector('[data-r="cover"]').src = heroSrc;
   const hs = SIZES[heroSrc]; const rh = page.querySelector('.r-hero');
-  if (hs && rh) rh.style.aspectRatio = `${hs[0]} / ${hs[1]}`;
+  if (rh) { const wide = hs && hs[0] / hs[1] >= 1.3; rh.style.aspectRatio = wide ? `${hs[0]} / ${hs[1]}` : ''; rh.classList.toggle('is-tall', !wide); if (hs) rh.style.setProperty('--r', hs[0] / hs[1]); }
   set('name', rt(r, 'name'));
-  set('codes-line', `${t('layouts')} ${r.layouts} · ${r.codes}`);
+  set('codes-line', `${r.floor}F · TYPE ${r.type} · ${r.layout}`);
   set('summary', rt(r, 'summary'));
   set('description', rt(r, 'description'));
-  set('bedrooms', r.bedrooms);
-  set('layouts', r.layouts);
-  set('codes', r.codes);
+  set('area', `${r.area} m²`);
+  set('floor', `${r.floor}F`);
+  set('layout', r.layout);
+  set('capacity', `${r.capacity} ${t('guests_unit')}`);
+  set('type', r.type);
   page.querySelector('[data-r="features"]').innerHTML = rt(r, 'features').map(f => `<li>${esc(f)}</li>`).join('');
   const g = page.querySelector('[data-r="gallery"]');
   g.innerHTML = r.images.map((src, i) => `<button type="button" class="g-item media" data-i="${i}" data-cursor="view"><img src="${esc(src)}" alt="${esc(rt(r, 'name'))} ${i + 1}" decoding="async"></button>`).join('');
   g.querySelectorAll('.g-item').forEach(b => { b.addEventListener('click', () => openLightbox(r.images, +b.dataset.i)); observe(b); });
   page.querySelector('[data-r="enquire-link"]').setAttribute('href', 'index.html#enquire');
   store.set('my-res', r.id);
+  page.querySelector('[data-purpose-set]')?.addEventListener('click', () => store.set('my-purpose', 'buy'));
   page.querySelector('[data-r="others"]').innerHTML = RES.filter(x => x.id !== r.id).map(x => `
     <a class="other" href="${resUrl(x.id)}" data-cursor="discover">
       <figure class="media"><img src="${esc(x.cover)}" alt="" decoding="async"></figure>
-      <span class="eyebrow">${esc(t('bedrooms'))} ${x.bedrooms} · ${esc(t('layouts'))} ${x.layouts}</span>
+      <span class="eyebrow">${x.floor}F · ${x.area} m² · ${x.layout}</span>
       <span class="other-name">${esc(rt(x, 'name'))}</span>
     </a>`).join('');
   page.querySelectorAll('.media, .reveal').forEach(observe);
@@ -287,8 +302,8 @@ function renderFooter() {
   const f = document.querySelector('[data-footer]');
   if (!f) return;
   const home = isHome() ? '' : 'index.html';
-  const explore = [['story', 'nav_story'], ['yotei', 'nav_yotei'], ['seasons', 'nav_seasons'], ['architecture', 'nav_architecture'], ['residences', 'nav_residences'], ['location', 'nav_location']];
-  const legal = [['privacy', 'privacy'], ['terms', 'terms'], ['cookies', 'cookies'], ['company', 'company']];
+  const explore = [['story', 'nav_story'], ['access', 'nav_access'], ['residences', 'nav_residences'], ['penthouse', 'nav_penthouse'], ['ownership', 'nav_ownership'], ['sales', 'nav_sales'], ['area', 'nav_area']];
+  const legal = [['property', 'property'], ['privacy', 'privacy'], ['terms', 'terms'], ['cookies', 'cookies'], ['company', 'company']];
   const st = SITE.settings;
   f.innerHTML = `
     <div class="footer-top">
@@ -307,7 +322,7 @@ function renderFooter() {
       <div><h4>Language</h4><div class="lang footer-lang" role="group" aria-label="Language"></div></div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-note">${esc(t('footer_note'))}</p>
+      <p class="footer-note">${esc(t('address'))}<br>${esc(t('footer_note'))}</p>
       <p class="footer-copy">© ${new Date().getFullYear()} MAISON YOTEI · <a href="${esc(st.operator_url)}" target="_blank" rel="noopener">${esc(t('footer_operator'))}</a></p>
     </div>`;
 }
@@ -499,6 +514,15 @@ function initForm() {
   const form = document.querySelector('[data-enquire]');
   if (!form) return;
   const status = form.querySelector('.form-status');
+  const stayBox = form.querySelector('.stay-only');
+  const syncPurpose = () => { const v = form.querySelector('input[name="purpose"]:checked')?.value; if (stayBox) stayBox.hidden = v !== 'stay'; };
+  form.querySelectorAll('input[name="purpose"]').forEach(i => i.addEventListener('change', syncPurpose));
+  const pre = store.get('my-purpose');
+  if (pre) { const i = form.querySelector(`input[name="purpose"][value="${pre}"]`); if (i) i.checked = true; }
+  syncPurpose();
+  document.querySelectorAll('[data-purpose]').forEach(a => a.addEventListener('click', () => {
+    const i = form.querySelector(`input[name="purpose"][value="${a.dataset.purpose}"]`); if (i) { i.checked = true; syncPurpose(); }
+  }));
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
@@ -507,7 +531,8 @@ function initForm() {
     if (!id) {
       const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
       status.textContent = SITE.settings.email;
-      location.href = `mailto:${SITE.settings.email}?subject=${encodeURIComponent('MAISON YOTEI enquiry')}&body=${encodeURIComponent(body)}`;
+      const subj = { buy: 'Private sales', stay: 'Stay', other: 'Enquiry' }[data.get('purpose')] || 'Enquiry';
+      location.href = `mailto:${SITE.settings.email}?subject=${encodeURIComponent('MAISON YOTEI — ' + subj)}&body=${encodeURIComponent(body)}`;
       return;
     }
     const btn = form.querySelector('button[type="submit"]');

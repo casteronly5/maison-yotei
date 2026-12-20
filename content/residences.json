@@ -1,200 +1,573 @@
 [
   {
-    "id": "one-bedroom",
-    "bedrooms": 1,
-    "layouts": 1,
-    "codes": "D",
-    "cover": "assets/img/atelier-02.jpg",
+    "id": "1a",
+    "name": "Maison 1A",
+    "floor": 1,
+    "type": "A",
+    "layout": "3LDK",
+    "bedrooms": 3,
+    "area": 120,
+    "capacity": "6",
+    "cover": "assets/img/garden-01.jpg",
+    "hero": "assets/img/garden-01.jpg",
     "images": [
-      "assets/img/atelier-02.jpg",
+      "assets/img/garden-01.jpg",
+      "assets/img/garden-02.jpg",
       "assets/img/atelier-01.jpg",
-      "assets/img/atelier-03.jpg",
-      "assets/img/atelier-04.jpg",
+      "assets/img/hearth-05.jpg",
+      "assets/img/garden-08.jpg",
+      "assets/img/penthouse-07.jpg",
       "assets/img/atelier-06.jpg"
     ],
     "i18n": {
-      "en": {
-        "name": "One-Bedroom Residence",
-        "summary": "A quiet home for two, with a lounge, dining table and kitchen of its own.",
-        "description": "The smallest of the residences keeps everything the larger ones have: a lounge to read in after the slopes, a dining table by the window and a full kitchen for nights in. One calm bedroom, one bathroom in warm stone.",
-        "features": [
-          "Lounge",
-          "Dining room",
-          "Kitchen",
-          "One bedroom with bathroom"
-        ]
-      },
-      "ja": {
-        "name": "1ベッドルーム レジデンス",
-        "summary": "リビング、ダイニング、キッチンを備えた、ふたりのための静かな住まい。",
-        "description": "いちばんコンパクトなレジデンスにも、大きな間取りと同じものがそろいます。滑走のあとに本を読むリビング、窓辺のダイニングテーブル、夜を過ごすためのキッチン。静かな寝室と、温かな石のバスルームをひとつずつ。",
-        "features": [
-          "リビング",
-          "ダイニング",
-          "キッチン",
-          "寝室 1室・バスルーム"
-        ]
-      },
       "zh-Hans": {
-        "name": "一卧私邸",
-        "summary": "为两个人准备的安静居所，客厅、餐桌与厨房一应俱全。",
-        "description": "最小的户型，也拥有大户型的一切：滑雪归来读书的客厅、靠窗的餐桌、可以在家过夜晚的完整厨房。一间安静的卧室，一间温暖石材的浴室。",
+        "name": "Maison 1A",
+        "summary": "首层唯一的三卧私邸，与礼宾前厅、雪具室同层。",
+        "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
         "features": [
-          "客厅",
-          "餐厅",
-          "厨房",
-          "一间卧室与浴室"
+          "独立客厅、餐厅与厨房",
+          "首层礼宾前厅与雪具室（规划）",
+          "礼宾与日常管理服务（规划）"
         ]
       },
       "zh-Hant": {
-        "name": "一臥私邸",
-        "summary": "為兩個人準備的安靜居所，客廳、餐桌與廚房一應俱全。",
-        "description": "最小的戶型，也擁有大戶型的一切：滑雪歸來讀書的客廳、靠窗的餐桌、可以在家過夜晚的完整廚房。一間安靜的臥室，一間溫暖石材的浴室。",
+        "name": "Maison 1A",
+        "summary": "首層唯一的三臥私邸，與禮賓前廳、雪具室同層。",
+        "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
         "features": [
-          "客廳",
-          "餐廳",
-          "廚房",
-          "一間臥室與浴室"
+          "獨立客廳、餐廳與廚房",
+          "首層禮賓前廳與雪具室（規劃）",
+          "禮賓與日常管理服務（規劃）"
+        ]
+      },
+      "ja": {
+        "name": "Maison 1A",
+        "summary": "1階で唯一の3ベッドルーム。コンシェルジュロビー、スキールームと同じフロアです。",
+        "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
+        "features": [
+          "独立したリビング・ダイニング・キッチン",
+          "1階コンシェルジュロビーとスキールーム（計画）",
+          "コンシェルジュと日常管理サービス（計画）"
+        ]
+      },
+      "en": {
+        "name": "Maison 1A",
+        "summary": "The only three-bedroom residence on the ground floor, sharing its level with the concierge lobby and ski room.",
+        "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
+        "features": [
+          "Own living room, dining room and kitchen",
+          "Ground-floor concierge lobby and ski room (planned)",
+          "Concierge and day-to-day management (planned)"
         ]
       }
-    },
-    "hero": "assets/img/atelier-03.jpg"
+    }
   },
   {
-    "id": "two-bedroom",
-    "bedrooms": 2,
-    "layouts": 3,
-    "codes": "A · E · H",
-    "cover": "assets/img/garden-02.jpg",
+    "id": "1b",
+    "name": "Maison 1B",
+    "floor": 1,
+    "type": "B",
+    "layout": "4LDK",
+    "bedrooms": 4,
+    "area": 171,
+    "capacity": "8",
+    "cover": "assets/img/garden-04.jpg",
+    "hero": "assets/img/garden-04.jpg",
     "images": [
-      "assets/img/garden-02.jpg",
-      "assets/img/garden-01.jpg",
       "assets/img/garden-04.jpg",
-      "assets/img/garden-05.jpg",
-      "assets/img/garden-07.jpg",
-      "assets/img/garden-10.jpg",
+      "assets/img/garden-02.jpg",
+      "assets/img/atelier-01.jpg",
+      "assets/img/hearth-05.jpg",
       "assets/img/garden-08.jpg",
-      "assets/img/garden-09.jpg"
+      "assets/img/penthouse-07.jpg",
+      "assets/img/atelier-06.jpg"
     ],
     "i18n": {
-      "en": {
-        "name": "Two-Bedroom Residence",
-        "summary": "For couples travelling with friends: a shared table, and a door each.",
-        "description": "Two bedrooms on either side of a generous lounge and dining room, so evenings can be spent together and mornings apart. In selected dual-entrance layouts, the main bedroom can also be booked on its own.",
-        "features": [
-          "Lounge",
-          "Dining room",
-          "Kitchen",
-          "Two bedrooms",
-          "Main bedroom bookable separately in selected layouts"
-        ]
-      },
-      "ja": {
-        "name": "2ベッドルーム レジデンス",
-        "summary": "仲間との旅に。テーブルはひとつ、扉はそれぞれに。",
-        "description": "広いリビング・ダイニングをはさんで、二つの寝室。夜はともに、朝はそれぞれに過ごせます。一部の二つの入口をもつ間取りでは、主寝室のみのご予約も可能です。",
-        "features": [
-          "リビング",
-          "ダイニング",
-          "キッチン",
-          "寝室 2室",
-          "一部の間取りで主寝室のみ予約可"
-        ]
-      },
       "zh-Hans": {
-        "name": "两卧私邸",
-        "summary": "适合与朋友同行：同一张餐桌，各自一扇门。",
-        "description": "两间卧室分列宽敞的客餐厅两侧，晚上相聚，早上各自出发。部分双入口户型的主卧也可单独预订。",
+        "name": "Maison 1B",
+        "summary": "全栋唯一四卧户型，标准入住八人。",
+        "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
         "features": [
-          "客厅",
-          "餐厅",
-          "厨房",
-          "两间卧室",
-          "部分户型主卧可单独预订"
+          "独立客厅、餐厅与厨房",
+          "首层礼宾前厅与雪具室（规划）",
+          "礼宾与日常管理服务（规划）"
         ]
       },
       "zh-Hant": {
-        "name": "兩臥私邸",
-        "summary": "適合與朋友同行：同一張餐桌，各自一扇門。",
-        "description": "兩間臥室分列寬敞的客餐廳兩側，晚上相聚，早上各自出發。部分雙入口戶型的主臥也可單獨預訂。",
+        "name": "Maison 1B",
+        "summary": "全棟唯一四臥戶型，標準入住八人。",
+        "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
         "features": [
-          "客廳",
-          "餐廳",
-          "廚房",
-          "兩間臥室",
-          "部分戶型主臥可單獨預訂"
+          "獨立客廳、餐廳與廚房",
+          "首層禮賓前廳與雪具室（規劃）",
+          "禮賓與日常管理服務（規劃）"
+        ]
+      },
+      "ja": {
+        "name": "Maison 1B",
+        "summary": "館内で唯一の4ベッドルーム。標準定員は8名です。",
+        "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
+        "features": [
+          "独立したリビング・ダイニング・キッチン",
+          "1階コンシェルジュロビーとスキールーム（計画）",
+          "コンシェルジュと日常管理サービス（計画）"
+        ]
+      },
+      "en": {
+        "name": "Maison 1B",
+        "summary": "The building's only four-bedroom residence, for eight guests.",
+        "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
+        "features": [
+          "Own living room, dining room and kitchen",
+          "Ground-floor concierge lobby and ski room (planned)",
+          "Concierge and day-to-day management (planned)"
         ]
       }
-    },
-    "hero": "assets/img/garden-01.jpg"
+    }
   },
   {
-    "id": "three-bedroom",
+    "id": "2a",
+    "name": "Maison 2A",
+    "floor": 2,
+    "type": "A",
+    "layout": "3LDK",
     "bedrooms": 3,
-    "layouts": 5,
-    "codes": "B · C · F · G · I",
+    "area": 120,
+    "capacity": "6",
+    "cover": "assets/img/atelier-02.jpg",
+    "hero": "assets/img/atelier-02.jpg",
+    "images": [
+      "assets/img/atelier-02.jpg",
+      "assets/img/garden-02.jpg",
+      "assets/img/atelier-01.jpg",
+      "assets/img/hearth-05.jpg",
+      "assets/img/garden-08.jpg",
+      "assets/img/penthouse-07.jpg",
+      "assets/img/atelier-06.jpg"
+    ],
+    "i18n": {
+      "zh-Hans": {
+        "name": "Maison 2A",
+        "summary": "120 ㎡ 三卧平层，规划入住六人。",
+        "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
+        "features": [
+          "独立客厅、餐厅与厨房",
+          "首层礼宾前厅与雪具室（规划）",
+          "礼宾与日常管理服务（规划）"
+        ]
+      },
+      "zh-Hant": {
+        "name": "Maison 2A",
+        "summary": "120 ㎡ 三臥平層，規劃入住六人。",
+        "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
+        "features": [
+          "獨立客廳、餐廳與廚房",
+          "首層禮賓前廳與雪具室（規劃）",
+          "禮賓與日常管理服務（規劃）"
+        ]
+      },
+      "ja": {
+        "name": "Maison 2A",
+        "summary": "120㎡、3ベッドルームのフラット。定員6名の計画です。",
+        "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
+        "features": [
+          "独立したリビング・ダイニング・キッチン",
+          "1階コンシェルジュロビーとスキールーム（計画）",
+          "コンシェルジュと日常管理サービス（計画）"
+        ]
+      },
+      "en": {
+        "name": "Maison 2A",
+        "summary": "A 120 m² three-bedroom flat, planned for six guests.",
+        "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
+        "features": [
+          "Own living room, dining room and kitchen",
+          "Ground-floor concierge lobby and ski room (planned)",
+          "Concierge and day-to-day management (planned)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "2c",
+    "name": "Maison 2C",
+    "floor": 2,
+    "type": "C",
+    "layout": "3LDK",
+    "bedrooms": 3,
+    "area": 136,
+    "capacity": "6",
+    "cover": "assets/img/hearth-02.jpg",
+    "hero": "assets/img/hearth-02.jpg",
+    "images": [
+      "assets/img/hearth-02.jpg",
+      "assets/img/garden-02.jpg",
+      "assets/img/atelier-01.jpg",
+      "assets/img/hearth-05.jpg",
+      "assets/img/garden-08.jpg",
+      "assets/img/penthouse-07.jpg",
+      "assets/img/atelier-06.jpg"
+    ],
+    "i18n": {
+      "zh-Hans": {
+        "name": "Maison 2C",
+        "summary": "二层面积最大的一套，较同层 A 型多 16 ㎡。",
+        "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
+        "features": [
+          "独立客厅、餐厅与厨房",
+          "首层礼宾前厅与雪具室（规划）",
+          "礼宾与日常管理服务（规划）"
+        ]
+      },
+      "zh-Hant": {
+        "name": "Maison 2C",
+        "summary": "二層面積最大的一套，較同層 A 型多 16 ㎡。",
+        "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
+        "features": [
+          "獨立客廳、餐廳與廚房",
+          "首層禮賓前廳與雪具室（規劃）",
+          "禮賓與日常管理服務（規劃）"
+        ]
+      },
+      "ja": {
+        "name": "Maison 2C",
+        "summary": "2階で最も広い住戸。同じ階のAタイプより16㎡広くなっています。",
+        "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
+        "features": [
+          "独立したリビング・ダイニング・キッチン",
+          "1階コンシェルジュロビーとスキールーム（計画）",
+          "コンシェルジュと日常管理サービス（計画）"
+        ]
+      },
+      "en": {
+        "name": "Maison 2C",
+        "summary": "The largest residence on the second floor, 16 m² more than the A type beside it.",
+        "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
+        "features": [
+          "Own living room, dining room and kitchen",
+          "Ground-floor concierge lobby and ski room (planned)",
+          "Concierge and day-to-day management (planned)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "2d",
+    "name": "Maison 2D",
+    "floor": 2,
+    "type": "D",
+    "layout": "3LDK",
+    "bedrooms": 3,
+    "area": 114,
+    "capacity": "6",
     "cover": "assets/img/hearth-01.jpg",
+    "hero": "assets/img/hearth-01.jpg",
     "images": [
       "assets/img/hearth-01.jpg",
-      "assets/img/hearth-02.jpg",
-      "assets/img/penthouse-01.jpg",
-      "assets/img/penthouse-03.jpg",
-      "assets/img/hearth-04.jpg",
-      "assets/img/hearth-06.jpg",
-      "assets/img/penthouse-06.jpg",
-      "assets/img/hearth-08.jpg",
-      "assets/img/penthouse-09.jpg"
+      "assets/img/garden-02.jpg",
+      "assets/img/atelier-01.jpg",
+      "assets/img/hearth-05.jpg",
+      "assets/img/garden-08.jpg",
+      "assets/img/penthouse-07.jpg",
+      "assets/img/atelier-06.jpg"
     ],
     "i18n": {
-      "en": {
-        "name": "Three-Bedroom Residence",
-        "summary": "For families and groups: a long table, and room to be alone.",
-        "description": "The largest residences gather everyone around a long dining table and a lounge wrapped in glass, with three bedrooms set apart for quiet. Five layouts, each with its own lounge, dining room and kitchen.",
-        "features": [
-          "Lounge",
-          "Dining room",
-          "Kitchen",
-          "Three bedrooms",
-          "Five layouts"
-        ]
-      },
-      "ja": {
-        "name": "3ベッドルーム レジデンス",
-        "summary": "ご家族やグループに。長いテーブルと、ひとりになれる場所を。",
-        "description": "いちばん広いレジデンスは、長いダイニングテーブルとガラスに包まれたリビングにみんなを集め、三つの寝室を静かな場所に配しました。五つの間取りすべてに、リビング、ダイニング、キッチンを備えています。",
-        "features": [
-          "リビング",
-          "ダイニング",
-          "キッチン",
-          "寝室 3室",
-          "五つの間取り"
-        ]
-      },
       "zh-Hans": {
-        "name": "三卧私邸",
-        "summary": "适合家庭与团体：一张长桌，也留出独处的地方。",
-        "description": "最大的户型，用长餐桌与玻璃环绕的客厅把所有人聚在一起，三间卧室则安排在安静的一侧。五种户型，每一种都设有客厅、餐厅与厨房。",
+        "name": "Maison 2D",
+        "summary": "面积从 114 ㎡ 起，三间卧室，标准入住六人。",
+        "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
         "features": [
-          "客厅",
-          "餐厅",
-          "厨房",
-          "三间卧室",
-          "五种户型"
+          "独立客厅、餐厅与厨房",
+          "首层礼宾前厅与雪具室（规划）",
+          "礼宾与日常管理服务（规划）"
         ]
       },
       "zh-Hant": {
-        "name": "三臥私邸",
-        "summary": "適合家庭與團體：一張長桌，也留出獨處的地方。",
-        "description": "最大的戶型，用長餐桌與玻璃環繞的客廳把所有人聚在一起，三間臥室則安排在安靜的一側。五種戶型，每一種都設有客廳、餐廳與廚房。",
+        "name": "Maison 2D",
+        "summary": "面積從 114 ㎡ 起，三間臥室，標準入住六人。",
+        "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
         "features": [
-          "客廳",
-          "餐廳",
-          "廚房",
-          "三間臥室",
-          "五種戶型"
+          "獨立客廳、餐廳與廚房",
+          "首層禮賓前廳與雪具室（規劃）",
+          "禮賓與日常管理服務（規劃）"
+        ]
+      },
+      "ja": {
+        "name": "Maison 2D",
+        "summary": "114㎡から。3つの寝室、標準定員6名。",
+        "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
+        "features": [
+          "独立したリビング・ダイニング・キッチン",
+          "1階コンシェルジュロビーとスキールーム（計画）",
+          "コンシェルジュと日常管理サービス（計画）"
+        ]
+      },
+      "en": {
+        "name": "Maison 2D",
+        "summary": "From 114 m², with three bedrooms, for six guests.",
+        "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
+        "features": [
+          "Own living room, dining room and kitchen",
+          "Ground-floor concierge lobby and ski room (planned)",
+          "Concierge and day-to-day management (planned)"
         ]
       }
-    },
-    "hero": "assets/img/hearth-01.jpg"
+    }
+  },
+  {
+    "id": "3a",
+    "name": "Maison 3A",
+    "floor": 3,
+    "type": "A",
+    "layout": "3LDK",
+    "bedrooms": 3,
+    "area": 120,
+    "capacity": "6",
+    "cover": "assets/img/hearth-06.jpg",
+    "hero": "assets/img/hearth-06.jpg",
+    "images": [
+      "assets/img/hearth-06.jpg",
+      "assets/img/garden-02.jpg",
+      "assets/img/atelier-01.jpg",
+      "assets/img/hearth-05.jpg",
+      "assets/img/garden-08.jpg",
+      "assets/img/penthouse-07.jpg",
+      "assets/img/atelier-06.jpg"
+    ],
+    "i18n": {
+      "zh-Hans": {
+        "name": "Maison 3A",
+        "summary": "A 型分布于一至三层，Maison 3A 为其中最高楼层。",
+        "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
+        "features": [
+          "独立客厅、餐厅与厨房",
+          "首层礼宾前厅与雪具室（规划）",
+          "礼宾与日常管理服务（规划）"
+        ]
+      },
+      "zh-Hant": {
+        "name": "Maison 3A",
+        "summary": "A 型分佈於一至三層，Maison 3A 為其中最高樓層。",
+        "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
+        "features": [
+          "獨立客廳、餐廳與廚房",
+          "首層禮賓前廳與雪具室（規劃）",
+          "禮賓與日常管理服務（規劃）"
+        ]
+      },
+      "ja": {
+        "name": "Maison 3A",
+        "summary": "Aタイプは1〜3階にあり、Maison 3Aはその最上階です。",
+        "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
+        "features": [
+          "独立したリビング・ダイニング・キッチン",
+          "1階コンシェルジュロビーとスキールーム（計画）",
+          "コンシェルジュと日常管理サービス（計画）"
+        ]
+      },
+      "en": {
+        "name": "Maison 3A",
+        "summary": "The A type appears on floors one to three; Maison 3A is the highest of them.",
+        "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
+        "features": [
+          "Own living room, dining room and kitchen",
+          "Ground-floor concierge lobby and ski room (planned)",
+          "Concierge and day-to-day management (planned)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "3c",
+    "name": "Maison 3C",
+    "floor": 3,
+    "type": "C",
+    "layout": "3LDK",
+    "bedrooms": 3,
+    "area": 136,
+    "capacity": "6",
+    "cover": "assets/img/atelier-03.jpg",
+    "hero": "assets/img/atelier-03.jpg",
+    "images": [
+      "assets/img/atelier-03.jpg",
+      "assets/img/garden-02.jpg",
+      "assets/img/atelier-01.jpg",
+      "assets/img/hearth-05.jpg",
+      "assets/img/garden-08.jpg",
+      "assets/img/penthouse-07.jpg",
+      "assets/img/atelier-06.jpg"
+    ],
+    "i18n": {
+      "zh-Hans": {
+        "name": "Maison 3C",
+        "summary": "全栋仅两套 136 ㎡ 三卧私邸，分别位于二层与三层。",
+        "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
+        "features": [
+          "独立客厅、餐厅与厨房",
+          "首层礼宾前厅与雪具室（规划）",
+          "礼宾与日常管理服务（规划）"
+        ]
+      },
+      "zh-Hant": {
+        "name": "Maison 3C",
+        "summary": "全棟僅兩套 136 ㎡ 三臥私邸，分別位於二層與三層。",
+        "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
+        "features": [
+          "獨立客廳、餐廳與廚房",
+          "首層禮賓前廳與雪具室（規劃）",
+          "禮賓與日常管理服務（規劃）"
+        ]
+      },
+      "ja": {
+        "name": "Maison 3C",
+        "summary": "136㎡の3ベッドルームは館内に2戸のみ。2階と3階に1戸ずつ。",
+        "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
+        "features": [
+          "独立したリビング・ダイニング・キッチン",
+          "1階コンシェルジュロビーとスキールーム（計画）",
+          "コンシェルジュと日常管理サービス（計画）"
+        ]
+      },
+      "en": {
+        "name": "Maison 3C",
+        "summary": "Only two 136 m² three-bedroom residences exist, one on the second floor and one on the third.",
+        "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
+        "features": [
+          "Own living room, dining room and kitchen",
+          "Ground-floor concierge lobby and ski room (planned)",
+          "Concierge and day-to-day management (planned)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "3d",
+    "name": "Maison 3D",
+    "floor": 3,
+    "type": "D",
+    "layout": "3LDK",
+    "bedrooms": 3,
+    "area": 114,
+    "capacity": "6",
+    "cover": "assets/img/atelier-04.jpg",
+    "hero": "assets/img/atelier-04.jpg",
+    "images": [
+      "assets/img/atelier-04.jpg",
+      "assets/img/garden-02.jpg",
+      "assets/img/atelier-01.jpg",
+      "assets/img/hearth-05.jpg",
+      "assets/img/garden-08.jpg",
+      "assets/img/penthouse-07.jpg",
+      "assets/img/atelier-06.jpg"
+    ],
+    "i18n": {
+      "zh-Hans": {
+        "name": "Maison 3D",
+        "summary": "D 型仅两套，分设于二层与三层。",
+        "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
+        "features": [
+          "独立客厅、餐厅与厨房",
+          "首层礼宾前厅与雪具室（规划）",
+          "礼宾与日常管理服务（规划）"
+        ]
+      },
+      "zh-Hant": {
+        "name": "Maison 3D",
+        "summary": "D 型僅兩套，分設於二層與三層。",
+        "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
+        "features": [
+          "獨立客廳、餐廳與廚房",
+          "首層禮賓前廳與雪具室（規劃）",
+          "禮賓與日常管理服務（規劃）"
+        ]
+      },
+      "ja": {
+        "name": "Maison 3D",
+        "summary": "Dタイプは2戸のみ。2階と3階に1戸ずつ。",
+        "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
+        "features": [
+          "独立したリビング・ダイニング・キッチン",
+          "1階コンシェルジュロビーとスキールーム（計画）",
+          "コンシェルジュと日常管理サービス（計画）"
+        ]
+      },
+      "en": {
+        "name": "Maison 3D",
+        "summary": "There are only two D types, one each on the second and third floors.",
+        "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
+        "features": [
+          "Own living room, dining room and kitchen",
+          "Ground-floor concierge lobby and ski room (planned)",
+          "Concierge and day-to-day management (planned)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "penthouse",
+    "name": "The Penthouse",
+    "floor": 4,
+    "type": "E",
+    "layout": "6LDK",
+    "bedrooms": 6,
+    "area": 374,
+    "capacity": "12–13",
+    "cover": "assets/img/penthouse-living.jpg",
+    "hero": "assets/img/penthouse-living.jpg",
+    "images": [
+      "assets/img/penthouse-living.jpg",
+      "assets/img/penthouse-02.jpg",
+      "assets/img/penthouse-05.jpg",
+      "assets/img/penthouse-08.jpg",
+      "assets/img/penthouse-10.jpg",
+      "assets/img/penthouse-01.jpg",
+      "assets/img/penthouse-04.jpg"
+    ],
+    "i18n": {
+      "zh-Hans": {
+        "name": "The Penthouse",
+        "summary": "374 ㎡ 独占第四层，六间卧室套房、私人 SPA 及独立随行人员房均设于同一层。",
+        "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
+        "features": [
+          "六间卧室套房",
+          "私人 SPA：汤池与桑拿",
+          "独立随行人员房",
+          "礼宾与日常管理服务（规划）"
+        ]
+      },
+      "zh-Hant": {
+        "name": "The Penthouse",
+        "summary": "374 ㎡ 獨佔第四層，六間臥室套房、私人 SPA 及獨立隨行人員房均設於同一層。",
+        "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
+        "features": [
+          "六間臥室套房",
+          "私人 SPA：湯池與桑拿",
+          "獨立隨行人員房",
+          "禮賓與日常管理服務（規劃）"
+        ]
+      },
+      "ja": {
+        "name": "The Penthouse",
+        "summary": "374㎡で4階を独占。6つのベッドルームスイート、プライベートスパ、独立したスタッフルームを同じフロアに備えます。",
+        "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
+        "features": [
+          "6つのベッドルームスイート",
+          "プライベートスパ（浴槽・サウナ）",
+          "独立したスタッフルーム",
+          "コンシェルジュと日常管理サービス（計画）"
+        ]
+      },
+      "en": {
+        "name": "The Penthouse",
+        "summary": "374 m² occupying the entire fourth floor, with six bedroom suites, a private spa and a separate staff room on the same level.",
+        "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
+        "features": [
+          "Six bedroom suites",
+          "Private spa with bath and sauna",
+          "Separate staff room",
+          "Concierge and day-to-day management (planned)"
+        ]
+      }
+    }
   }
 ]

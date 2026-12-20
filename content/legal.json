@@ -1,16 +1,73 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "i18n": {
     "zh-Hans": {
       "title": "法律信息",
       "sections": [
         {
+          "id": "property",
+          "title": "物业概要",
+          "rows": [
+            [
+              "物件名称",
+              "Maison Yotei"
+            ],
+            [
+              "所在地",
+              "北海道虻田郡倶知安町字樺山63番地9"
+            ],
+            [
+              "交通",
+              "至 Grand Hirafu 缆车站约 3–5 分钟车程"
+            ],
+            [
+              "楼层与总户数",
+              "地上四层，共九套"
+            ],
+            [
+              "面积合计",
+              "1,405 m²"
+            ],
+            [
+              "首层",
+              "A 120 m² 3LDK · B 171 m² 4LDK"
+            ],
+            [
+              "二、三层（每层）",
+              "A 120 m² 3LDK · C 136 m² 3LDK · D 114 m² 3LDK"
+            ],
+            [
+              "顶层",
+              "E 374 m² 6LDK"
+            ],
+            [
+              "配套设施（规划）",
+              "首层礼宾前厅与雪具室，顶层专享私人 SPA"
+            ],
+            [
+              "销售方式",
+              "九套物业分别定价，单套洽询"
+            ],
+            [
+              "预计开业",
+              "2027 年 11 月"
+            ],
+            [
+              "敷地面积 / 建筑结构 / 设计施工 / 卖方 / 交易形式 / 执照编号 / 管理费等",
+              "待正式销售文件确认"
+            ]
+          ],
+          "paras": [
+            "资料依据：项目运营提案（2026.12.03）。"
+          ]
+        },
+        {
           "id": "privacy",
           "title": "隐私政策",
           "paras": [
             "合同会社スノー・エステート（以下简称“本公司”）运营 MAISON YOTEI 网站（以下简称“本网站”），依照日本《个人信息保护法》及相关法规，妥善处理您的个人信息。",
-            "【收集的信息】通过咨询表单提交的姓名、电子邮箱、入住与退房日期、人数、户型偏好及留言；以及网站服务器自动记录的访问信息（IP 地址、浏览器类型、访问时间等）。",
-            "【使用目的】回复您的咨询，提供房态、价格与预订相关信息；入住前后的联络与服务；在征得您同意后记录住宿偏好，以便下次入住；改进本网站。",
+            "【收集的信息】通过咨询表单提交的姓名、电子邮箱、咨询类型、意向私邸、入住与退房日期、人数及留言；以及网站服务器自动记录的访问信息（IP 地址、浏览器类型、访问时间等）。",
+            "【使用目的】回复您的咨询，提供私邸洽购、房态、价格与预订相关信息；入住前后的联络与服务；在征得您同意后记录住宿偏好，以便下次入住；改进本网站。",
             "【委托与第三方提供】除法律规定的情形外，未经本人同意，本公司不会向第三方提供个人信息。为处理表单与托管网站，本公司可能委托外部服务商处理数据，其中部分服务商位于日本境外；本公司将对其进行必要且适当的监督。",
             "【保存期限】个人信息仅在实现上述目的所需的期间内保存，之后予以删除。",
             "【安全管理】本公司采取必要且合理的措施，防止个人信息的泄露、遗失或损毁。",
@@ -49,27 +106,31 @@
               "MAISON YOTEI"
             ],
             [
-              "项目所在地",
-              "北海道 二世古 樺山"
+              "物业所在地",
+              "北海道虻田郡倶知安町字樺山63番地9"
             ],
             [
-              "运营公司",
+              "项目联络处",
               "合同会社スノー・エステート"
             ],
             [
-              "公司网站",
-              "snow-estate.com"
+              "办公地址",
+              "東京都中央区築地6丁目22番4号 東都水ビル6 B号室"
             ],
             [
-              "公司所在地",
-              "待公布"
+              "电话",
+              "03-5537-6148"
+            ],
+            [
+              "网站",
+              "snow-estate.com"
             ],
             [
               "旅馆业营业许可",
               "取得后公布"
             ],
             [
-              "联系方式",
+              "联系邮箱",
               "stay@maisonyotei.com"
             ]
           ]
@@ -80,12 +141,69 @@
       "title": "法律資訊",
       "sections": [
         {
+          "id": "property",
+          "title": "物業概要",
+          "rows": [
+            [
+              "物件名稱",
+              "Maison Yotei"
+            ],
+            [
+              "所在地",
+              "北海道虻田郡倶知安町字樺山63番地9"
+            ],
+            [
+              "交通",
+              "至 Grand Hirafu 纜車站約 3–5 分鐘車程"
+            ],
+            [
+              "樓層與總戶數",
+              "地上四層，共九套"
+            ],
+            [
+              "面積合計",
+              "1,405 m²"
+            ],
+            [
+              "首層",
+              "A 120 m² 3LDK · B 171 m² 4LDK"
+            ],
+            [
+              "二、三層（每層）",
+              "A 120 m² 3LDK · C 136 m² 3LDK · D 114 m² 3LDK"
+            ],
+            [
+              "頂層",
+              "E 374 m² 6LDK"
+            ],
+            [
+              "配套設施（規劃）",
+              "首層禮賓前廳與雪具室，頂層專享私人 SPA"
+            ],
+            [
+              "銷售方式",
+              "九套物業分別定價，單套洽詢"
+            ],
+            [
+              "預計開業",
+              "2027 年 11 月"
+            ],
+            [
+              "敷地面積 / 建築結構 / 設計施工 / 賣方 / 交易形式 / 執照編號 / 管理費等",
+              "待正式銷售文件確認"
+            ]
+          ],
+          "paras": [
+            "資料依據：項目營運提案（2026.12.03）。"
+          ]
+        },
+        {
           "id": "privacy",
           "title": "隱私政策",
           "paras": [
             "合同会社スノー・エステート（以下簡稱「本公司」）營運 MAISON YOTEI 網站（以下簡稱「本網站」），依照日本《個人資訊保護法》及相關法規，妥善處理您的個人資訊。",
-            "【蒐集的資訊】透過諮詢表單提交的姓名、電子郵件、入住與退房日期、人數、房型偏好及留言；以及網站伺服器自動記錄的存取資訊（IP 位址、瀏覽器類型、存取時間等）。",
-            "【使用目的】回覆您的諮詢，提供房況、價格與預訂相關資訊；入住前後的聯繫與服務；在徵得您同意後記錄住宿偏好，以便下次入住；改善本網站。",
+            "【蒐集的資訊】透過諮詢表單提交的姓名、電子郵件、諮詢類型、意向私邸、入住與退房日期、人數及留言；以及網站伺服器自動記錄的存取資訊（IP 位址、瀏覽器類型、存取時間等）。",
+            "【使用目的】回覆您的諮詢，提供私邸洽購、房況、價格與預訂相關資訊；入住前後的聯繫與服務；在徵得您同意後記錄住宿偏好，以便下次入住；改善本網站。",
             "【委託與第三方提供】除法律規定的情形外，未經本人同意，本公司不會向第三方提供個人資訊。為處理表單與託管網站，本公司可能委託外部服務商處理資料，其中部分服務商位於日本境外；本公司將對其進行必要且適當的監督。",
             "【保存期限】個人資訊僅在實現上述目的所需的期間內保存，之後予以刪除。",
             "【安全管理】本公司採取必要且合理的措施，防止個人資訊外洩、遺失或毀損。",
@@ -124,27 +242,31 @@
               "MAISON YOTEI"
             ],
             [
-              "項目所在地",
-              "北海道 二世古 樺山"
+              "物業所在地",
+              "北海道虻田郡倶知安町字樺山63番地9"
             ],
             [
-              "營運公司",
+              "項目聯絡處",
               "合同会社スノー・エステート"
             ],
             [
-              "公司網站",
-              "snow-estate.com"
+              "辦公地址",
+              "東京都中央区築地6丁目22番4号 東都水ビル6 B号室"
             ],
             [
-              "公司所在地",
-              "待公布"
+              "電話",
+              "03-5537-6148"
+            ],
+            [
+              "網站",
+              "snow-estate.com"
             ],
             [
               "旅館業營業許可",
               "取得後公布"
             ],
             [
-              "聯絡方式",
+              "聯絡信箱",
               "stay@maisonyotei.com"
             ]
           ]
@@ -155,12 +277,69 @@
       "title": "規約・ポリシー",
       "sections": [
         {
+          "id": "property",
+          "title": "物件概要",
+          "rows": [
+            [
+              "物件名",
+              "Maison Yotei"
+            ],
+            [
+              "所在地",
+              "北海道虻田郡倶知安町字樺山63番地9"
+            ],
+            [
+              "交通",
+              "グラン・ヒラフのゴンドラ乗り場まで車で約3〜5分"
+            ],
+            [
+              "階数・総戸数",
+              "地上4階、全9戸"
+            ],
+            [
+              "専有面積合計",
+              "1,405 m²"
+            ],
+            [
+              "1階",
+              "A 120 m² 3LDK・B 171 m² 4LDK"
+            ],
+            [
+              "2・3階（各階）",
+              "A 120 m² 3LDK・C 136 m² 3LDK・D 114 m² 3LDK"
+            ],
+            [
+              "最上階",
+              "E 374 m² 6LDK"
+            ],
+            [
+              "共用施設（計画）",
+              "1階コンシェルジュロビー・スキールーム、最上階専用プライベートスパ"
+            ],
+            [
+              "販売方法",
+              "9戸それぞれ個別価格・個別のご案内"
+            ],
+            [
+              "開業予定",
+              "2027年11月"
+            ],
+            [
+              "敷地面積・構造・設計施工・売主・取引態様・免許番号・管理費等",
+              "正式な販売資料にて確定"
+            ]
+          ],
+          "paras": [
+            "資料：事業運営提案（2026.12.03）。"
+          ]
+        },
+        {
           "id": "privacy",
           "title": "プライバシーポリシー",
           "paras": [
             "合同会社スノー・エステート（以下「当社」）は、MAISON YOTEI ウェブサイト（以下「本サイト」）の運営にあたり、個人情報の保護に関する法律その他の関係法令を遵守し、お客さまの個人情報を適切に取り扱います。",
-            "【取得する情報】お問い合わせフォームでご入力いただくお名前、メールアドレス、チェックイン・チェックアウト日、人数、ご希望のレジデンス、メッセージ。および、サーバーが自動的に記録するアクセス情報（IPアドレス、ブラウザの種類、アクセス日時など）。",
-            "【利用目的】お問い合わせへの回答、空室・料金・ご予約に関するご案内。ご滞在前後のご連絡とサービスのご提供。ご了承をいただいたうえでの、次回ご滞在のためのお好みの記録。本サイトの改善。",
+            "【取得する情報】お問い合わせフォームでご入力いただくお名前、メールアドレス、ご用件、ご希望のレジデンス、チェックイン・チェックアウト日、人数、メッセージ。および、サーバーが自動的に記録するアクセス情報（IPアドレス、ブラウザの種類、アクセス日時など）。",
+            "【利用目的】お問い合わせへの回答、レジデンスのご購入、空室・料金・ご予約に関するご案内。ご滞在前後のご連絡とサービスのご提供。ご了承をいただいたうえでの、次回ご滞在のためのお好みの記録。本サイトの改善。",
             "【委託および第三者提供】法令に定める場合を除き、ご本人の同意なく個人情報を第三者に提供することはありません。フォームの処理やサイトのホスティングのため、外部の事業者（日本国外の事業者を含みます）に取り扱いを委託する場合があります。その際は、必要かつ適切な監督を行います。",
             "【保存期間】利用目的の達成に必要な期間保存し、その後は削除します。",
             "【安全管理】個人情報の漏えい、滅失またはき損を防止するため、必要かつ適切な措置を講じます。",
@@ -199,27 +378,31 @@
               "MAISON YOTEI"
             ],
             [
-              "所在地（施設）",
-              "北海道ニセコ 樺山"
+              "物件所在地",
+              "北海道虻田郡倶知安町字樺山63番地9"
             ],
             [
-              "運営会社",
+              "お問い合わせ窓口",
               "合同会社スノー・エステート"
+            ],
+            [
+              "所在地",
+              "東京都中央区築地6丁目22番4号 東都水ビル6 B号室"
+            ],
+            [
+              "電話",
+              "03-5537-6148"
             ],
             [
               "ウェブサイト",
               "snow-estate.com"
             ],
             [
-              "所在地（会社）",
-              "後日公開"
-            ],
-            [
               "旅館業許可",
               "取得後に掲載"
             ],
             [
-              "お問い合わせ",
+              "メール",
               "stay@maisonyotei.com"
             ]
           ]
@@ -230,12 +413,69 @@
       "title": "Legal",
       "sections": [
         {
+          "id": "property",
+          "title": "Property summary",
+          "rows": [
+            [
+              "Name",
+              "Maison Yotei"
+            ],
+            [
+              "Address",
+              "63-9 Kabayama, Kutchan, Abuta-gun, Hokkaido"
+            ],
+            [
+              "Access",
+              "About 3–5 minutes by car to the Grand Hirafu gondola"
+            ],
+            [
+              "Floors and units",
+              "Four storeys above ground, nine residences"
+            ],
+            [
+              "Total area",
+              "1,405 m²"
+            ],
+            [
+              "Ground floor",
+              "A 120 m² 3LDK · B 171 m² 4LDK"
+            ],
+            [
+              "Second and third floors (each)",
+              "A 120 m² 3LDK · C 136 m² 3LDK · D 114 m² 3LDK"
+            ],
+            [
+              "Top floor",
+              "E 374 m² 6LDK"
+            ],
+            [
+              "Facilities (planned)",
+              "Ground-floor concierge lobby and ski room; private spa for the top-floor residence"
+            ],
+            [
+              "Sales",
+              "Nine residences, individually priced, by private enquiry"
+            ],
+            [
+              "Opening",
+              "Planned for November 2027"
+            ],
+            [
+              "Site area, structure, design and construction, seller, transaction type, licence number, management fees, etc.",
+              "To be confirmed in the formal sales documents"
+            ]
+          ],
+          "paras": [
+            "Source: project operating proposal (3 Dec 2026)."
+          ]
+        },
+        {
           "id": "privacy",
           "title": "Privacy policy",
           "paras": [
             "Snow Estate LLC (合同会社スノー・エステート, \"we\") operates the MAISON YOTEI website (the \"Site\") and handles personal information in accordance with Japan's Act on the Protection of Personal Information and related laws.",
-            "What we collect. The name, email address, arrival and departure dates, number of guests, preferred residence and message you submit through the enquiry form; and access information recorded automatically by the web server (IP address, browser type, time of access).",
-            "How we use it. To answer your enquiry and send availability, rates and booking information; to contact you and provide services before and during your stay; with your permission, to record your preferences for future stays; and to improve the Site.",
+            "What we collect. The name, email address, type of enquiry, residence of interest, arrival and departure dates, number of guests and message you submit through the enquiry form; and access information recorded automatically by the web server (IP address, browser type, time of access).",
+            "How we use it. To answer your enquiry and provide information on buying a residence, availability, rates and bookings; to contact you and provide services before and during your stay; with your permission, to record your preferences for future stays; and to improve the Site.",
             "Sharing. Except where required by law, we do not provide personal information to third parties without your consent. We may entrust form processing and website hosting to service providers, some of them outside Japan, and supervise them appropriately.",
             "Retention. We keep personal information only as long as needed for these purposes, then delete it.",
             "Security. We take necessary and appropriate measures to prevent leakage, loss or damage of personal information.",
@@ -274,27 +514,31 @@
               "MAISON YOTEI"
             ],
             [
-              "Location",
-              "Kabayama, Niseko, Hokkaido"
+              "Property address",
+              "63-9 Kabayama, Kutchan, Abuta-gun, Hokkaido"
             ],
             [
-              "Operator",
+              "Project contact",
               "Snow Estate LLC (合同会社スノー・エステート)"
+            ],
+            [
+              "Office",
+              "東京都中央区築地6丁目22番4号 東都水ビル6 B号室 (Tsukiji, Chuo-ku, Tokyo)"
+            ],
+            [
+              "Telephone",
+              "03-5537-6148"
             ],
             [
               "Website",
               "snow-estate.com"
             ],
             [
-              "Registered office",
-              "To be announced"
-            ],
-            [
               "Hotel licence",
               "To be published once issued"
             ],
             [
-              "Contact",
+              "Email",
               "stay@maisonyotei.com"
             ]
           ]
