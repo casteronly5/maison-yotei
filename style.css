@@ -805,3 +805,11 @@ a:hover .link-arrow::after, .link-arrow:hover::after { width: 80px; }
   .map-site { left: 60%; top: 8%; } .map-hirafu { top: 1%; left: 2%; font-size: 10px; } .map-yotei { top: 20%; font-size: 10px; }
   .site-svg .lead { display: none; }
 }
+
+/* line breaking: no single-character widows, balanced headings */
+.display, .title, .quote, .stage-name, .bc-name, .res-table-title, h1, h2, h3 { text-wrap: balance; }
+.split .tk { white-space: nowrap; }
+p, li, dd { text-wrap: pretty; line-break: strict; }
+:lang(ja) p, :lang(ja) li, :lang(ja) dd { word-break: auto-phrase; }
+.in-seasons .side-label { opacity: 0 !important; }
+.seasons-head { flex: 0 0 min(460px, 32vw); }

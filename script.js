@@ -58,24 +58,37 @@ async function inlineSvgs() {
 }
 
 /* ---------- split text into animated tokens ---------- */
+/* Split a heading into animated pieces.
+   CJK text is segmented into words (Intl.Segmenter) so a word such as 羊蹄山 or 四季 never breaks across lines;
+   punctuation sticks to the word before it, and a one-character last word joins the word before it,
+   so no line ends up holding a single character. */
+const PUNCT_AFTER = /^[、。，．,.！？!?」』）)\]：:；;・ー〜…’”]+$/;
+const PUNCT_BEFORE = /[「『（(\[‘“]$/;
+function cjkWords(text) {
+  let segs;
+  try {
+    const loc = LANG === 'ja' ? 'ja' : LANG === 'zh-Hant' ? 'zh-Hant' : 'zh-Hans';
+    segs = [...new Intl.Segmenter(loc, { granularity: 'word' }).segment(text)].map(x => x.segment);
+  } catch (e) { segs = [...text]; }
+  const out = [];
+  for (const seg of segs) {
+    if (!seg) continue;
+    if (out.length && (PUNCT_AFTER.test(seg) || PUNCT_BEFORE.test(out[out.length - 1]) || /^\s+$/.test(seg))) out[out.length - 1] += seg.trim() ? seg : '';
+    else out.push(seg);
+  }
+  const bare = w => w.replace(/[、。，．,.！？!?」』）)\]：:；;・〜…’”「『（(\[‘“\s]/g, '');
+  if (out.length > 1 && [...bare(out[out.length - 1])].length <= 1) out.splice(-2, 2, out[out.length - 2] + out[out.length - 1]);
+  return out;
+}
 function splitText(el) {
   const text = el.textContent;
   const cjk = /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(text);
-  let tokens = cjk ? [...text] : text.split(/(\s+)/);
-  if (cjk) { // keep CJK punctuation attached (no line may start with 、。 or end with 「)
-    const out = [];
-    for (const ch of tokens) {
-      if (out.length && /^[、。，．,.！？!?」』）)：:；;・ー〜]$/.test(ch)) out[out.length - 1] += ch;
-      else if (out.length && /[「『（(]$/.test(out[out.length - 1])) out[out.length - 1] += ch;
-      else out.push(ch);
-    }
-    tokens = out;
-  }
   let i = 0;
-  el.innerHTML = tokens.map(tok => {
-    if (/^\s+$/.test(tok)) return tok;
-    return `<span class="tk"><span style="--i:${i++}">${esc(tok)}</span></span>`;
-  }).join('');
+  if (cjk) {
+    el.innerHTML = cjkWords(text).map(w => `<span class="tk">${[...w].map(ch => `<span style="--i:${i++}">${esc(ch)}</span>`).join('')}</span>`).join('');
+  } else {
+    el.innerHTML = text.split(/(\s+)/).map(tok => /^\s+$/.test(tok) || !tok ? tok : `<span class="tk"><span style="--i:${i++}">${esc(tok)}</span></span>`).join('');
+  }
   el.classList.remove('in');
   observe(el);
 }
@@ -205,15 +218,16 @@ function initSeasonsPin() {
   const desktop = () => innerWidth > 900 && !REDUCED;
   const layout = () => {
     if (!desktop()) { sec.style.height = ''; track.style.transform = ''; return; }
-    const dist = Math.max(0, track.scrollWidth - innerWidth + parseFloat(getComputedStyle(pin).paddingLeft || 0));
+    const dist = Math.max(0, Math.ceil(track.offsetLeft + track.scrollWidth - innerWidth));
     sec.style.height = `${innerHeight + dist}px`;
     sec.dataset.dist = dist;
   };
-  layout(); addEventListener('resize', layout); setTimeout(layout, 600);
+  layout(); addEventListener('resize', layout); setTimeout(layout, 600); addEventListener('load', layout); document.fonts?.ready.then(layout);
   onScroll(() => {
     if (!desktop()) return;
     const r = sec.getBoundingClientRect();
     const dist = +sec.dataset.dist || 0;
+    document.body.classList.toggle('in-seasons', r.top < innerHeight * .5 && r.bottom > innerHeight * .5);
     const p = Math.min(1, Math.max(0, -r.top / Math.max(1, dist)));
     track.style.transform = `translate3d(${-p * dist}px,0,0)`;
     if (meter) meter.style.transform = `scaleX(${p})`;
