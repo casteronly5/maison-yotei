@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAISON YOTEI | Niseko, Hokkaido</title>
+<meta name="claude:search" content="Website for MAISON YOTEI, a small residence-style hotel in Niseko, Hokkaido. Full-bleed renderings, quiet serif typography and a warm ivory palette, with residence types, an enquiry form and four languages (Simplified and Traditional Chinese, Japanese, English). A luxury resort hotel homepage in the manner of Aman.">
+<meta name="description" content="Six private residences beneath Mount Yotei in Niseko, Hokkaido.">
+<link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@400;500&family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+SC:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-home">
+
+<header class="site-header" id="top">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel">
+    <span class="menu-lines" aria-hidden="true"></span><span data-i18n="menu">Menu</span>
+  </button>
+  <a class="brand" href="index.html" aria-label="MAISON YOTEI">
+    <span class="brand-mark" data-svg="../assets/brand/mark.svg"></span>
+    <span class="brand-word" data-svg="../assets/brand/wordmark.svg"></span>
+  </a>
+  <div class="header-right">
+    <div class="lang" role="group" aria-label="Language"></div>
+    <a class="enquire-link" href="#enquire" data-i18n="nav_enquire">Enquire</a>
+  </div>
+</header>
+
+<nav class="nav-panel" id="nav-panel" aria-hidden="true">
+  <ul>
+    <li><a href="#niseko" data-i18n="nav_niseko">Niseko</a></li>
+    <li><a href="#house" data-i18n="nav_house">The House</a></li>
+    <li><a href="#residences" data-i18n="nav_residences">Residences</a></li>
+    <li><a href="#living" data-i18n="nav_living">Living</a></li>
+    <li><a href="#bath" data-i18n="nav_bath">The Bath</a></li>
+    <li><a href="#location" data-i18n="nav_location">Location</a></li>
+    <li><a href="#enquire" data-i18n="nav_enquire">Enquire</a></li>
+  </ul>
+  <div class="nav-lang lang" role="group" aria-label="Language"></div>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" aria-label="MAISON YOTEI">
+    <div class="hero-slides" data-hero></div>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <span class="hero-logo" data-svg="../assets/brand/lockup.svg"></span>
+      <p class="hero-tagline" data-i18n="hero_tagline"></p>
+    </div>
+    <a class="scroll-cue" href="#intro"><span data-i18n="scroll">Scroll</span><i></i></a>
+  </section>
+
+  <!-- Intro: place first -->
+  <section class="intro" id="intro">
+    <figure class="intro-image reveal"><img data-src-key="intro_image" alt=""></figure>
+    <div class="intro-text">
+      <p class="eyebrow reveal" data-i18n="intro_eyebrow"></p>
+      <h1 class="display reveal" data-i18n="intro_title"></h1>
+      <p class="lede reveal" data-i18n="intro_body"></p>
+    </div>
+  </section>
+
+  <!-- Mount Yotei band -->
+  <section class="band" aria-label="Mount Yotei">
+    <img data-src-key="yotei_image" alt="">
+    <p class="band-caption reveal" data-i18n="yotei_caption"></p>
+  </section>
+
+  <!-- Niseko: seasons -->
+  <section class="niseko" id="niseko">
+    <header class="section-head">
+      <p class="eyebrow reveal" data-i18n="niseko_eyebrow"></p>
+      <h2 class="title reveal" data-i18n="niseko_title"></h2>
+    </header>
+    <div class="seasons">
+      <article class="reveal"><figure><img data-src-key="winter_image" alt=""></figure><span class="season-no">I</span><h3 data-i18n="winter_title"></h3><p data-i18n="winter_body"></p></article>
+      <article class="reveal"><figure><img data-src-key="summer_image" alt=""></figure><span class="season-no">II</span><h3 data-i18n="green_title"></h3><p data-i18n="green_body"></p></article>
+    </div>
+  </section>
+
+  <!-- The House: first time the building appears -->
+  <section class="house" id="house">
+    <div class="house-text">
+      <p class="eyebrow reveal" data-i18n="house_eyebrow"></p>
+      <h2 class="title reveal" data-i18n="house_title"></h2>
+      <p class="body reveal" data-i18n="house_body"></p>
+    </div>
+    <figure class="house-main reveal"><img data-src-key="house_image" alt=""></figure>
+    <figure class="house-side reveal"><img data-src-key="house_image_2" alt=""></figure>
+  </section>
+
+  <!-- Residences -->
+  <section class="residences" id="residences">
+    <header class="section-head">
+      <p class="eyebrow reveal" data-i18n="residences_eyebrow"></p>
+      <h2 class="title reveal" data-i18n="residences_title"></h2>
+    </header>
+    <div class="res-list" data-residences></div>
+  </section>
+
+  <!-- Living -->
+  <section class="living" id="living">
+    <header class="section-head narrow">
+      <p class="eyebrow reveal" data-i18n="living_eyebrow"></p>
+      <h2 class="title reveal" data-i18n="living_title"></h2>
+      <p class="body reveal" data-i18n="living_body"></p>
+    </header>
+    <div class="living-grid">
+      <figure class="reveal"><img data-src-key="living_images.0" alt=""><figcaption><b data-i18n="living_1_title"></b><span data-i18n="living_1_body"></span></figcaption></figure>
+      <figure class="reveal"><img data-src-key="living_images.1" alt=""><figcaption><b data-i18n="living_2_title"></b><span data-i18n="living_2_body"></span></figcaption></figure>
+      <figure class="reveal"><img data-src-key="living_images.2" alt=""><figcaption><b data-i18n="living_3_title"></b><span data-i18n="living_3_body"></span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- The Bath -->
+  <section class="bath" id="bath">
+    <div class="bath-image"><img data-src-key="spa_image" alt=""></div>
+    <div class="bath-text">
+      <p class="eyebrow reveal" data-i18n="bath_eyebrow"></p>
+      <h2 class="title reveal" data-i18n="bath_title"></h2>
+      <p class="body reveal" data-i18n="bath_body"></p>
+      <figure class="bath-small reveal"><img data-src-key="spa_image_2" alt=""></figure>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="location" id="location">
+    <div class="location-text">
+      <p class="eyebrow reveal" data-i18n="location_eyebrow"></p>
+      <h2 class="title reveal" data-i18n="location_title"></h2>
+      <p class="body reveal" data-i18n="location_body"></p>
+      <dl class="access reveal">
+        <div><dt data-i18n="access_1_place"></dt><dd data-i18n="access_1_time"></dd></div>
+        <div><dt data-i18n="access_2_place"></dt><dd data-i18n="access_2_time"></dd></div>
+      </dl>
+    </div>
+    <figure class="location-image reveal"><img data-src-key="location_image" alt=""></figure>
+  </section>
+
+  <!-- Enquire -->
+  <section class="enquire" id="enquire">
+    <header class="section-head narrow">
+      <p class="eyebrow reveal" data-i18n="enquire_eyebrow"></p>
+      <h2 class="title reveal" data-i18n="enquire_title"></h2>
+      <p class="body reveal" data-i18n="enquire_body"></p>
+    </header>
+    <form class="enquire-form reveal" data-enquire novalidate>
+      <label><span data-i18n="f_name"></span><input id="f-name" name="name" required autocomplete="name"></label>
+      <label><span data-i18n="f_email"></span><input id="f-email" name="email" type="email" required autocomplete="email"></label>
+      <label><span data-i18n="f_arrival"></span><input id="f-arrival" name="arrival" type="date"></label>
+      <label><span data-i18n="f_departure"></span><input id="f-departure" name="departure" type="date"></label>
+      <label><span data-i18n="f_guests"></span><input id="f-guests" name="guests" type="number" min="1" max="12" inputmode="numeric"></label>
+      <label><span data-i18n="f_residence"></span><select id="f-residence" name="residence" data-res-select></select></label>
+      <label class="full"><span data-i18n="f_message"></span><textarea id="f-message" name="message" rows="4"></textarea></label>
+      <div class="full form-foot">
+        <button type="submit" class="btn" data-i18n="f_submit">Send enquiry</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span class="footer-logo" data-svg="../assets/brand/lockup.svg"></span>
+  <div class="footer-lang lang" role="group" aria-label="Language"></div>
+  <p class="footer-note" data-i18n="footer_note"></p>
+  <p class="footer-copy">© <span data-year></span> MAISON YOTEI. <span data-i18n="rights"></span> · <a data-email></a></p>
+</footer>
+
+<script src="script.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "garden",
+    "units": 1,
+    "bedrooms": 2,
+    "guests": 4,
+    "cover": "../assets/img/garden-02.jpg",
+    "images": [
+      "../assets/img/garden-01.jpg",
+      "../assets/img/garden-02.jpg",
+      "../assets/img/garden-03.jpg",
+      "../assets/img/garden-04.jpg",
+      "../assets/img/garden-05.jpg",
+      "../assets/img/garden-07.jpg",
+      "../assets/img/garden-08.jpg",
+      "../assets/img/garden-09.jpg",
+      "../assets/img/garden-06.jpg",
+      "../assets/img/garden-10.jpg"
+    ],
+    "i18n": {
+      "en": {
+        "name": "Garden Residence",
+        "floor": "Ground floor",
+        "summary": "A ground-floor home with its own fireplace lounge and a table for six.",
+        "description": "The Garden Residence opens from the entrance hall into a generous lounge arranged around a sculptural sofa and fireplace. A long dining table sits beside the open kitchen, and two calm bedrooms look out to the trees, each with a stone-lined bathroom.",
+        "features": ["Fireplace lounge", "Open kitchen & dining for six", "Two bedrooms with en-suite bathrooms", "Walk-in wardrobe"]
+      },
+      "ja": {
+        "name": "ガーデン・レジデンス",
+        "floor": "1階",
+        "summary": "暖炉のあるラウンジと六人掛けのテーブルを備えた、1階の住まい。",
+        "description": "エントランスホールから続く広々としたラウンジには、彫刻的なソファと暖炉。オープンキッチンの脇に長いダイニングテーブルを置き、木々を望む二つの寝室には、それぞれ石張りのバスルームを備えています。",
+        "features": ["暖炉のあるラウンジ", "オープンキッチン・6名用ダイニング", "バスルーム付き寝室 2室", "ウォークインクローゼット"]
+      },
+      "zh-Hans": {
+        "name": "庭院私邸",
+        "floor": "一层",
+        "summary": "位于一层，拥有壁炉客厅与六人长桌的居所。",
+        "description": "从入户门厅进入，宽敞的客厅围绕雕塑感沙发与壁炉展开。开放式厨房旁是一张长餐桌，两间安静的卧室面向树林，各自配有石材浴室。",
+        "features": ["壁炉客厅", "开放式厨房与六人餐区", "两间带独立卫浴的卧室", "步入式衣帽间"]
+      },
+      "zh-Hant": {
+        "name": "庭院私邸",
+        "floor": "一樓",
+        "summary": "位於一樓，擁有壁爐客廳與六人長桌的居所。",
+        "description": "從入戶門廳進入，寬敞的客廳圍繞雕塑感沙發與壁爐展開。開放式廚房旁是一張長餐桌，兩間安靜的臥室面向樹林，各自配有石材浴室。",
+        "features": ["壁爐客廳", "開放式廚房與六人餐區", "兩間附獨立衛浴的臥室", "步入式衣帽間"]
+      }
+    }
+  },
+  {
+    "id": "hearth",
+    "units": 2,
+    "bedrooms": 3,
+    "guests": 6,
+    "cover": "../assets/img/hearth-01.jpg",
+    "images": [
+      "../assets/img/hearth-01.jpg",
+      "../assets/img/hearth-02.jpg",
+      "../assets/img/hearth-03.jpg",
+      "../assets/img/hearth-04.jpg",
+      "../assets/img/hearth-06.jpg",
+      "../assets/img/hearth-05.jpg",
+      "../assets/img/hearth-07.jpg",
+      "../assets/img/hearth-08.jpg",
+      "../assets/img/hearth-09.jpg"
+    ],
+    "i18n": {
+      "en": {
+        "name": "Hearth Residence",
+        "floor": "Second & third floors",
+        "summary": "Corner windows, a wide lounge and three bedrooms facing the snow.",
+        "description": "Set on the corner of the building, the Hearth Residence wraps its lounge in glass on two sides, so the snowfields fill the room. Three bedrooms, one with a quiet reading corner, share warm oak and travertine bathrooms, with a laundry room for long ski weeks.",
+        "features": ["Corner lounge with panoramic windows", "Fireplace & open kitchen", "Three bedrooms", "Bathtub & separate shower", "Laundry room"]
+      },
+      "ja": {
+        "name": "ハース・レジデンス",
+        "floor": "2階・3階",
+        "summary": "角窓に囲まれたラウンジと、雪に面した三つの寝室。",
+        "description": "建物の角に位置し、二面のガラスがラウンジを包み込みます。窓いっぱいに広がる雪原。三つの寝室のうちひとつには読書のための静かなコーナーを設け、オークとトラバーチンのバスルーム、長期滞在に便利なランドリールームも備えています。",
+        "features": ["パノラマ窓のコーナーラウンジ", "暖炉・オープンキッチン", "寝室 3室", "バスタブ・独立シャワー", "ランドリールーム"]
+      },
+      "zh-Hans": {
+        "name": "炉火私邸",
+        "floor": "二层、三层",
+        "summary": "转角大窗环绕的客厅，三间面向雪景的卧室。",
+        "description": "位于建筑转角，客厅两面被玻璃环绕，雪原铺满整个房间。三间卧室中有一间设有安静的阅读角，配以橡木与洞石浴室，并备有洗衣房，适合长住的滑雪假期。",
+        "features": ["全景转角客厅", "壁炉与开放式厨房", "三间卧室", "浴缸与独立淋浴", "洗衣房"]
+      },
+      "zh-Hant": {
+        "name": "爐火私邸",
+        "floor": "二樓、三樓",
+        "summary": "轉角大窗環繞的客廳，三間面向雪景的臥室。",
+        "description": "位於建築轉角，客廳兩面被玻璃環繞，雪原鋪滿整個房間。三間臥室中有一間設有安靜的閱讀角，配以橡木與洞石浴室，並備有洗衣房，適合長住的滑雪假期。",
+        "features": ["全景轉角客廳", "壁爐與開放式廚房", "三間臥室", "浴缸與獨立淋浴", "洗衣房"]
+      }
+    }
+  },
+  {
+    "id": "atelier",
+    "units": 2,
+    "bedrooms": 2,
+    "guests": 4,
+    "cover": "../assets/img/atelier-01.jpg",
+    "images": [
+      "../assets/img/atelier-01.jpg",
+      "../assets/img/atelier-02.jpg",
+      "../assets/img/atelier-03.jpg",
+      "../assets/img/atelier-04.jpg",
+      "../assets/img/atelier-05.jpg",
+      "../assets/img/atelier-06.jpg"
+    ],
+    "i18n": {
+      "en": {
+        "name": "Atelier Residence",
+        "floor": "Second & third floors",
+        "summary": "An open kitchen at its heart, made for long dinners after the slopes.",
+        "description": "In the Atelier Residence the kitchen is the centre of the home: a long island and dining table beneath a sweep of pendant light, flowing into a softly furnished lounge. Two bedrooms, a king and a twin, complete a residence made for families and friends.",
+        "features": ["Kitchen island & dining", "Lounge with snow views", "King bedroom & twin bedroom", "Bathtub & walk-in shower"]
+      },
+      "ja": {
+        "name": "アトリエ・レジデンス",
+        "floor": "2階・3階",
+        "summary": "オープンキッチンを中心に、滑走のあとの長い夕食を楽しむ住まい。",
+        "description": "アトリエ・レジデンスの中心はキッチン。ペンダントライトの下に長いアイランドとダイニングテーブルが並び、やわらかなラウンジへと続きます。キングベッドとツインの二つの寝室を備え、ご家族やご友人との滞在に。",
+        "features": ["アイランドキッチン・ダイニング", "雪景色を望むラウンジ", "キングルーム・ツインルーム", "バスタブ・ウォークインシャワー"]
+      },
+      "zh-Hans": {
+        "name": "餐厨私邸",
+        "floor": "二层、三层",
+        "summary": "以开放式厨房为中心，为滑雪后的漫长晚餐而设。",
+        "description": "餐厨私邸以厨房为家的中心：吊灯之下是长长的中岛与餐桌，自然延伸至柔和的起居区。一间大床房与一间双床房，适合家人与朋友同行。",
+        "features": ["中岛厨房与餐区", "雪景客厅", "大床房与双床房", "浴缸与步入式淋浴"]
+      },
+      "zh-Hant": {
+        "name": "餐廚私邸",
+        "floor": "二樓、三樓",
+        "summary": "以開放式廚房為中心，為滑雪後的漫長晚餐而設。",
+        "description": "餐廚私邸以廚房為家的中心：吊燈之下是長長的中島與餐桌，自然延伸至柔和的起居區。一間大床房與一間雙床房，適合家人與朋友同行。",
+        "features": ["中島廚房與餐區", "雪景客廳", "大床房與雙床房", "浴缸與步入式淋浴"]
+      }
+    }
+  },
+  {
+    "id": "penthouse",
+    "units": 1,
+    "bedrooms": 3,
+    "guests": 6,
+    "cover": "../assets/img/penthouse-01.jpg",
+    "images": [
+      "../assets/img/penthouse-01.jpg",
+      "../assets/img/penthouse-02.jpg",
+      "../assets/img/penthouse-05.jpg",
+      "../assets/img/penthouse-03.jpg",
+      "../assets/img/penthouse-04.jpg",
+      "../assets/img/penthouse-06.jpg",
+      "../assets/img/penthouse-08.jpg",
+      "../assets/img/penthouse-07.jpg",
+      "../assets/img/penthouse-09.jpg",
+      "../assets/img/penthouse-10.jpg"
+    ],
+    "i18n": {
+      "en": {
+        "name": "Penthouse",
+        "floor": "Fourth floor",
+        "summary": "The whole top floor, with a private spa pool, sauna and terrace.",
+        "description": "The Penthouse occupies the top of MAISON YOTEI. A long living and dining room runs the length of the floor and opens onto a terrace facing the mountains. At its far end, a private spa pool and sauna sit behind floor-to-ceiling glass. Three bedrooms, each with its own bathroom, make it the most private way to stay.",
+        "features": ["Private spa pool & sauna", "Terrace", "Living & dining room", "Three bedrooms with en-suite bathrooms", "Walk-in wardrobe"]
+      },
+      "ja": {
+        "name": "ペントハウス",
+        "floor": "4階",
+        "summary": "最上階のワンフロアに、プライベートスパプール、サウナ、テラスを。",
+        "description": "MAISON YOTEIの最上階を占めるペントハウス。フロアを貫く長いリビング・ダイニングは山並みに開かれたテラスへと続き、その先にはガラス越しに雪景色を望むプライベートスパプールとサウナ。バスルーム付きの寝室を三つ備えた、最もプライベートな滞在です。",
+        "features": ["プライベートスパプール・サウナ", "テラス", "リビング・ダイニング", "バスルーム付き寝室 3室", "ウォークインクローゼット"]
+      },
+      "zh-Hans": {
+        "name": "顶层私邸",
+        "floor": "四层",
+        "summary": "独享整个顶层，配有私人汤池、桑拿与露台。",
+        "description": "顶层私邸占据 MAISON YOTEI 的最高一层。贯穿整层的长型客餐厅通向面朝群山的露台；尽头是隔着落地玻璃面对雪景的私人汤池与桑拿。三间卧室均带独立卫浴，是最私密的入住方式。",
+        "features": ["私人汤池与桑拿", "露台", "客餐厅", "三间带独立卫浴的卧室", "步入式衣帽间"]
+      },
+      "zh-Hant": {
+        "name": "頂層私邸",
+        "floor": "四樓",
+        "summary": "獨享整個頂層，配有私人湯池、桑拿與露台。",
+        "description": "頂層私邸佔據 MAISON YOTEI 的最高一層。貫穿整層的長型客餐廳通向面朝群山的露台；盡頭是隔著落地玻璃面對雪景的私人湯池與桑拿。三間臥室均附獨立衛浴，是最私密的入住方式。",
+        "features": ["私人湯池與桑拿", "露台", "客餐廳", "三間附獨立衛浴的臥室", "步入式衣帽間"]
+      }
+    }
+  }
+]
