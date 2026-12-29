@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@400;500&family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+SC:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612300515">
+<link rel="stylesheet" href="style.css?v=202612300649">
 </head>
 <body class="page-home is-loading">
 
@@ -113,29 +113,61 @@
       <p class="body center reveal" data-i18n="loc_body"></p>
     </header>
     <figure class="wide media" data-cursor="view"><img data-src-key="loc_image" alt=""></figure>
-    <figure class="site-map reveal" aria-label="Site map">
+    <figure class="aerial reveal" aria-label="Site">
+      <div class="aerial-pic">
       <img data-src-key="map_image" alt="">
-      <svg class="site-svg" viewBox="0 0 1280 815" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <polygon class="plot" points="673,330 822,367 830,420 770,428 750,505 697,500 683,470" pathLength="1"/>
-        <circle class="pulse" cx="752" cy="415" r="34"/><circle class="pin" cx="752" cy="415" r="5"/>
-        <path class="lead" d="M757 410 L900 300 L1040 300"/>
+      <div class="aerial-shade"></div>
+      <svg class="aerial-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle class="pin-ring" cx="720" cy="367" r="8"/><circle class="pin" cx="720" cy="367" r="4"/>
+        <line class="rule" x1="728" y1="367" x2="817" y2="367"/>
       </svg>
-      <span class="map-tag map-site"><b>MAISON YOTEI</b><small data-i18n="map_site"></small></span>
-      <span class="map-tag map-hirafu">↖ <b data-i18n="place_hirafu"></b><em>3–5 <span data-i18n="min"></span></em></span>
-      <span class="map-tag map-yotei"><b data-i18n="place_yotei"></b> →</span>
-      <div class="map-panel">
-        <p class="map-panel-title" data-i18n="map_legend"></p>
-        <dl>
-          <div><dt data-i18n="place_hirafu"></dt><dd>3–5 <span data-i18n="min"></span></dd></div>
-          <div><dt data-i18n="place_kutchan"></dt><dd>10 <span data-i18n="min"></span></dd></div>
-          <div><dt data-i18n="place_hanazono"></dt><dd>15 <span data-i18n="min"></span></dd></div>
-          <div><dt data-i18n="place_rusutsu"></dt><dd>30 <span data-i18n="min"></span></dd></div>
-        </dl>
-        <p class="map-address" data-i18n="address"></p>
+      <span class="ae-tag ae-site" style="--x:835;--y:367">MAISON YOTEI</span>
+      <span class="ae-tag ae-dir" style="--x:438;--y:88">↖&nbsp;&nbsp;<b data-i18n="place_hirafu_short"></b></span>
+      <span class="ae-tag ae-dir" style="--x:969;--y:542"><b data-i18n="place_yotei"></b>&nbsp;&nbsp;→</span>
       </div>
-      <figcaption data-i18n="access_note"></figcaption>
+      <figcaption class="aerial-text">
+        <p class="eyebrow light">ACCESS&nbsp;&nbsp;/&nbsp;&nbsp;KABAYAMA</p>
+        <div class="aerial-copy">
+          <h3 class="aerial-title split" data-i18n="aerial_title"></h3>
+          <p class="aerial-body" data-i18n="aerial_body"></p>
+        </div>
+      </figcaption>
     </figure>
-    <p class="center loc-more"><a class="link-arrow" href="access.html" data-i18n="acc_link"></a></p>
+  </section>
+
+  <section class="bbmap bbmap--terrain" id="drive" aria-label="Map">
+    <div class="bm-stage"><div class="bm-frame">
+      <img class="bm-img" src="assets/img/niseko-terrain.jpg" alt="" loading="lazy" width="1280" height="720">
+      <svg class="bm-svg" viewBox="0 0 1280 720" aria-hidden="true">
+        <line x1="679" y1="188" x2="616" y2="129"/><circle cx="679" cy="188" r="4"/>
+        <line x1="816" y1="156" x2="866" y2="117"/><circle cx="816" cy="156" r="4"/>
+        <line x1="676" y1="308" x2="756" y2="258"/><circle cx="676" cy="308" r="4"/>
+        <line class="gold" x1="684" y1="359" x2="626" y2="432"/>
+        <circle class="gold-ring" cx="684" cy="359" r="13"/><circle class="gold" cx="684" cy="359" r="6"/>
+      </svg>
+      <span class="bm-lab b a-r" style="--x:606;--y:116"><b data-i18n="place_hanazono"></b></span>
+      <span class="bm-lab b a-l" style="--x:876;--y:116"><b data-i18n="place_kutchan"></b></span>
+      <span class="bm-lab b a-l" style="--x:766;--y:258"><b>Grand Hirafu</b></span>
+      <span class="bm-lab mt stack a-c" style="--x:555;--y:291"><em data-i18n="place_annupuri"></em><small>ANNUPURI</small></span>
+      <span class="bm-lab site stack a-c" style="--x:624;--y:442"><strong>MAISON YOTEI</strong><small data-i18n="place_kabayama"></small></span>
+      <span class="bm-lab mt big stack a-c" style="--x:1008;--y:530"><em data-i18n="place_yotei_short"></em><small>MOUNT YOTEI</small></span>
+      <span class="bm-lab b a-l" style="--x:1140;--y:611"><span data-i18n="place_rusutsu"></span>&nbsp;↘</span>
+    </div></div>
+    <div class="bm-text">
+      <p class="eyebrow">NISEKO&nbsp;&nbsp;/&nbsp;&nbsp;KABAYAMA</p>
+      <h2 class="bm-title split" data-i18n="tm_title"></h2>
+      <p class="bm-body" data-i18n="tm_body"></p>
+      <dl class="bm-table">
+        <div class="bm-th"><dt data-i18n="tm_dest"></dt><dd data-i18n="tm_time"></dd></div>
+        <div><dt>Grand Hirafu</dt><dd>3–5 <span data-i18n="min"></span></dd></div>
+        <div><dt data-i18n="place_kutchan"></dt><dd>10 <span data-i18n="min"></span></dd></div>
+        <div><dt data-i18n="place_hanazono"></dt><dd>15 <span data-i18n="min"></span></dd></div>
+        <div><dt data-i18n="place_rusutsu"></dt><dd>30 <span data-i18n="min"></span></dd></div>
+      </dl>
+      <p class="bm-note" data-i18n="tm_note"></p>
+      <p class="bm-credit">Terrain · AWS Terrain Tiles</p>
+      <p class="bm-link"><a class="link-arrow" href="access.html" data-i18n="acc_link"></a></p>
+    </div>
   </section>
 
   <!-- 02 Architecture -->
@@ -273,7 +305,7 @@
 
 <footer class="site-footer" data-footer></footer>
 
-<script src="script.js?v=202612300515"></script>
+<script src="script.js?v=202612300649"></script>
 <script class="loader-failsafe">setTimeout(function(){var b=document.body;if(b.classList.contains('is-loading')||!b.classList.contains('is-ready')){b.classList.remove('is-loading','loader-play');b.classList.add('is-ready');var w=document.querySelector('.wipe');if(w)w.classList.remove('is-on');}},6000);</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

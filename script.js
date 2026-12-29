@@ -73,11 +73,13 @@ function cjkWords(text) {
   const out = [];
   for (const seg of segs) {
     if (!seg) continue;
-    if (out.length && (PUNCT_AFTER.test(seg) || PUNCT_BEFORE.test(out[out.length - 1]) || /^\s+$/.test(seg))) out[out.length - 1] += seg.trim() ? seg : '';
+    if (/^\s+$/.test(seg)) { if (out.length && out[out.length - 1] !== ' ') out.push(' '); continue; }
+    if (out.length && out[out.length - 1] !== ' ' && (PUNCT_AFTER.test(seg) || PUNCT_BEFORE.test(out[out.length - 1]))) out[out.length - 1] += seg;
     else out.push(seg);
   }
+  while (out.length && out[out.length - 1] === ' ') out.pop();
   const bare = w => w.replace(/[、。，．,.！？!?」』）)\]：:；;・〜…’”「『（(\[‘“\s]/g, '');
-  if (out.length > 1 && [...bare(out[out.length - 1])].length <= 1) out.splice(-2, 2, out[out.length - 2] + out[out.length - 1]);
+  if (out.length > 1 && out[out.length - 2] !== ' ' && [...bare(out[out.length - 1])].length <= 1) out.splice(-2, 2, out[out.length - 2] + out[out.length - 1]);
   return out;
 }
 function splitText(el) {
@@ -85,7 +87,7 @@ function splitText(el) {
   const cjk = /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(text);
   let i = 0;
   if (cjk) {
-    el.innerHTML = cjkWords(text).map(w => `<span class="tk">${[...w].map(ch => `<span style="--i:${i++}">${esc(ch)}</span>`).join('')}</span>`).join('');
+    el.innerHTML = cjkWords(text).map(w => w === ' ' ? ' ' : `<span class="tk">${[...w].map(ch => `<span style="--i:${i++}">${esc(ch)}</span>`).join('')}</span>`).join('');
   } else {
     el.innerHTML = text.split(/(\s+)/).map(tok => /^\s+$/.test(tok) || !tok ? tok : `<span class="tk"><span style="--i:${i++}">${esc(tok)}</span></span>`).join('');
   }
