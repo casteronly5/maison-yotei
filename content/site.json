@@ -79,7 +79,7 @@
       "res_title": "Nine residences, each in its place.",
       "res_body": "Three to six bedrooms, 114 to 374 m², each with its own living room, dining room and kitchen; the top floor belongs to one residence alone.",
       "discover": "View",
-      "table_title": "Nine residences, individually priced",
+      "table_title": "The nine residences",
       "hosp_eyebrow": "04 · Hospitality",
       "hosp_title": "Come home as to your own house; be cared for as in a hotel.",
       "hosp_body": "Bilingual concierge service is planned, from arrival to ski lessons and private dining reservations; day-to-day care covers housekeeping, linen changes and maintenance. The ground-floor concierge lobby and ski room make every departure and return unhurried.",
@@ -105,7 +105,7 @@
       "gallery_note": "Renderings of the 9.29 interior scheme; layouts differ from the residences now offered and are not a basis for handover.",
       "enquire_this": "Enquire about this residence",
       "other_residences": "Other residences",
-      "view": "View",
+      "view": "Mount Yotei view",
       "footer_explore": "Explore",
       "footer_info": "Contact",
       "footer_legal": "Legal",
@@ -258,7 +258,8 @@
       "city_sapporo": "Sapporo",
       "city_chitose": "New Chitose Airport",
       "city_hakodate": "Hakodate",
-      "hk_note": "Times are to the Niseko area and may be longer in winter snow."
+      "hk_note": "Times are to the Niseko area and may be longer in winter snow.",
+      "view_note": "— Mount Yotei views for each residence are being verified."
     },
     "ja": {
       "lang_label": "日本語",
@@ -292,7 +293,7 @@
       "res_title": "九邸、それぞれの場所。",
       "res_body": "3〜6ベッドルーム、114〜374㎡。すべての邸に独立したリビング、ダイニング、キッチンがあり、最上階は一邸がフロアを独占します。",
       "discover": "詳しく見る",
-      "table_title": "九邸、それぞれの価格で",
+      "table_title": "九邸一覧",
       "hosp_eyebrow": "04・ホテルマネジメント",
       "hosp_title": "わが家のように帰り、ホテルのように迎えられる。",
       "hosp_body": "バイリンガルのコンシェルジュが、到着時のお出迎え、スキーレッスン、プライベートダイニングの手配を承る計画です。日常管理には客室清掃、リネン交換、設備の保守を含みます。1階のコンシェルジュロビーとスキールームが、出かけるときも帰るときも、ゆとりを生みます。",
@@ -318,7 +319,7 @@
       "gallery_note": "9.29室内計画のCGパースです。販売中の間取りとは異なり、引き渡しの根拠にはなりません。",
       "enquire_this": "この邸について問い合わせる",
       "other_residences": "ほかのレジデンス",
-      "view": "View",
+      "view": "羊蹄山ビュー",
       "footer_explore": "サイト",
       "footer_info": "お問い合わせ",
       "footer_legal": "規約・ポリシー",
@@ -471,7 +472,8 @@
       "city_sapporo": "札幌",
       "city_chitose": "新千歳空港",
       "city_hakodate": "函館",
-      "hk_note": "所要時間はニセコ地区までの目安です。冬季は積雪により延びることがあります。"
+      "hk_note": "所要時間はニセコ地区までの目安です。冬季は積雪により延びることがあります。",
+      "view_note": "— 各邸の羊蹄山ビューは確認中です。"
     },
     "zh-Hans": {
       "lang_label": "简体",
@@ -505,7 +507,7 @@
       "res_title": "九席，各有其位。",
       "res_body": "三卧至六卧，114 至 374 ㎡；每一套都拥有独立的客厅、餐厅与厨房，最上层一席独享整层。",
       "discover": "查看",
-      "table_title": "九套私邸，独立定价",
+      "table_title": "九席私邸一览",
       "hosp_eyebrow": "04 · 酒店式管理",
       "hosp_title": "像自己的家一样归来，像酒店一样被照料。",
       "hosp_body": "项目拟配备双语礼宾，提供抵达接待、滑雪课程及私人餐饮预约；日常管理涵盖客房清洁、布草更换与设施维护。首层的礼宾前厅与雪具室，让每一次出发与归来都从容。",
@@ -531,7 +533,7 @@
       "gallery_note": "图为 9.29 室内方案效果图，分隔与现售户型有差异，不能作为交付依据。",
       "enquire_this": "洽询此私邸",
       "other_residences": "其他私邸",
-      "view": "View",
+      "view": "羊蹄山景观",
       "footer_explore": "探索",
       "footer_info": "联系",
       "footer_legal": "法律信息",
@@ -684,7 +686,8 @@
       "city_sapporo": "札幌",
       "city_chitose": "新千岁机场",
       "city_hakodate": "函馆",
-      "hk_note": "车程以二世谷地区为终点，冬季或因积雪延长。"
+      "hk_note": "车程以二世谷地区为终点，冬季或因积雪延长。",
+      "view_note": "— 各户羊蹄山景观尚待核实"
     },
     "zh-Hant": {
       "lang_label": "繁體",
@@ -718,7 +721,7 @@
       "res_title": "九席，各有其位。",
       "res_body": "三臥至六臥，114 至 374 ㎡；每一套都擁有獨立的客廳、餐廳與廚房，最上層一席獨享整層。",
       "discover": "查看",
-      "table_title": "九套私邸，獨立定價",
+      "table_title": "九席私邸一覽",
       "hosp_eyebrow": "04 · 酒店式管理",
       "hosp_title": "像自己的家一樣歸來，像酒店一樣被照料。",
       "hosp_body": "項目擬配備雙語禮賓，提供抵達接待、滑雪課程及私人餐飲預約；日常管理涵蓋客房清潔、布草更換與設施維護。首層的禮賓前廳與雪具室，讓每一次出發與歸來都從容。",
@@ -744,7 +747,7 @@
       "gallery_note": "圖為 9.29 室內方案效果圖，分隔與現售戶型有差異，不能作為交付依據。",
       "enquire_this": "洽詢此私邸",
       "other_residences": "其他私邸",
-      "view": "View",
+      "view": "羊蹄山景觀",
       "footer_explore": "探索",
       "footer_info": "聯繫",
       "footer_legal": "法律資訊",
@@ -897,7 +900,8 @@
       "city_sapporo": "札幌",
       "city_chitose": "新千歲機場",
       "city_hakodate": "函館",
-      "hk_note": "車程以二世谷地區為終點，冬季或因積雪延長。"
+      "hk_note": "車程以二世谷地區為終點，冬季或因積雪延長。",
+      "view_note": "— 各戶羊蹄山景觀尚待核實"
     }
   }
 }

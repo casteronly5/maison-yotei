@@ -1,3 +1,4 @@
+@font-face { font-family: "MY Serif Dash"; src: url("assets/fonts/serif-dash.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+002D, U+2010-2014, U+2212; font-display: swap; }
 /* MAISON YOTEI — brand palette from the Brand Book:
    gold #8D682F · warm white #F2EDE4 · light wood #B69A84 · stone pink #E8CDC5 · deep brown #302B27 */
 :root {
@@ -13,16 +14,16 @@
   --muted: #6f655b;
   --line: rgba(48, 43, 39, .16);
   --white: #faf7f1;
-  --serif: "Cormorant Garamond", "Shippori Mincho", "Noto Serif SC", "Noto Serif TC", serif;
+  --serif: "MY Serif Dash", "Cormorant Garamond", "Shippori Mincho", "Noto Serif SC", "Noto Serif TC", serif;
   --sans: "Jost", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
   --gutter: clamp(20px, 5vw, 88px);
   --ease: cubic-bezier(.22, .61, .36, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   color-scheme: light;
 }
-:lang(ja) { --serif: "Cormorant Garamond", "Shippori Mincho", serif; --sans: "Jost", "Noto Sans JP", sans-serif; }
-:lang(zh-Hans) { --serif: "Cormorant Garamond", "Noto Serif SC", serif; --sans: "Jost", "Noto Sans SC", sans-serif; }
-:lang(zh-Hant) { --serif: "Cormorant Garamond", "Noto Serif TC", serif; --sans: "Jost", "Noto Sans TC", sans-serif; }
+:lang(ja) { --serif: "MY Serif Dash", "Cormorant Garamond", "Shippori Mincho", serif; --sans: "Jost", "Noto Sans JP", sans-serif; }
+:lang(zh-Hans) { --serif: "MY Serif Dash", "Cormorant Garamond", "Noto Serif SC", serif; --sans: "Jost", "Noto Sans SC", sans-serif; }
+:lang(zh-Hant) { --serif: "MY Serif Dash", "Cormorant Garamond", "Noto Serif TC", serif; --sans: "Jost", "Noto Sans TC", sans-serif; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -1061,3 +1062,11 @@ html { scroll-behavior: auto; }
   .bm-credit { position: static; margin-top: 18px; }
   .bm-lab { font-size: 10px; }
 }
+
+.res-table-note { margin: 16px 0 0; font-size: 11px; letter-spacing: .04em; color: rgba(250,247,241,.5); }
+.res-table td:last-child { color: rgba(250,247,241,.82); }
+/* v9 · location: landscape as full-bleed background band, map coordinates directly below */
+#location { padding-bottom: 0; }
+#location .wide { width: 100vw; max-width: none; margin: clamp(60px, 7vw, 100px) 0 0 calc(50% - 50vw); aspect-ratio: 21 / 9; }
+#location .wide img { object-fit: cover; height: 100%; }
+@media (max-width: 900px) { #location .wide { aspect-ratio: 4 / 3; } }

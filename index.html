@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@400;500&family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+SC:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612300649">
+<link rel="stylesheet" href="style.css?v=202612300722">
 </head>
 <body class="page-home is-loading">
 
@@ -112,27 +112,7 @@
       <h2 class="display center split" data-i18n="loc_title"></h2>
       <p class="body center reveal" data-i18n="loc_body"></p>
     </header>
-    <figure class="wide media" data-cursor="view"><img data-src-key="loc_image" alt=""></figure>
-    <figure class="aerial reveal" aria-label="Site">
-      <div class="aerial-pic">
-      <img data-src-key="map_image" alt="">
-      <div class="aerial-shade"></div>
-      <svg class="aerial-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <circle class="pin-ring" cx="720" cy="367" r="8"/><circle class="pin" cx="720" cy="367" r="4"/>
-        <line class="rule" x1="728" y1="367" x2="817" y2="367"/>
-      </svg>
-      <span class="ae-tag ae-site" style="--x:835;--y:367">MAISON YOTEI</span>
-      <span class="ae-tag ae-dir" style="--x:438;--y:88">↖&nbsp;&nbsp;<b data-i18n="place_hirafu_short"></b></span>
-      <span class="ae-tag ae-dir" style="--x:969;--y:542"><b data-i18n="place_yotei"></b>&nbsp;&nbsp;→</span>
-      </div>
-      <figcaption class="aerial-text">
-        <p class="eyebrow light">ACCESS&nbsp;&nbsp;/&nbsp;&nbsp;KABAYAMA</p>
-        <div class="aerial-copy">
-          <h3 class="aerial-title split" data-i18n="aerial_title"></h3>
-          <p class="aerial-body" data-i18n="aerial_body"></p>
-        </div>
-      </figcaption>
-    </figure>
+    <figure class="wide media" data-fixed data-cursor="view"><img data-src-key="loc_image" alt=""></figure>
   </section>
 
   <section class="bbmap bbmap--terrain" id="drive" aria-label="Map">
@@ -233,6 +213,7 @@
     <div class="res-table-wrap reveal">
       <h3 class="res-table-title" data-i18n="table_title"></h3>
       <table class="res-table" data-res-table></table>
+      <p class="res-table-note" data-i18n="view_note"></p>
       <p class="res-note" data-i18n="res_note"></p>
     </div>
     <div class="sales-foot reveal">
@@ -305,7 +286,7 @@
 
 <footer class="site-footer" data-footer></footer>
 
-<script src="script.js?v=202612300649"></script>
+<script src="script.js?v=202612300722"></script>
 <script class="loader-failsafe">setTimeout(function(){var b=document.body;if(b.classList.contains('is-loading')||!b.classList.contains('is-ready')){b.classList.remove('is-loading','loader-play');b.classList.add('is-ready');var w=document.querySelector('.wipe');if(w)w.classList.remove('is-on');}},6000);</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

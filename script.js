@@ -285,8 +285,8 @@ function renderResidences() {
     show(STAGE_ID, true);
   }
   const tbl = document.querySelector('[data-res-table]');
-  if (tbl) tbl.innerHTML = `<thead><tr><th>${esc(t('floor'))}</th><th>${esc(t('nav_residences'))}</th><th>${esc(t('capacity'))}</th><th>${esc(t('layout'))}</th><th>${esc(t('area'))}</th><th>${esc(t('price'))}</th></tr></thead><tbody>${
-    RES.map(r => `<tr><td>${r.floor}F</td><td><a href="${resUrl(r.id)}">${esc(rt(r, 'name'))}</a></td><td>${esc(r.capacity)} ${esc(t('guests_unit'))}</td><td>${r.layout}</td><td>${r.area} m²</td><td>${esc(t('price_on_request'))}</td></tr>`).join('')}</tbody>`;
+  if (tbl) tbl.innerHTML = `<thead><tr><th>${esc(t('floor'))}</th><th>${esc(t('nav_residences'))}</th><th>${esc(t('capacity'))}</th><th>${esc(t('layout'))}</th><th>${esc(t('area'))}</th><th>${esc(t('view'))}</th></tr></thead><tbody>${
+    RES.map(r => `<tr><td>${r.floor}F</td><td><a href="${resUrl(r.id)}">${esc(rt(r, 'name'))}</a></td><td>${esc(r.capacity)} ${esc(t('guests_unit'))}</td><td>${r.layout}</td><td>${r.area} m²</td><td>${esc(r.view || '—')}</td></tr>`).join('')}</tbody>`;
 }
 
 /* ---------- booking widget (bottom-right, every page) ---------- */
@@ -368,6 +368,7 @@ function renderResidencePage() {
   set('floor', `${r.floor}F`);
   set('layout', r.layout);
   set('capacity', `${r.capacity} ${t('guests_unit')}`);
+  set('view', r.view || '—');
   const rp = page.querySelector('[data-r="plan"]'); if (rp) rp.src = `assets/plans/${r.plan}-dark.png`;
   set('plan-floor', r.floor === 2 || r.floor === 3 ? '2F / 3F' : `${r.floor}F`);
   set('type', r.type);
