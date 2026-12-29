@@ -1070,3 +1070,9 @@ html { scroll-behavior: auto; }
 #location .wide { width: 100vw; max-width: none; margin: clamp(60px, 7vw, 100px) 0 0 calc(50% - 50vw); aspect-ratio: 21 / 9; }
 #location .wide img { object-fit: cover; height: 100%; }
 @media (max-width: 900px) { #location .wide { aspect-ratio: 4 / 3; } }
+/* v9b · big screens: section always full width; map frame covers (16:9, cropped) instead of shrinking */
+.side-label { display: none !important; }
+@media (min-width: 901px) {
+  .bbmap { width: 100%; aspect-ratio: auto; height: min(56.25vw, 100svh); min-height: 560px; max-height: none; container-type: size; }
+  .bm-frame { inset: auto; left: 0; top: 50%; width: max(100cqw, 177.78cqh); aspect-ratio: 16 / 9; height: auto; transform: translateY(-50%); }
+}

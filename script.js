@@ -285,7 +285,7 @@ function renderResidences() {
     show(STAGE_ID, true);
   }
   const tbl = document.querySelector('[data-res-table]');
-  if (tbl) tbl.innerHTML = `<thead><tr><th>${esc(t('floor'))}</th><th>${esc(t('nav_residences'))}</th><th>${esc(t('capacity'))}</th><th>${esc(t('layout'))}</th><th>${esc(t('area'))}</th><th>${esc(t('view'))}</th></tr></thead><tbody>${
+  if (tbl) tbl.innerHTML = `<thead><tr><th>${esc(t('floor'))}</th><th>${esc(t('nav_residences'))}</th><th>${esc(t('capacity'))}</th><th>${esc(t('layout'))}</th><th>${esc(t('area'))}</th><th>${esc(t('yotei_view'))}</th></tr></thead><tbody>${
     RES.map(r => `<tr><td>${r.floor}F</td><td><a href="${resUrl(r.id)}">${esc(rt(r, 'name'))}</a></td><td>${esc(r.capacity)} ${esc(t('guests_unit'))}</td><td>${r.layout}</td><td>${r.area} m²</td><td>${esc(r.view || '—')}</td></tr>`).join('')}</tbody>`;
 }
 

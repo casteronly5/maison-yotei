@@ -105,7 +105,7 @@
       "gallery_note": "Renderings of the 9.29 interior scheme; layouts differ from the residences now offered and are not a basis for handover.",
       "enquire_this": "Enquire about this residence",
       "other_residences": "Other residences",
-      "view": "Mount Yotei view",
+      "view": "View",
       "footer_explore": "Explore",
       "footer_info": "Contact",
       "footer_legal": "Legal",
@@ -259,7 +259,8 @@
       "city_chitose": "New Chitose Airport",
       "city_hakodate": "Hakodate",
       "hk_note": "Times are to the Niseko area and may be longer in winter snow.",
-      "view_note": "— Mount Yotei views for each residence are being verified."
+      "view_note": "— Mount Yotei views for each residence are being verified.",
+      "yotei_view": "Mount Yotei view"
     },
     "ja": {
       "lang_label": "日本語",
@@ -319,7 +320,7 @@
       "gallery_note": "9.29室内計画のCGパースです。販売中の間取りとは異なり、引き渡しの根拠にはなりません。",
       "enquire_this": "この邸について問い合わせる",
       "other_residences": "ほかのレジデンス",
-      "view": "羊蹄山ビュー",
+      "view": "View",
       "footer_explore": "サイト",
       "footer_info": "お問い合わせ",
       "footer_legal": "規約・ポリシー",
@@ -473,7 +474,8 @@
       "city_chitose": "新千歳空港",
       "city_hakodate": "函館",
       "hk_note": "所要時間はニセコ地区までの目安です。冬季は積雪により延びることがあります。",
-      "view_note": "— 各邸の羊蹄山ビューは確認中です。"
+      "view_note": "— 各邸の羊蹄山ビューは確認中です。",
+      "yotei_view": "羊蹄山ビュー"
     },
     "zh-Hans": {
       "lang_label": "简体",
@@ -533,7 +535,7 @@
       "gallery_note": "图为 9.29 室内方案效果图，分隔与现售户型有差异，不能作为交付依据。",
       "enquire_this": "洽询此私邸",
       "other_residences": "其他私邸",
-      "view": "羊蹄山景观",
+      "view": "View",
       "footer_explore": "探索",
       "footer_info": "联系",
       "footer_legal": "法律信息",
@@ -687,7 +689,8 @@
       "city_chitose": "新千岁机场",
       "city_hakodate": "函馆",
       "hk_note": "车程以二世谷地区为终点，冬季或因积雪延长。",
-      "view_note": "— 各户羊蹄山景观尚待核实"
+      "view_note": "— 各户羊蹄山景观尚待核实",
+      "yotei_view": "羊蹄山景观"
     },
     "zh-Hant": {
       "lang_label": "繁體",
@@ -747,7 +750,7 @@
       "gallery_note": "圖為 9.29 室內方案效果圖，分隔與現售戶型有差異，不能作為交付依據。",
       "enquire_this": "洽詢此私邸",
       "other_residences": "其他私邸",
-      "view": "羊蹄山景觀",
+      "view": "View",
       "footer_explore": "探索",
       "footer_info": "聯繫",
       "footer_legal": "法律資訊",
@@ -901,7 +904,8 @@
       "city_chitose": "新千歲機場",
       "city_hakodate": "函館",
       "hk_note": "車程以二世谷地區為終點，冬季或因積雪延長。",
-      "view_note": "— 各戶羊蹄山景觀尚待核實"
+      "view_note": "— 各戶羊蹄山景觀尚待核實",
+      "yotei_view": "羊蹄山景觀"
     }
   }
 }
