@@ -1110,3 +1110,6 @@ html { scroll-behavior: auto; }
   .pg-all { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
 }
 @media (max-width: 900px) { .res-grid { grid-template-columns: 1fr; gap: 28px; } .rg-meta { grid-template-columns: 1fr auto; } .rg-meta span { text-align: right; } .rg-meta b { font-size: 22px; } .rg-plan { width: 26%; } }
+/* v10c · menu: numbers 01–08 in a fixed column, centred on the label */
+.nav-list li a { align-items: center; }
+.nav-list li a i { flex: 0 0 2.6em; width: 2.6em; font-variant-numeric: lining-nums tabular-nums !important; text-align: left; }
