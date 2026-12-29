@@ -371,14 +371,15 @@ function renderResidencePage() {
   set('type', r.type);
   page.querySelector('[data-r="features"]').innerHTML = rt(r, 'features').map(f => `<li>${esc(f)}</li>`).join('');
   const g = page.querySelector('[data-r="gallery"]');
-  g.innerHTML = r.images.map((src, i) => `<button type="button" class="g-item media" data-i="${i}" data-cursor="view"><img src="${esc(src)}" alt="${esc(rt(r, 'name'))} ${i + 1}" decoding="async"></button>`).join('');
-  g.querySelectorAll('.g-item').forEach(b => { b.addEventListener('click', () => openLightbox(r.images, +b.dataset.i)); observe(b); });
+  const gImgs = r.images.slice(0, 6);
+  g.innerHTML = gImgs.map((src, i) => `<button type="button" class="g-item media" data-fixed data-i="${i}" data-cursor="view"><img src="${esc(src)}" alt="${esc(rt(r, 'name'))} ${i + 1}" decoding="async"></button>`).join('');
+  g.querySelectorAll('.g-item').forEach(b => { b.addEventListener('click', () => openLightbox(gImgs, +b.dataset.i)); observe(b); });
   page.querySelector('[data-r="enquire-link"]').setAttribute('href', 'index.html#enquire');
   store.set('my-res', r.id);
   page.querySelector('[data-purpose-set]')?.addEventListener('click', () => store.set('my-purpose', 'buy'));
   page.querySelector('[data-r="others"]').innerHTML = RES.filter(x => x.id !== r.id).map(x => `
     <a class="other" href="${resUrl(x.id)}" data-cursor="discover">
-      <figure class="media"><img src="${esc(x.cover)}" alt="" decoding="async"></figure>
+      <figure class="media" data-fixed><img src="${esc(x.stage || x.cover)}" alt="" decoding="async" loading="lazy"></figure>
       <span class="eyebrow">${x.floor}F · ${x.area} m² · ${x.layout}</span>
       <span class="other-name">${esc(rt(x, 'name'))}</span>
     </a>`).join('');
@@ -469,15 +470,12 @@ function initLightbox() {
 const scrollFns = [];
 const onScroll = fn => scrollFns.push(fn);
 function initScroll() {
-  if (!REDUCED && window.Lenis) {
-    lenis = new window.Lenis({ duration: 1.25, easing: x => 1 - Math.pow(1 - x, 4), smoothWheel: true });
-    const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
-    lenis.on('scroll', () => scrollFns.forEach(f => f()));
-  }
-  addEventListener('scroll', () => { if (!lenis) scrollFns.forEach(f => f()); }, { passive: true });
+  // Native scrolling (no smooth-scroll library): lighter and steadier on every device.
+  // Scroll work is batched into one animation frame.
+  let queued = false;
+  const flush = () => { queued = false; scrollFns.forEach(f => f()); };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(flush); } }, { passive: true });
   addEventListener('resize', () => scrollFns.forEach(f => f()));
-  // anchors through Lenis
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
@@ -485,7 +483,7 @@ function initScroll() {
     if (!target) return;
     e.preventDefault();
     closeMenu();
-    if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.6 }); else target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+    target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
   });
 }
 
@@ -509,12 +507,13 @@ function initParallax() {
 /* ---------- header: solid after hero, hides on scroll down ---------- */
 function initHeader() {
   const header = document.querySelector('.site-header');
-  let last = 0;
+  let last = 0, heroH = 0;
+  const measure = () => { heroH = (document.querySelector('.hero, .r-hero, .acc-hero')?.offsetHeight || 0) - 80; };
+  measure(); addEventListener('resize', measure);
   const run = () => {
-    const y = lenis ? lenis.scroll : scrollY;
-    const heroH = (document.querySelector('.hero, .r-hero')?.offsetHeight || 0) - 80;
+    const y = scrollY;
     header.classList.toggle('is-solid', y > Math.max(40, heroH * 0.6));
-    const down = lenis ? lenis.direction === 1 : y > last;
+    const down = y > last;
     if (Math.abs(y - last) > 0.5) header.classList.toggle('is-hidden', y > 400 && down && !document.body.classList.contains('menu-open'));
     last = y;
   };
@@ -556,11 +555,14 @@ function initCursor() {
   const c = document.querySelector('.cursor');
   if (!c || !FINE || REDUCED) { c?.remove(); return; }
   document.body.classList.add('has-cursor');
-  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; c.classList.add('on'); });
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, running = false;
+  const loop = () => {
+    cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;
+    c.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+    if (Math.abs(x - cx) + Math.abs(y - cy) > 0.3) requestAnimationFrame(loop); else running = false;
+  };
+  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; c.classList.add('on'); if (!running) { running = true; requestAnimationFrame(loop); } }, { passive: true });
   document.addEventListener('pointerleave', () => c.classList.remove('on'));
-  const loop = () => { cx += (x - cx) * 0.18; cy += (y - cy) * 0.18; c.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); };
-  loop();
   document.addEventListener('pointerover', e => {
     const tgt = e.target.closest('[data-cursor], a, button, input, select, textarea');
     c.classList.toggle('is-link', !!tgt && !tgt.dataset?.cursor);
