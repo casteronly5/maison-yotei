@@ -128,7 +128,7 @@
       "place_rusutsu": "Rusutsu",
       "place_yotei": "Mount Yotei",
       "address": "63-9 Kabayama, Kutchan, Abuta-gun, Hokkaido",
-      "building_hint": "Hover to preview, click to open a residence",
+      "building_hint": "Click a residence to see its floor plan, gallery and details",
       "lobby": "Concierge lobby · Ski room",
       "floor": "Floor",
       "area": "Area",
@@ -260,7 +260,9 @@
       "city_hakodate": "Hakodate",
       "hk_note": "Times are to the Niseko area and may be longer in winter snow.",
       "view_note": "— Mount Yotei views for each residence are being verified.",
-      "yotei_view": "Mount Yotei view"
+      "yotei_view": "Mount Yotei view",
+      "prev_res": "Previous",
+      "next_res": "Next"
     },
     "ja": {
       "lang_label": "日本語",
@@ -343,7 +345,7 @@
       "place_rusutsu": "ルスツ",
       "place_yotei": "羊蹄山",
       "address": "北海道虻田郡倶知安町字樺山63番地9",
-      "building_hint": "カーソルで大きな画像を切り替え、クリックで各邸の詳細へ",
+      "building_hint": "各邸をクリックすると、間取り・ギャラリー・詳細をご覧いただけます",
       "lobby": "コンシェルジュロビー・スキールーム",
       "floor": "階",
       "area": "面積",
@@ -475,7 +477,9 @@
       "city_hakodate": "函館",
       "hk_note": "所要時間はニセコ地区までの目安です。冬季は積雪により延びることがあります。",
       "view_note": "— 各邸の羊蹄山ビューは確認中です。",
-      "yotei_view": "羊蹄山ビュー"
+      "yotei_view": "羊蹄山ビュー",
+      "prev_res": "前の邸",
+      "next_res": "次の邸"
     },
     "zh-Hans": {
       "lang_label": "简体",
@@ -558,7 +562,7 @@
       "place_rusutsu": "留寿都",
       "place_yotei": "羊蹄山",
       "address": "北海道虻田郡倶知安町字樺山63番地9",
-      "building_hint": "移到图片上切换大图，点击进入该私邸",
+      "building_hint": "点击任一私邸，查看户型图、图集与详细信息",
       "lobby": "礼宾前厅 · 雪具室",
       "floor": "楼层",
       "area": "面积",
@@ -690,7 +694,9 @@
       "city_hakodate": "函馆",
       "hk_note": "车程以二世谷地区为终点，冬季或因积雪延长。",
       "view_note": "— 各户羊蹄山景观尚待核实",
-      "yotei_view": "羊蹄山景观"
+      "yotei_view": "羊蹄山景观",
+      "prev_res": "上一席",
+      "next_res": "下一席"
     },
     "zh-Hant": {
       "lang_label": "繁體",
@@ -773,7 +779,7 @@
       "place_rusutsu": "留壽都",
       "place_yotei": "羊蹄山",
       "address": "北海道虻田郡倶知安町字樺山63番地9",
-      "building_hint": "移到圖片上切換大圖，點擊進入該私邸",
+      "building_hint": "點擊任一私邸，查看戶型圖、圖集與詳細資訊",
       "lobby": "禮賓前廳 · 雪具室",
       "floor": "樓層",
       "area": "面積",
@@ -905,7 +911,9 @@
       "city_hakodate": "函館",
       "hk_note": "車程以二世谷地區為終點，冬季或因積雪延長。",
       "view_note": "— 各戶羊蹄山景觀尚待核實",
-      "yotei_view": "羊蹄山景觀"
+      "yotei_view": "羊蹄山景觀",
+      "prev_res": "上一席",
+      "next_res": "下一席"
     }
   }
 }

@@ -248,41 +248,15 @@ let STAGE_ID = '1a';
 const planSrc = (r, tone) => `assets/plans/${r.plan}-${tone}.png`;
 function renderResidences() {
   const grid = document.querySelector('[data-res-grid]');
-  const stage = document.querySelector('[data-stage]');
-  if (grid && stage) {
+  if (grid) {
     grid.innerHTML = RES.map((r, i) => `
       <a class="rg-card" href="${resUrl(r.id)}" data-unit="${esc(r.id)}" data-cursor="discover" style="--d:${i}">
-        <figure class="rg-img"><img src="${esc(r.stage || r.cover)}" alt="${esc(rt(r, 'name'))}" loading="lazy" decoding="async"></figure>
-        <span class="rg-meta"><i>${r.floor}F · TYPE ${esc(r.type)}</i><b>${esc(rt(r, 'name'))}</b><span>${esc(spec(r))}</span></span>
+        <figure class="rg-img">
+          <img src="${esc(r.stage || r.cover)}" alt="${esc(rt(r, 'name'))}" loading="lazy" decoding="async">
+          <span class="rg-plan" aria-hidden="true"><img src="${planSrc(r, 'light')}" alt="" loading="lazy"><small>${r.floor === 2 || r.floor === 3 ? '2F / 3F' : r.floor + 'F'}</small></span>
+        </figure>
+        <span class="rg-meta"><i>${r.floor}F · TYPE ${esc(r.type)}</i><b>${esc(rt(r, 'name'))}</b><span>${esc(spec(r))}</span><em>${esc(t('discover'))}</em></span>
       </a>`).join('');
-    stage.innerHTML = `<div class="stage-imgs"><img alt=""><img alt=""></div><div class="stage-shade"></div><div class="stage-cap"></div>
-      <aside class="stage-plan"><p class="sp-label"></p><img alt=""><p class="sp-note">${esc(t('plan_note'))}</p></aside>`;
-    const imgs = stage.querySelectorAll('.stage-imgs img'); let front = 0;
-    const show = (id, first) => {
-      const r = RES.find(x => x.id === id) || RES[0];
-      STAGE_ID = r.id;
-      grid.querySelectorAll('.rg-card').forEach(c => c.classList.toggle('is-on', c.dataset.unit === r.id));
-      const src = r.stage || r.cover;
-      const next = first ? imgs[0] : imgs[1 - front];
-      if (!first && imgs[front].getAttribute('src') === src) return;
-      next.src = src;
-      const swap = () => { imgs.forEach(i => i.classList.toggle('on', i === next)); front = [...imgs].indexOf(next); };
-      next.complete ? swap() : next.addEventListener('load', swap, { once: true });
-      stage.querySelector('.stage-cap').innerHTML = `
-        <p class="eyebrow light">${r.floor}F · TYPE ${esc(r.type)}</p>
-        <h3 class="stage-name">${esc(rt(r, 'name'))}</h3>
-        <p class="stage-spec">${esc(spec(r))}</p>
-        <p class="stage-sum">${esc(rt(r, 'summary'))}</p>
-        <a class="link-arrow" href="${resUrl(r.id)}">${esc(t('discover'))}</a>`;
-      const pl = stage.querySelector('.stage-plan');
-      pl.querySelector('img').src = planSrc(r, 'light');
-      pl.querySelector('.sp-label').textContent = `${t('plan_label')} · ${r.floor === 2 || r.floor === 3 ? '2F / 3F' : r.floor + 'F'}`;
-    };
-    grid.querySelectorAll('.rg-card').forEach(c => {
-      c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(c.dataset.unit); });
-      c.addEventListener('focus', () => show(c.dataset.unit));
-    });
-    show(STAGE_ID, true);
   }
   const tbl = document.querySelector('[data-res-table]');
   if (tbl) tbl.innerHTML = `<thead><tr><th>${esc(t('floor'))}</th><th>${esc(t('nav_residences'))}</th><th>${esc(t('capacity'))}</th><th>${esc(t('layout'))}</th><th>${esc(t('area'))}</th><th>${esc(t('yotei_view'))}</th></tr></thead><tbody>${
@@ -369,6 +343,13 @@ function renderResidencePage() {
   set('layout', r.layout);
   set('capacity', `${r.capacity} ${t('guests_unit')}`);
   set('view', r.view || '—');
+  const pg = page.querySelector('[data-r="pager"]');
+  if (pg) {
+    const k = RES.findIndex(x => x.id === r.id), prev = RES[(k - 1 + RES.length) % RES.length], next = RES[(k + 1) % RES.length];
+    pg.innerHTML = `<a class="pg-prev" href="${resUrl(prev.id)}"><small>← ${esc(t('prev_res'))}</small><b>${esc(rt(prev, 'name'))}</b></a>
+      <a class="pg-all" href="index.html#residences">${esc(t('back'))}</a>
+      <a class="pg-next" href="${resUrl(next.id)}"><small>${esc(t('next_res'))} →</small><b>${esc(rt(next, 'name'))}</b></a>`;
+  }
   const rp = page.querySelector('[data-r="plan"]'); if (rp) rp.src = `assets/plans/${r.plan}-dark.png`;
   set('plan-floor', r.floor === 2 || r.floor === 3 ? '2F / 3F' : `${r.floor}F`);
   set('type', r.type);
