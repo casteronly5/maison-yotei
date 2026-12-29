@@ -25,6 +25,7 @@ content:
       - { name: capacity, label: Planned capacity（规划定员）, type: string }
       - { name: cover, label: Cover image（封面图）, type: image }
       - { name: hero, label: Page hero image（详情页首图）, type: image }
+      - { name: plan, label: Floor plan（户型图：plan-1f / plan-2f3f / plan-4f）, type: string }
       - { name: stage, label: Home stage image（首页切换大图）, type: image }
       - { name: images, label: Gallery（图集）, type: image, list: true }
       - name: i18n
@@ -73,16 +74,14 @@ content:
               - { name: image, label: Image, type: image }
               - { name: key, label: Text key, type: string, description: "spring / summer / autumn / winter" }
           - { name: nav_image, label: nav_image, type: image }
-          - { name: sales_email, label: Sales email（销售邮箱）, type: string }
-          - { name: ph_image, label: ph_image, type: image }
-          - { name: ph_image_2, label: ph_image_2, type: image }
-          - { name: ph_image_3, label: ph_image_3, type: image }
+          - { name: sales_email, label: sales_email, type: string }
           - { name: hosp_image, label: hosp_image, type: image }
-          - { name: own_image, label: own_image, type: image }
           - { name: statement_image, label: statement_image, type: image }
           - { name: loc_image, label: loc_image, type: image }
           - { name: map_image, label: map_image, type: image }
           - { name: arch_image, label: arch_image, type: image }
+          - { name: maps_url, label: maps_url, type: string }
+          - { name: access_image, label: access_image, type: image }
       - name: i18n
         label: Texts（文案）
         type: object
@@ -121,7 +120,7 @@ content:
               - { name: winter_body, label: winter_body, type: text }
               - { name: res_eyebrow, label: res_eyebrow, type: string }
               - { name: res_title, label: res_title, type: string }
-              - { name: res_body, label: res_body, type: string }
+              - { name: res_body, label: res_body, type: text }
               - { name: discover, label: discover, type: string }
               - { name: table_title, label: table_title, type: string }
               - { name: hosp_eyebrow, label: hosp_eyebrow, type: string }
@@ -183,13 +182,8 @@ content:
               - { name: price, label: price, type: string }
               - { name: price_on_request, label: price_on_request, type: string }
               - { name: res_note, label: res_note, type: text }
-              - { name: ph_eyebrow, label: ph_eyebrow, type: string }
-              - { name: ph_title, label: ph_title, type: string }
-              - { name: ph_body, label: ph_body, type: text }
-              - { name: ph_link, label: ph_link, type: string }
               - { name: own_eyebrow, label: own_eyebrow, type: string }
               - { name: own_title, label: own_title, type: string }
-              - { name: own_body, label: own_body, type: text }
               - { name: sales_eyebrow, label: sales_eyebrow, type: string }
               - { name: sales_title, label: sales_title, type: string }
               - { name: sales_step_1, label: sales_step_1, type: string }
@@ -248,6 +242,47 @@ content:
               - { name: nav_location, label: nav_location, type: string }
               - { name: nav_scarcity, label: nav_scarcity, type: string }
               - { name: nav_architecture, label: nav_architecture, type: string }
+              - { name: nav_access, label: nav_access, type: string }
+              - { name: plan_label, label: plan_label, type: string }
+              - { name: plan_note, label: plan_note, type: string }
+              - { name: plan_title, label: plan_title, type: string }
+              - { name: own_r1_title, label: own_r1_title, type: string }
+              - { name: own_r1_body, label: own_r1_body, type: string }
+              - { name: own_r2_title, label: own_r2_title, type: string }
+              - { name: own_r2_body, label: own_r2_body, type: text }
+              - { name: own_r3_title, label: own_r3_title, type: string }
+              - { name: own_r3_body, label: own_r3_body, type: string }
+              - { name: own_fee, label: own_fee, type: string }
+              - { name: own_note, label: own_note, type: string }
+              - { name: bk_book, label: bk_book, type: string }
+              - { name: bk_title, label: bk_title, type: string }
+              - { name: bk_checkin, label: bk_checkin, type: string }
+              - { name: bk_checkout, label: bk_checkout, type: string }
+              - { name: bk_guests, label: bk_guests, type: string }
+              - { name: bk_residence, label: bk_residence, type: string }
+              - { name: bk_search, label: bk_search, type: string }
+              - { name: bk_soon, label: bk_soon, type: string }
+              - { name: bk_notify, label: bk_notify, type: string }
+              - { name: acc_eyebrow, label: acc_eyebrow, type: string }
+              - { name: acc_title, label: acc_title, type: string }
+              - { name: acc_body, label: acc_body, type: text }
+              - { name: acc_air_title, label: acc_air_title, type: string }
+              - { name: acc_air_body, label: acc_air_body, type: string }
+              - { name: acc_car_title, label: acc_car_title, type: string }
+              - { name: acc_car_body, label: acc_car_body, type: text }
+              - { name: acc_train_title, label: acc_train_title, type: string }
+              - { name: acc_train_body, label: acc_train_body, type: text }
+              - { name: acc_bus_title, label: acc_bus_title, type: string }
+              - { name: acc_bus_body, label: acc_bus_body, type: text }
+              - { name: acc_local_title, label: acc_local_title, type: string }
+              - { name: acc_winter_title, label: acc_winter_title, type: string }
+              - { name: acc_winter_body, label: acc_winter_body, type: text }
+              - { name: acc_maps, label: acc_maps, type: string }
+              - { name: acc_note, label: acc_note, type: string }
+              - { name: acc_link, label: acc_link, type: string }
+              - { name: contact_title, label: contact_title, type: string }
+              - { name: contact_email_label, label: contact_email_label, type: string }
+              - { name: contact_address_label, label: contact_address_label, type: string }
           - { <<: *sitetext, name: ja, label: 日本語 }
           - { <<: *sitetext, name: zh-Hans, label: 简体中文 }
           - { <<: *sitetext, name: zh-Hant, label: 繁體中文 }

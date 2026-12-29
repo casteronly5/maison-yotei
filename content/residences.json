@@ -7,7 +7,7 @@
     "layout": "3LDK",
     "bedrooms": 3,
     "area": 120,
-    "capacity": "6",
+    "capacity": "6–10",
     "cover": "assets/img/garden-01.jpg",
     "hero": "assets/img/garden-01.jpg",
     "images": [
@@ -61,7 +61,8 @@
         ]
       }
     },
-    "stage": "assets/img/hearth-04.jpg"
+    "stage": "assets/img/hearth-04.jpg",
+    "plan": "plan-1f"
   },
   {
     "id": "1b",
@@ -71,7 +72,7 @@
     "layout": "4LDK",
     "bedrooms": 4,
     "area": 171,
-    "capacity": "8",
+    "capacity": "8–12",
     "cover": "assets/img/garden-04.jpg",
     "hero": "assets/img/garden-04.jpg",
     "images": [
@@ -86,7 +87,7 @@
     "i18n": {
       "zh-Hans": {
         "name": "Maison 1B",
-        "summary": "全栋唯一四卧户型，标准入住八人。",
+        "summary": "全栋唯一四卧户型，定员 8–12 人。",
         "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
         "features": [
           "独立客厅、餐厅与厨房",
@@ -96,7 +97,7 @@
       },
       "zh-Hant": {
         "name": "Maison 1B",
-        "summary": "全棟唯一四臥戶型，標準入住八人。",
+        "summary": "全棟唯一四臥戶型，定員 8–12 人。",
         "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
         "features": [
           "獨立客廳、餐廳與廚房",
@@ -106,7 +107,7 @@
       },
       "ja": {
         "name": "Maison 1B",
-        "summary": "館内で唯一の4ベッドルーム。標準定員は8名です。",
+        "summary": "館内で唯一の4ベッドルーム。定員8〜12名です。",
         "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
         "features": [
           "独立したリビング・ダイニング・キッチン",
@@ -116,7 +117,7 @@
       },
       "en": {
         "name": "Maison 1B",
-        "summary": "The building's only four-bedroom residence, for eight guests.",
+        "summary": "The building's only four-bedroom residence, for 8–12 guests.",
         "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
         "features": [
           "Own living room, dining room and kitchen",
@@ -125,7 +126,8 @@
         ]
       }
     },
-    "stage": "assets/img/hearth-05.jpg"
+    "stage": "assets/img/hearth-05.jpg",
+    "plan": "plan-1f"
   },
   {
     "id": "2a",
@@ -135,7 +137,7 @@
     "layout": "3LDK",
     "bedrooms": 3,
     "area": 120,
-    "capacity": "6",
+    "capacity": "6–10",
     "cover": "assets/img/atelier-02.jpg",
     "hero": "assets/img/atelier-02.jpg",
     "images": [
@@ -150,7 +152,7 @@
     "i18n": {
       "zh-Hans": {
         "name": "Maison 2A",
-        "summary": "120 ㎡ 三卧平层，规划入住六人。",
+        "summary": "120 ㎡ 三卧平层，定员 6–10 人。",
         "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
         "features": [
           "独立客厅、餐厅与厨房",
@@ -160,7 +162,7 @@
       },
       "zh-Hant": {
         "name": "Maison 2A",
-        "summary": "120 ㎡ 三臥平層，規劃入住六人。",
+        "summary": "120 ㎡ 三臥平層，定員 6–10 人。",
         "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
         "features": [
           "獨立客廳、餐廳與廚房",
@@ -170,7 +172,7 @@
       },
       "ja": {
         "name": "Maison 2A",
-        "summary": "120㎡、3ベッドルームのフラット。定員6名の計画です。",
+        "summary": "120㎡、3ベッドルームのフラット。定員6〜10名です。",
         "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
         "features": [
           "独立したリビング・ダイニング・キッチン",
@@ -180,7 +182,7 @@
       },
       "en": {
         "name": "Maison 2A",
-        "summary": "A 120 m² three-bedroom flat, planned for six guests.",
+        "summary": "A 120 m² three-bedroom flat for 6–10 guests.",
         "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
         "features": [
           "Own living room, dining room and kitchen",
@@ -189,7 +191,8 @@
         ]
       }
     },
-    "stage": "assets/img/atelier-05.jpg"
+    "stage": "assets/img/atelier-05.jpg",
+    "plan": "plan-2f3f"
   },
   {
     "id": "2c",
@@ -199,7 +202,7 @@
     "layout": "3LDK",
     "bedrooms": 3,
     "area": 136,
-    "capacity": "6",
+    "capacity": "6–10",
     "cover": "assets/img/hearth-02.jpg",
     "hero": "assets/img/hearth-02.jpg",
     "images": [
@@ -253,7 +256,8 @@
         ]
       }
     },
-    "stage": "assets/img/collection-living.jpg"
+    "stage": "assets/img/collection-living.jpg",
+    "plan": "plan-2f3f"
   },
   {
     "id": "2d",
@@ -263,7 +267,7 @@
     "layout": "3LDK",
     "bedrooms": 3,
     "area": 114,
-    "capacity": "6",
+    "capacity": "6–10",
     "cover": "assets/img/hearth-01.jpg",
     "hero": "assets/img/hearth-01.jpg",
     "images": [
@@ -278,7 +282,7 @@
     "i18n": {
       "zh-Hans": {
         "name": "Maison 2D",
-        "summary": "面积从 114 ㎡ 起，三间卧室，标准入住六人。",
+        "summary": "面积从 114 ㎡ 起，三间卧室，定员 6–10 人。",
         "description": "每一套都拥有独立的客厅、餐厅与厨房，起居与宴客自有余裕。入住期间，由同一支酒店团队提供礼宾与日常管理。",
         "features": [
           "独立客厅、餐厅与厨房",
@@ -288,7 +292,7 @@
       },
       "zh-Hant": {
         "name": "Maison 2D",
-        "summary": "面積從 114 ㎡ 起，三間臥室，標準入住六人。",
+        "summary": "面積從 114 ㎡ 起，三間臥室，定員 6–10 人。",
         "description": "每一套都擁有獨立的客廳、餐廳與廚房，起居與宴客自有餘裕。入住期間，由同一支酒店團隊提供禮賓與日常管理。",
         "features": [
           "獨立客廳、餐廳與廚房",
@@ -298,7 +302,7 @@
       },
       "ja": {
         "name": "Maison 2D",
-        "summary": "114㎡から。3つの寝室、標準定員6名。",
+        "summary": "114㎡から。3つの寝室、定員6〜10名。",
         "description": "すべての住戸に独立したリビング、ダイニング、キッチンを備え、くつろぐにも、もてなすにも余裕があります。滞在中はひとつのホテルチームがコンシェルジュと日々の管理を担います。",
         "features": [
           "独立したリビング・ダイニング・キッチン",
@@ -308,7 +312,7 @@
       },
       "en": {
         "name": "Maison 2D",
-        "summary": "From 114 m², with three bedrooms, for six guests.",
+        "summary": "From 114 m², with three bedrooms, for 6–10 guests.",
         "description": "Every residence has its own living room, dining room and kitchen, with room to relax and to entertain. Throughout your stay, one hotel team provides concierge service and day-to-day care.",
         "features": [
           "Own living room, dining room and kitchen",
@@ -317,7 +321,8 @@
         ]
       }
     },
-    "stage": "assets/img/hearth-01.jpg"
+    "stage": "assets/img/hearth-01.jpg",
+    "plan": "plan-2f3f"
   },
   {
     "id": "3a",
@@ -327,7 +332,7 @@
     "layout": "3LDK",
     "bedrooms": 3,
     "area": 120,
-    "capacity": "6",
+    "capacity": "6–10",
     "cover": "assets/img/hearth-06.jpg",
     "hero": "assets/img/hearth-06.jpg",
     "images": [
@@ -381,7 +386,8 @@
         ]
       }
     },
-    "stage": "assets/img/hearth-07.jpg"
+    "stage": "assets/img/hearth-07.jpg",
+    "plan": "plan-2f3f"
   },
   {
     "id": "3c",
@@ -391,7 +397,7 @@
     "layout": "3LDK",
     "bedrooms": 3,
     "area": 136,
-    "capacity": "6",
+    "capacity": "6–10",
     "cover": "assets/img/atelier-03.jpg",
     "hero": "assets/img/atelier-03.jpg",
     "images": [
@@ -445,7 +451,8 @@
         ]
       }
     },
-    "stage": "assets/img/atelier-03.jpg"
+    "stage": "assets/img/atelier-03.jpg",
+    "plan": "plan-2f3f"
   },
   {
     "id": "3d",
@@ -455,7 +462,7 @@
     "layout": "3LDK",
     "bedrooms": 3,
     "area": 114,
-    "capacity": "6",
+    "capacity": "6–10",
     "cover": "assets/img/atelier-04.jpg",
     "hero": "assets/img/atelier-04.jpg",
     "images": [
@@ -509,7 +516,8 @@
         ]
       }
     },
-    "stage": "assets/img/atelier-04.jpg"
+    "stage": "assets/img/atelier-04.jpg",
+    "plan": "plan-2f3f"
   },
   {
     "id": "penthouse",
@@ -519,7 +527,7 @@
     "layout": "6LDK",
     "bedrooms": 6,
     "area": 374,
-    "capacity": "12–13",
+    "capacity": "12–16",
     "cover": "assets/img/penthouse-living.jpg",
     "hero": "assets/img/penthouse-living.jpg",
     "images": [
@@ -577,6 +585,7 @@
         ]
       }
     },
-    "stage": "assets/img/penthouse-living.jpg"
+    "stage": "assets/img/penthouse-living.jpg",
+    "plan": "plan-4f"
   }
 ]

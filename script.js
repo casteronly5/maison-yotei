@@ -114,6 +114,7 @@ function applyTexts() {
   });
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   renderFooter();
+  renderBooking();
   renderLangSwitch();
   if (isHome()) {
     document.title = t('meta_title');
@@ -122,6 +123,9 @@ function applyTexts() {
     renderResidences();
     renderResidenceSelect();
     updateHeroCaption();
+  } else if (document.body.classList.contains('page-access')) {
+    document.title = `${t('acc_title')} | MAISON YOTEI`;
+    document.querySelectorAll('[data-maps]').forEach(a => { a.href = SITE.settings.maps_url; });
   } else if (isLegal()) {
     renderLegal();
   } else {
@@ -238,27 +242,27 @@ function initSeasonsPin() {
 
 /* ---------- residences ---------- */
 const spec = r => `${r.area} m² · ${r.layout} · ${r.capacity} ${t('guests_unit')}`;
-let STAGE_ID = 'penthouse';
+let STAGE_ID = '1a';
+const planSrc = (r, tone) => `assets/plans/${r.plan}-${tone}.png`;
 function renderResidences() {
-  const box = document.querySelector('[data-building]');
+  const grid = document.querySelector('[data-res-grid]');
   const stage = document.querySelector('[data-stage]');
-  if (box && stage) {
-    box.innerHTML = [4, 3, 2, 1].map(f => {
-      const units = RES.filter(r => r.floor === f);
-      const cells = units.map(r => `<button type="button" class="fl-cell${f === 4 ? ' is-span' : ''}" data-unit="${esc(r.id)}">
-          <b>${esc(r.id === 'penthouse' ? rt(r, 'name') : r.name.replace('Maison ', ''))}</b><span>${r.area} m² · ${r.layout}</span></button>`).join('')
-        + (f === 1 ? `<span class="fl-cell is-lobby">${esc(t('lobby'))}</span>` : '');
-      return `<div class="fl-row" role="listitem"><span class="fl-level">${f}F</span><div class="fl-cells">${cells}</div></div>`;
-    }).join('');
-    stage.innerHTML = `<div class="stage-imgs"><img alt=""><img alt=""></div><div class="stage-shade"></div><div class="stage-cap"></div>`;
+  if (grid && stage) {
+    grid.innerHTML = RES.map((r, i) => `
+      <a class="rg-card" href="${resUrl(r.id)}" data-unit="${esc(r.id)}" data-cursor="discover" style="--d:${i}">
+        <figure class="rg-img"><img src="${esc(r.stage || r.cover)}" alt="${esc(rt(r, 'name'))}" loading="lazy" decoding="async"></figure>
+        <span class="rg-meta"><i>${r.floor}F · TYPE ${esc(r.type)}</i><b>${esc(rt(r, 'name'))}</b><span>${esc(spec(r))}</span></span>
+      </a>`).join('');
+    stage.innerHTML = `<div class="stage-imgs"><img alt=""><img alt=""></div><div class="stage-shade"></div><div class="stage-cap"></div>
+      <aside class="stage-plan"><p class="sp-label"></p><img alt=""><p class="sp-note">${esc(t('plan_note'))}</p></aside>`;
     const imgs = stage.querySelectorAll('.stage-imgs img'); let front = 0;
     const show = (id, first) => {
-      const r = RES.find(x => x.id === id) || RES[RES.length - 1];
+      const r = RES.find(x => x.id === id) || RES[0];
       STAGE_ID = r.id;
-      box.querySelectorAll('.fl-cell[data-unit]').forEach(c => c.classList.toggle('is-on', c.dataset.unit === r.id));
+      grid.querySelectorAll('.rg-card').forEach(c => c.classList.toggle('is-on', c.dataset.unit === r.id));
       const src = r.stage || r.cover;
       const next = first ? imgs[0] : imgs[1 - front];
-      if (!first && next.getAttribute('src') === src && next.classList.contains('on')) return;
+      if (!first && imgs[front].getAttribute('src') === src) return;
       next.src = src;
       const swap = () => { imgs.forEach(i => i.classList.toggle('on', i === next)); front = [...imgs].indexOf(next); };
       next.complete ? swap() : next.addEventListener('load', swap, { once: true });
@@ -268,11 +272,13 @@ function renderResidences() {
         <p class="stage-spec">${esc(spec(r))}</p>
         <p class="stage-sum">${esc(rt(r, 'summary'))}</p>
         <a class="link-arrow" href="${resUrl(r.id)}">${esc(t('discover'))}</a>`;
+      const pl = stage.querySelector('.stage-plan');
+      pl.querySelector('img').src = planSrc(r, 'light');
+      pl.querySelector('.sp-label').textContent = `${t('plan_label')} · ${r.floor === 2 || r.floor === 3 ? '2F / 3F' : r.floor + 'F'}`;
     };
-    box.querySelectorAll('.fl-cell[data-unit]').forEach(c => {
+    grid.querySelectorAll('.rg-card').forEach(c => {
       c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(c.dataset.unit); });
       c.addEventListener('focus', () => show(c.dataset.unit));
-      c.addEventListener('click', () => show(c.dataset.unit));
     });
     show(STAGE_ID, true);
   }
@@ -280,6 +286,57 @@ function renderResidences() {
   if (tbl) tbl.innerHTML = `<thead><tr><th>${esc(t('floor'))}</th><th>${esc(t('nav_residences'))}</th><th>${esc(t('capacity'))}</th><th>${esc(t('layout'))}</th><th>${esc(t('area'))}</th><th>${esc(t('price'))}</th></tr></thead><tbody>${
     RES.map(r => `<tr><td>${r.floor}F</td><td><a href="${resUrl(r.id)}">${esc(rt(r, 'name'))}</a></td><td>${esc(r.capacity)} ${esc(t('guests_unit'))}</td><td>${r.layout}</td><td>${r.area} m²</td><td>${esc(t('price_on_request'))}</td></tr>`).join('')}</tbody>`;
 }
+
+/* ---------- booking widget (bottom-right, every page) ---------- */
+function renderBooking() {
+  let box = document.querySelector('[data-booking]');
+  if (!box) { box = document.createElement('div'); box.className = 'booking'; box.setAttribute('data-booking', ''); document.body.appendChild(box); }
+  const open = box.classList.contains('is-open');
+  const today = new Date().toISOString().slice(0, 10);
+  box.innerHTML = `
+    <button type="button" class="bk-toggle" aria-expanded="${open}"><span class="bk-dot"></span><span>${esc(t('bk_book'))}</span></button>
+    <form class="bk-panel" novalidate>
+      <div class="bk-head"><p>${esc(t('bk_title'))}</p><button type="button" class="bk-close" aria-label="${esc(t('close'))}">×</button></div>
+      <div class="bk-row">
+        <label><span>${esc(t('bk_checkin'))}</span><input type="date" name="arrival" min="${today}"></label>
+        <label><span>${esc(t('bk_checkout'))}</span><input type="date" name="departure" min="${today}"></label>
+      </div>
+      <div class="bk-row">
+        <label><span>${esc(t('bk_guests'))}</span><select name="guests">${Array.from({ length: 16 }, (_, i) => `<option${i === 1 ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label>
+        <label><span>${esc(t('bk_residence'))}</span><select name="residence"><option value="">${esc(t('f_any'))}</option>${RES.map(r => `<option value="${esc(r.id)}">${esc(rt(r, 'name'))}</option>`).join('')}</select></label>
+      </div>
+      <button type="submit" class="bk-search">${esc(t('bk_search'))}</button>
+      <p class="bk-soon" hidden>${esc(t('bk_soon'))}</p>
+      <a class="bk-notify" href="${isHome() ? '' : 'index.html'}#enquire" hidden>${esc(t('bk_notify'))} →</a>
+    </form>`;
+  const form = box.querySelector('form');
+  const setOpen = v => { box.classList.toggle('is-open', v); box.querySelector('.bk-toggle').setAttribute('aria-expanded', v); };
+  box.querySelector('.bk-toggle').onclick = () => setOpen(!box.classList.contains('is-open'));
+  box.querySelector('.bk-close').onclick = () => setOpen(false);
+  const ci = form.arrival, co = form.departure;
+  ci.addEventListener('change', () => { co.min = ci.value || today; if (co.value && co.value <= ci.value) co.value = ''; });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    form.querySelector('.bk-soon').hidden = false;
+    form.querySelector('.bk-notify').hidden = false;
+    store.set('my-purpose', 'stay');
+    store.set('my-stay', JSON.stringify({ arrival: ci.value, departure: co.value, guests: form.guests.value, residence: form.residence.value }));
+  });
+  form.querySelector('.bk-notify').addEventListener('click', () => {
+    setOpen(false);
+    const ef = document.querySelector('[data-enquire]');
+    if (ef) prefillStay(ef);
+  });
+}
+function prefillStay(ef) {
+  let st = {}; try { st = JSON.parse(store.get('my-stay') || '{}'); } catch (e) {}
+  const stay = ef.querySelector('input[name="purpose"][value="stay"]'); if (stay) { stay.checked = true; stay.dispatchEvent(new Event('change')); }
+  if (st.arrival) ef.querySelector('#f-arrival').value = st.arrival;
+  if (st.departure) ef.querySelector('#f-departure').value = st.departure;
+  if (st.guests) ef.querySelector('#f-guests').value = st.guests;
+  if (st.residence) ef.querySelector('#f-residence').value = st.residence;
+}
+
 function renderResidenceSelect() {
   const sel = document.querySelector('[data-res-select]');
   if (!sel) return;
@@ -309,6 +366,8 @@ function renderResidencePage() {
   set('floor', `${r.floor}F`);
   set('layout', r.layout);
   set('capacity', `${r.capacity} ${t('guests_unit')}`);
+  const rp = page.querySelector('[data-r="plan"]'); if (rp) rp.src = `assets/plans/${r.plan}-dark.png`;
+  set('plan-floor', r.floor === 2 || r.floor === 3 ? '2F / 3F' : `${r.floor}F`);
   set('type', r.type);
   page.querySelector('[data-r="features"]').innerHTML = rt(r, 'features').map(f => `<li>${esc(f)}</li>`).join('');
   const g = page.querySelector('[data-r="gallery"]');
@@ -331,17 +390,23 @@ function renderFooter() {
   const f = document.querySelector('[data-footer]');
   if (!f) return;
   const home = isHome() ? '' : 'index.html';
-  const explore = [['statement', 'nav_scarcity'], ['location', 'nav_location'], ['residences', 'nav_residences'], ['penthouse', 'nav_penthouse'], ['ownership', 'nav_ownership'], ['sales', 'nav_sales'], ['area', 'nav_area']];
+  const explore = [['location', 'nav_location'], ['architecture', 'nav_architecture'], ['residences', 'nav_residences'], ['hospitality', 'nav_hospitality'], ['sales', 'nav_sales'], ['seasons', 'nav_seasons']];
   const legal = [['property', 'property'], ['privacy', 'privacy'], ['terms', 'terms'], ['cookies', 'cookies'], ['company', 'company']];
   const st = SITE.settings;
   f.innerHTML = `
+    <div class="footer-contact">
+      <p class="eyebrow light">${esc(t('contact_title'))}</p>
+      <a class="fc-mail" href="mailto:${esc(st.email)}">${esc(st.email)}</a>
+      <p class="fc-addr">${esc(t('address'))}</p>
+      <a class="link-arrow" href="${home}#enquire">${esc(t('nav_enquire'))}</a>
+    </div>
     <div class="footer-top">
       <a class="footer-logo" href="${home || '#'}" aria-label="MAISON YOTEI">${document.querySelector('[data-lockup-cache]')?.innerHTML || ''}</a>
       <p class="footer-tag">${esc(t('hero_tagline'))}</p>
     </div>
     <div class="footer-cols">
       <nav aria-label="${esc(t('footer_explore'))}"><h4>${esc(t('footer_explore'))}</h4>
-        ${explore.map(([id, k]) => `<a href="${home}#${id}">${esc(t(k))}</a>`).join('')}</nav>
+        ${explore.map(([id, k]) => `<a href="${home}#${id}">${esc(t(k))}</a>`).join('')}<a href="access.html">${esc(t('nav_access'))}</a></nav>
       <div><h4>${esc(t('footer_info'))}</h4>
         <a href="${home}#enquire">${esc(t('nav_enquire'))}</a>
         <a href="mailto:${esc(st.email)}">${esc(st.email)}</a>
@@ -549,6 +614,7 @@ function initForm() {
   const pre = store.get('my-purpose');
   if (pre) { const i = form.querySelector(`input[name="purpose"][value="${pre}"]`); if (i) i.checked = true; }
   syncPurpose();
+  if (pre === 'stay') prefillStay(form);
   document.querySelectorAll('[data-purpose]').forEach(a => a.addEventListener('click', () => {
     const i = form.querySelector(`input[name="purpose"][value="${a.dataset.purpose}"]`); if (i) { i.checked = true; syncPurpose(); }
   }));

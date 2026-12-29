@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@400;500&family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+TC:wght@300;400&family=Noto+Sans+JP:wght@300;400&family=Noto+Sans+SC:wght@300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612201839">
+<link rel="stylesheet" href="style.css?v=202612300255">
 </head>
 <body class="page-home is-loading">
 
@@ -46,16 +46,13 @@
   <div class="nav-image"><img data-src-key="nav_image" alt=""></div>
   <div class="nav-list">
     <ol>
-      <li><a href="#statement"><i>00</i><span data-i18n="nav_scarcity"></span></a></li>
       <li><a href="#location"><i>01</i><span data-i18n="nav_location"></span></a></li>
-      <li><a href="#seasons"><i>02</i><span data-i18n="nav_seasons"></span></a></li>
-      <li><a href="#architecture"><i>03</i><span data-i18n="nav_architecture"></span></a></li>
-      <li><a href="#residences"><i>04</i><span data-i18n="nav_residences"></span></a></li>
-      <li><a href="#penthouse"><i>05</i><span data-i18n="nav_penthouse"></span></a></li>
-      <li><a href="#hospitality"><i>06</i><span data-i18n="nav_hospitality"></span></a></li>
-      <li><a href="#ownership"><i>07</i><span data-i18n="nav_ownership"></span></a></li>
-      <li><a href="#sales"><i>08</i><span data-i18n="nav_sales"></span></a></li>
-      <li><a href="#area"><i>—</i><span data-i18n="nav_area"></span></a></li>
+      <li><a href="#architecture"><i>02</i><span data-i18n="nav_architecture"></span></a></li>
+      <li><a href="#residences"><i>03</i><span data-i18n="nav_residences"></span></a></li>
+      <li><a href="#hospitality"><i>04</i><span data-i18n="nav_hospitality"></span></a></li>
+      <li><a href="#sales"><i>05</i><span data-i18n="nav_sales"></span></a></li>
+      <li><a href="#seasons"><i>06</i><span data-i18n="nav_seasons"></span></a></li>
+      <li><a href="access.html"><i>07</i><span data-i18n="nav_access"></span></a></li>
       <li><a href="#enquire"><i>—</i><span data-i18n="nav_enquire"></span></a></li>
     </ol>
     <div class="nav-lang lang" role="group" aria-label="Language"></div>
@@ -108,7 +105,7 @@
     </ul>
   </section>
 
-  <!-- I Location -->
+  <!-- 01 Location -->
   <section class="chapter tone-dark" id="location">
     <header class="chapter-head">
       <p class="eyebrow center reveal" data-i18n="loc_eyebrow"></p>
@@ -138,22 +135,10 @@
       </div>
       <figcaption data-i18n="access_note"></figcaption>
     </figure>
+    <p class="center loc-more"><a class="link-arrow" href="access.html" data-i18n="acc_link"></a></p>
   </section>
 
-  <!-- II Seasons -->
-  <section class="seasons tone-paper" id="seasons">
-    <div class="seasons-pin">
-      <div class="seasons-head">
-        <p class="eyebrow reveal" data-i18n="seasons_eyebrow"></p>
-        <h2 class="display split" data-i18n="seasons_title"></h2>
-        <p class="body reveal" data-i18n="seasons_body"></p>
-        <div class="seasons-meter" aria-hidden="true"><i></i></div>
-      </div>
-      <div class="seasons-track" data-seasons></div>
-    </div>
-  </section>
-
-  <!-- III Architecture -->
+  <!-- 02 Architecture -->
   <section class="split-sec tone-paper" id="architecture">
     <figure class="split-media media" data-cursor="view"><img data-src-key="arch_image" alt=""></figure>
     <div class="split-text">
@@ -163,7 +148,7 @@
     </div>
   </section>
 
-  <!-- IV The nine residences -->
+  <!-- 03 The nine residences (Penthouse included) -->
   <section class="chapter residences tone-dark" id="residences">
     <header class="chapter-head">
       <p class="eyebrow center reveal" data-i18n="res_eyebrow"></p>
@@ -171,32 +156,12 @@
       <p class="body center reveal" data-i18n="res_body"></p>
     </header>
     <div class="stage reveal" data-stage></div>
-    <div class="floors" data-building role="list"></div>
-    <p class="building-hint" data-i18n="building_hint"></p>
+    <div class="res-grid" data-res-grid></div>
+    <p class="building-hint center" data-i18n="building_hint"></p>
+    <p class="res-note center" data-i18n="res_note"></p>
   </section>
 
-  <!-- V Penthouse -->
-  <section class="penthouse tone-dark" id="penthouse">
-    <figure class="ph-main media" data-cursor="view"><img data-src-key="ph_image" alt=""></figure>
-    <header class="chapter-head">
-      <p class="eyebrow center reveal" data-i18n="ph_eyebrow"></p>
-      <h2 class="display center split" data-i18n="ph_title"></h2>
-      <p class="body center reveal" data-i18n="ph_body"></p>
-    </header>
-    <dl class="ph-facts reveal">
-      <div><dt data-i18n="area"></dt><dd>374 m²</dd></div>
-      <div><dt data-i18n="floor"></dt><dd>4F</dd></div>
-      <div><dt data-i18n="layout"></dt><dd>6LDK</dd></div>
-      <div><dt data-i18n="capacity"></dt><dd>12–13</dd></div>
-    </dl>
-    <div class="pair">
-      <figure class="media" data-cursor="view"><img data-src-key="ph_image_2" alt=""></figure>
-      <figure class="media" data-cursor="view"><img data-src-key="ph_image_3" alt=""></figure>
-    </div>
-    <p class="center"><a class="link-arrow reveal" href="residence.html#penthouse" data-i18n="ph_link"></a></p>
-  </section>
-
-  <!-- VI Hospitality -->
+  <!-- 04 Hospitality -->
   <section class="split-sec tone-stone" id="hospitality">
     <div class="split-text">
       <p class="eyebrow reveal" data-i18n="hosp_eyebrow"></p>
@@ -206,17 +171,22 @@
     <figure class="split-media media" data-cursor="view"><img data-src-key="hosp_image" alt=""></figure>
   </section>
 
-  <!-- VII Ownership -->
-  <section class="split-sec tone-dark" id="ownership">
-    <figure class="split-media media" data-cursor="view"><img data-src-key="own_image" alt=""></figure>
-    <div class="split-text">
-      <p class="eyebrow reveal" data-i18n="own_eyebrow"></p>
-      <h2 class="display split" data-i18n="own_title"></h2>
-      <p class="body reveal" data-i18n="own_body"></p>
-    </div>
+  <!-- Ownership block (no nav entry) -->
+  <section class="ownership-block tone-dark" aria-labelledby="own-title">
+    <header class="chapter-head">
+      <p class="eyebrow center reveal" data-i18n="own_eyebrow"></p>
+      <h2 class="display center split" id="own-title" data-i18n="own_title"></h2>
+    </header>
+    <ol class="rights">
+      <li class="reveal"><i>01</i><h3 data-i18n="own_r1_title"></h3><p data-i18n="own_r1_body"></p></li>
+      <li class="reveal"><i>02</i><h3 data-i18n="own_r2_title"></h3><p data-i18n="own_r2_body"></p></li>
+      <li class="reveal"><i>03</i><h3 data-i18n="own_r3_title"></h3><p data-i18n="own_r3_body"></p></li>
+    </ol>
+    <div class="fee reveal"><b>3<small>%</small></b><span data-i18n="own_fee"></span></div>
+    <p class="own-note center" data-i18n="own_note"></p>
   </section>
 
-  <!-- VIII Private sales -->
+  <!-- 05 Private sales -->
   <section class="chapter sales tone-paper" id="sales">
     <header class="chapter-head">
       <p class="eyebrow center reveal" data-i18n="sales_eyebrow"></p>
@@ -239,8 +209,21 @@
     </div>
   </section>
 
-  <!-- Area guide -->
-  <section class="chapter area tone-dark" id="area">
+  <!-- 06 Seasons & area -->
+  <section class="seasons tone-paper" id="seasons">
+    <div class="seasons-pin">
+      <div class="seasons-head">
+        <p class="eyebrow reveal" data-i18n="seasons_eyebrow"></p>
+        <h2 class="display split" data-i18n="seasons_title"></h2>
+        <p class="body reveal" data-i18n="seasons_body"></p>
+        <div class="seasons-meter" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="seasons-track" data-seasons></div>
+    </div>
+  </section>
+
+  <!-- 06b Area guide (same chapter as seasons) -->
+  <section class="chapter area tone-paper" id="area">
     <header class="chapter-head">
       <p class="eyebrow center reveal" data-i18n="area_eyebrow"></p>
       <h2 class="display center split" data-i18n="area_title"></h2>
@@ -286,10 +269,12 @@
   </section>
 </main>
 
+<div class="booking" data-booking></div>
+
 <footer class="site-footer" data-footer></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js?v=202612201839"></script>
+<script src="script.js?v=202612300255"></script>
 <script class="loader-failsafe">setTimeout(function(){var b=document.body;if(b.classList.contains('is-loading')||!b.classList.contains('is-ready')){b.classList.remove('is-loading','loader-play');b.classList.add('is-ready');var w=document.querySelector('.wipe');if(w)w.classList.remove('is-on');}},6000);</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
