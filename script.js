@@ -250,18 +250,26 @@ const viewText = r => r.view === 'yes' ? t('view_yes') : r.view === 'no' ? t('vi
 function renderResidences() {
   const grid = document.querySelector('[data-res-grid]');
   if (grid) {
-    grid.innerHTML = RES.map((r, i) => `
-      <a class="rg-card" href="${resUrl(r.id)}" data-unit="${esc(r.id)}" data-cursor="discover" style="--d:${i}">
-        <figure class="rg-img">
-          <img src="${esc(r.stage || r.cover)}" alt="${esc(rt(r, 'name'))}" loading="lazy" decoding="async">
-          <span class="rg-plan" aria-hidden="true"><img src="${planSrc(r, 'light')}" alt="" loading="lazy"><small>${r.floor === 2 || r.floor === 3 ? '2F / 3F' : r.floor + 'F'}</small></span>
-        </figure>
-        <span class="rg-meta"><i>${r.floor}F · TYPE ${esc(r.type)}</i><b>${esc(rt(r, 'name'))}</b><span>${esc(spec(r))}</span><em>${esc(t('discover'))}</em></span>
-      </a>`).join('');
+    const MT = '<svg class="mt" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 13 L8 4 L12 9 L16 2 L25 13"/></svg>';
+    const line = r => `${r.floor}F · ${esc(spec(r))}`;
+    const vw = r => r.view === 'yes' ? `<span class="ov-mt" title="${esc(t('yotei_view'))}">${MT}</span>` : '';
+    const feat = RES.find(r => r.id === 'penthouse') || RES[RES.length - 1];
+    const rest = RES.filter(r => r !== feat);
+    grid.innerHTML = `
+      <p class="ov-legend">${MT}<span>${esc(t('yotei_view'))}</span></p>
+      <div class="ov">
+        <a class="ov-feature" href="${resUrl(feat.id)}" data-cursor="discover">
+          <figure><img src="${esc(feat.cover || feat.stage)}" alt="${esc(rt(feat, 'name'))}" loading="lazy" decoding="async"></figure>
+          <div class="ov-cap"><b>${esc(rt(feat, 'name'))}</b>${vw(feat)}<span>${line(feat)}</span></div>
+        </a>
+        <div class="ov-list">${rest.map(r => `
+          <a class="ov-item" href="${resUrl(r.id)}" data-cursor="discover">
+            <figure><img src="${esc(r.cover || r.stage)}" alt="${esc(rt(r, 'name'))}" loading="lazy" decoding="async"></figure>
+            <div class="ov-cap"><b>${esc(rt(r, 'name'))}</b>${vw(r)}<span>${line(r)}</span></div>
+          </a>`).join('')}
+        </div>
+      </div>`;
   }
-  const tbl = document.querySelector('[data-res-table]');
-  if (tbl) tbl.innerHTML = `<thead><tr><th>${esc(t('floor'))}</th><th>${esc(t('nav_residences'))}</th><th>${esc(t('capacity'))}</th><th>${esc(t('layout'))}</th><th>${esc(t('area'))}</th><th>${esc(t('yotei_view'))}</th></tr></thead><tbody>${
-    RES.map(r => `<tr><td>${r.floor}F</td><td><a href="${resUrl(r.id)}">${esc(rt(r, 'name'))}</a></td><td>${esc(r.capacity)} ${esc(t('guests_unit'))}</td><td>${r.layout}</td><td>${r.area} m²</td><td class="v-${r.view === 'yes' ? 'yes' : 'no'}">${esc(viewText(r))}</td></tr>`).join('')}</tbody>`;
 }
 
 /* ---------- booking widget (bottom-right, every page) ---------- */
