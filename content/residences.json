@@ -8,7 +8,7 @@
     "bedrooms": 3,
     "area": 120,
     "capacity": "6–10",
-    "view": "",
+    "view": "no",
     "cover": "assets/img/garden-01.jpg",
     "hero": "assets/img/garden-01.jpg",
     "images": [
@@ -74,7 +74,7 @@
     "bedrooms": 4,
     "area": 171,
     "capacity": "8–12",
-    "view": "",
+    "view": "no",
     "cover": "assets/img/garden-04.jpg",
     "hero": "assets/img/garden-04.jpg",
     "images": [
@@ -140,7 +140,7 @@
     "bedrooms": 3,
     "area": 120,
     "capacity": "6–10",
-    "view": "",
+    "view": "yes",
     "cover": "assets/img/atelier-02.jpg",
     "hero": "assets/img/atelier-02.jpg",
     "images": [
@@ -206,7 +206,7 @@
     "bedrooms": 3,
     "area": 136,
     "capacity": "6–10",
-    "view": "",
+    "view": "yes",
     "cover": "assets/img/hearth-02.jpg",
     "hero": "assets/img/hearth-02.jpg",
     "images": [
@@ -272,7 +272,7 @@
     "bedrooms": 3,
     "area": 114,
     "capacity": "6–10",
-    "view": "",
+    "view": "no",
     "cover": "assets/img/hearth-01.jpg",
     "hero": "assets/img/hearth-01.jpg",
     "images": [
@@ -338,7 +338,7 @@
     "bedrooms": 3,
     "area": 120,
     "capacity": "6–10",
-    "view": "",
+    "view": "yes",
     "cover": "assets/img/hearth-06.jpg",
     "hero": "assets/img/hearth-06.jpg",
     "images": [
@@ -404,7 +404,7 @@
     "bedrooms": 3,
     "area": 136,
     "capacity": "6–10",
-    "view": "",
+    "view": "no",
     "cover": "assets/img/atelier-03.jpg",
     "hero": "assets/img/atelier-03.jpg",
     "images": [
@@ -470,7 +470,7 @@
     "bedrooms": 3,
     "area": 114,
     "capacity": "6–10",
-    "view": "",
+    "view": "no",
     "cover": "assets/img/atelier-04.jpg",
     "hero": "assets/img/atelier-04.jpg",
     "images": [
@@ -536,7 +536,7 @@
     "bedrooms": 6,
     "area": 374,
     "capacity": "12–16",
-    "view": "",
+    "view": "yes",
     "cover": "assets/img/penthouse-living.jpg",
     "hero": "assets/img/penthouse-living.jpg",
     "images": [

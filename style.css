@@ -1063,8 +1063,9 @@ html { scroll-behavior: auto; }
   .bm-lab { font-size: 10px; }
 }
 
-.res-table-note { margin: 16px 0 0; font-size: 11px; letter-spacing: .04em; color: rgba(250,247,241,.5); }
-.res-table td:last-child { color: rgba(250,247,241,.82); }
+
+.res-table td.v-yes { color: var(--gold) !important; font-weight: 500; }
+.res-table td.v-no { color: var(--muted) !important; }
 /* v9 · location: landscape as full-bleed background band, map coordinates directly below */
 #location { padding-bottom: 0; }
 #location .wide { width: 100vw; max-width: none; margin: clamp(60px, 7vw, 100px) 0 0 calc(50% - 50vw); aspect-ratio: 21 / 9; }

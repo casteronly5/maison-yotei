@@ -259,10 +259,11 @@
       "city_chitose": "New Chitose Airport",
       "city_hakodate": "Hakodate",
       "hk_note": "Times are to the Niseko area and may be longer in winter snow.",
-      "view_note": "— Mount Yotei views for each residence are being verified.",
-      "yotei_view": "Mount Yotei view",
+      "yotei_view": "Snow-mountain view",
       "prev_res": "Previous",
-      "next_res": "Next"
+      "next_res": "Next",
+      "view_yes": "Yes",
+      "view_no": "No"
     },
     "ja": {
       "lang_label": "日本語",
@@ -476,10 +477,11 @@
       "city_chitose": "新千歳空港",
       "city_hakodate": "函館",
       "hk_note": "所要時間はニセコ地区までの目安です。冬季は積雪により延びることがあります。",
-      "view_note": "— 各邸の羊蹄山ビューは確認中です。",
-      "yotei_view": "羊蹄山ビュー",
+      "yotei_view": "雪山ビュー",
       "prev_res": "前の邸",
-      "next_res": "次の邸"
+      "next_res": "次の邸",
+      "view_yes": "あり",
+      "view_no": "なし"
     },
     "zh-Hans": {
       "lang_label": "简体",
@@ -693,10 +695,11 @@
       "city_chitose": "新千岁机场",
       "city_hakodate": "函馆",
       "hk_note": "车程以二世谷地区为终点，冬季或因积雪延长。",
-      "view_note": "— 各户羊蹄山景观尚待核实",
-      "yotei_view": "羊蹄山景观",
+      "yotei_view": "雪山景观",
       "prev_res": "上一席",
-      "next_res": "下一席"
+      "next_res": "下一席",
+      "view_yes": "有",
+      "view_no": "无"
     },
     "zh-Hant": {
       "lang_label": "繁體",
@@ -910,10 +913,11 @@
       "city_chitose": "新千歲機場",
       "city_hakodate": "函館",
       "hk_note": "車程以二世谷地區為終點，冬季或因積雪延長。",
-      "view_note": "— 各戶羊蹄山景觀尚待核實",
-      "yotei_view": "羊蹄山景觀",
+      "yotei_view": "雪山景觀",
       "prev_res": "上一席",
-      "next_res": "下一席"
+      "next_res": "下一席",
+      "view_yes": "有",
+      "view_no": "無"
     }
   }
 }

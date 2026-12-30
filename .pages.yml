@@ -23,7 +23,7 @@ content:
       - { name: bedrooms, label: Bedrooms（卧室数）, type: number }
       - { name: area, label: Area m²（面积）, type: number }
       - { name: capacity, label: Planned capacity（规划定员）, type: string }
-      - { name: view, label: Mount Yotei view（羊蹄山景观档位，留空显示 —）, type: string }
+      - { name: view, label: Snow-mountain view（雪山景观）, type: select, options: { values: [ { value: 'yes', label: '有' }, { value: 'no', label: '无' } ] } }
       - { name: cover, label: Cover image（封面图）, type: image }
       - { name: hero, label: Page hero image（详情页首图）, type: image }
       - { name: plan, label: Floor plan（户型图：plan-1f / plan-2f3f / plan-4f）, type: string }

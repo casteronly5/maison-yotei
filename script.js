@@ -246,6 +246,7 @@ function initSeasonsPin() {
 const spec = r => `${r.area} m² · ${r.layout} · ${r.capacity} ${t('guests_unit')}`;
 let STAGE_ID = '1a';
 const planSrc = (r, tone) => `assets/plans/${r.plan}-${tone}.png`;
+const viewText = r => r.view === 'yes' ? t('view_yes') : r.view === 'no' ? t('view_no') : '—';
 function renderResidences() {
   const grid = document.querySelector('[data-res-grid]');
   if (grid) {
@@ -260,7 +261,7 @@ function renderResidences() {
   }
   const tbl = document.querySelector('[data-res-table]');
   if (tbl) tbl.innerHTML = `<thead><tr><th>${esc(t('floor'))}</th><th>${esc(t('nav_residences'))}</th><th>${esc(t('capacity'))}</th><th>${esc(t('layout'))}</th><th>${esc(t('area'))}</th><th>${esc(t('yotei_view'))}</th></tr></thead><tbody>${
-    RES.map(r => `<tr><td>${r.floor}F</td><td><a href="${resUrl(r.id)}">${esc(rt(r, 'name'))}</a></td><td>${esc(r.capacity)} ${esc(t('guests_unit'))}</td><td>${r.layout}</td><td>${r.area} m²</td><td>${esc(r.view || '—')}</td></tr>`).join('')}</tbody>`;
+    RES.map(r => `<tr><td>${r.floor}F</td><td><a href="${resUrl(r.id)}">${esc(rt(r, 'name'))}</a></td><td>${esc(r.capacity)} ${esc(t('guests_unit'))}</td><td>${r.layout}</td><td>${r.area} m²</td><td class="v-${r.view === 'yes' ? 'yes' : 'no'}">${esc(viewText(r))}</td></tr>`).join('')}</tbody>`;
 }
 
 /* ---------- booking widget (bottom-right, every page) ---------- */
@@ -342,7 +343,7 @@ function renderResidencePage() {
   set('floor', `${r.floor}F`);
   set('layout', r.layout);
   set('capacity', `${r.capacity} ${t('guests_unit')}`);
-  set('view', r.view || '—');
+  set('view', viewText(r));
   const pg = page.querySelector('[data-r="pager"]');
   if (pg) {
     const k = RES.findIndex(x => x.id === r.id), prev = RES[(k - 1 + RES.length) % RES.length], next = RES[(k + 1) % RES.length];
